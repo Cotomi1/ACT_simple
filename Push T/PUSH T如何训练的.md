@@ -19,6 +19,8 @@ git lfs pull --include="Push T/**" --exclude=""
 
 已有克隆可从仓库根目录运行 `git pull --ff-only`，再运行最后一条 `git lfs pull`。在 Linux 的 Bash 中，可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Cotomi1/ACT_simple.git`，然后 `cd ACT_simple` 并执行相同的 `git lfs pull`。
 
+如果 `git lfs pull` 长时间没有传输进度，可停止该命令并用本页末尾的备用下载方法。
+
 训练直接读取 `Push T/data/panda_pusht_maniskill/`。46 条示范由 3 条公开 Panda MuJoCo 测试示范、7 条自采示范和 36 条在本项目场景通过复验的 ManiSkill 示范组成。Parquet 已包含 RGB，元信息和回合来源在 `meta/`。
 
 ## 2. 配置训练环境
@@ -88,3 +90,30 @@ python "Push T/data.py" --source $pushtSource @pushtRawArgs --output "Push T/dat
 ```
 
 预期得到同样的 **46 条、11,894 帧和 50 Hz**。仓库还包含完整的 `data/maniskill/PushT-v1.zip`，可用 `adapt_maniskill.py --inspect` 查看三组官方示范。鼠标采集、动作回放和重新适配官方示范的命令见 [Push T README](README.md)。
+
+## 备用下载方法
+
+从仓库根目录在 PowerShell 中执行。命令按当前提交从 GitHub 下载缺失的 Push T 大文件，校验 SHA-256 后替换 Git LFS 指针。已正确下载的文件会跳过。
+
+```powershell
+$commit = (git rev-parse HEAD).Trim()
+$files = (git lfs ls-files --json --include='Push T/**' | ConvertFrom-Json).files
+foreach ($file in $files) {
+    $path = $file.name
+    if ((Test-Path -LiteralPath $path) -and ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ieq $file.oid)) { continue }
+    if ($file.checkout) { throw "文件与仓库记录不同，请先检查 $path" }
+    $urlPath = ($path.Split('/') | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
+    $url = "https://media.githubusercontent.com/media/Cotomi1/ACT_simple/$commit/$urlPath"
+    $tempFile = [IO.Path]::GetTempFileName()
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $tempFile -TimeoutSec 90 -ErrorAction Stop
+        if ((Get-FileHash -LiteralPath $tempFile -Algorithm SHA256).Hash -ine $file.oid) {
+            throw "下载文件的校验值不匹配 $path"
+        }
+        Move-Item -LiteralPath $tempFile -Destination $path -Force -ErrorAction Stop
+        Write-Output "已下载 $path"
+    } finally {
+        if (Test-Path -LiteralPath $tempFile) { Remove-Item -LiteralPath $tempFile }
+    }
+}
+```
