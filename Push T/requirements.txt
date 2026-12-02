@@ -1,0 +1,20 @@
+# Python 3.10. Install in a dedicated Push-T environment.
+# MuJoCo must match the version that recorded the HDF5 integration states.
+# The PyTorch wheels below support CUDA 12.8 and can also run on CPU.
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+mujoco==3.14.0
+shapely>=2,<3
+numpy==1.26.4
+h5py==3.15.1
+PyYAML>=6,<7
+
+# Mouse collection and MP4 export.
+pygame==2.6.1
+opencv-python==4.11.0.86
+opencv-python-headless==4.11.0.86
+
+# LeRobot v2.1 dataset conversion, ACT training, and checkpoint inference.
+lerobot==0.3.3
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128

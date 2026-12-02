@@ -1,13 +1,13 @@
 # ACT Simple
 
-用 LeRobot 的 ACT 策略做机器人仿真与模仿学习实验。目前可运行的任务是 robosuite 中的 Panda Lift。
+用 LeRobot 的 ACT 策略做机器人仿真与模仿学习实验。项目包含 robosuite Panda Lift 和 MuJoCo Panda Push-T 两条流程。
 
 | 路径 | 内容 |
 | --- | --- |
 | [`Lift/`](Lift/) | Panda Lift 环境、示范数据转换、训练、续训和推理。详见 [Lift 使用说明](Lift/README.md)。 |
-| [`Push T/`](Push%20T/) | Push T 任务预留目录，尚无可运行实现。 |
+| [`Push T/`](Push%20T/) | Panda 推 T 的鼠标采集、示范回放、LeRobot 数据转换、ACT 训练和推理。使用单独的 MuJoCo 3.14.0 环境，详见 [Push T 使用说明](Push%20T/README.md)。 |
 | [`Visualization/`](Visualization/) | 推理评估与绘图样例。Lift 成功率脚本和用法见[可视化说明](Visualization/README.md)。 |
-| [`environment.yml`](environment.yml)、[`requirements.txt`](requirements.txt) | 共用的 Conda 环境定义和 Python 依赖。 |
+| [`environment.yml`](environment.yml)、[`requirements.txt`](requirements.txt) | Lift 的 Conda 环境定义和 Python 依赖。 |
 
 ### 配置环境
 
