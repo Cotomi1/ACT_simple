@@ -1,9 +1,9 @@
-"""Convert Diffusion Policy Push-T episodes into planar references for Panda replay.
+"""Convert Diffusion Policy Push-T Zarr episodes into planar references for Panda replay.
 
 The input is the extracted .zarr directory, not the outer download archive.
 Run with --inspect first. Install the reader with: python -m pip install "zarr>=2.18,<3"
 Exported waypoints are absolute positions in meters in the Panda scene frame.
-Replay them in robosuite to record training observations and controller actions.
+Replay them in a compatible Panda simulator to record training observations and actions.
 """
 
 import argparse

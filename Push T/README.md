@@ -2,16 +2,28 @@
 
 让 Panda 用圆推杆将 T 形块推到固定的目标位置和角度。采集和推理采用同一份公开 Panda + MuJoCo 场景、推杆控制器和高位相机。LeRobot 0.3.3 的 ACT 读取当前图像和实测推杆 XY，输出一段米制目标 XY。[公开场景与采集项目](https://github.com/HarunSMetin/PushT-Franka-Panda-imitation-learning)
 
+第一次下载和训练请先读 [PUSH T 如何训练](PUSH%20T如何训练的.md)。本页说明数据来源、采集、回放与适配细节。
+
 ## 当前进度
 
 - 采集、原始回放、LeRobot v2.1 转换、ACT 训练入口和 checkpoint 推理均已接通。当前本地保留 7 条自采成功示范，原始 HDF5 可以回放，正式 ACT 训练在训练设备进行。
 - 推 T 的默认数据和策略频率为 **50 Hz**，与原始录制和底层控制器频率一致。早期 8 条示范的动作标签复测中，10 Hz、25 Hz 和 50 Hz 分别成功回放 3/8、5/8 和 8/8。这些结果衡量示范动作的复现程度。策略表现用留出的起始布局评估。
-- `Panda-MuJoCo-PushT/` 是第三方场景和采集代码。Git 共享 `data/panda_pusht/` 中的训练表和元信息，原始录制、训练输出和该源码目录由 Git 忽略。场景和完整状态回放所需的 HDF5 按本页准备。
-- `environment.py` 恢复示范中保存的场景和相机。`data.py` 负责转换，`train.py` 启动 ACT 训练，`infer.py` 负责回放和策略评估。仓库根目录的 `map_pusht.py` 用于原版二维 Zarr 轨迹的坐标映射。
+- Git 共享运行所需的 Panda 场景与采集代码、基线和混合训练集、可重新导出的 HDF5 和官方压缩包。新采集数据默认进入本地 `data/raw_local/`，训练输出保存在本地 `outputs/`。
+- `environment.py` 恢复示范中保存的场景和相机。`data.py` 负责转换，`train.py` 启动 ACT 训练，`infer.py` 负责回放和策略评估。外部示范的两个入口归在本目录，见下表。
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| `adapt_maniskill.py` | 把 ManiSkill 的关节状态恢复为推杆轨迹，在当前 MuJoCo 场景重新执行并记录通过验收的回合。 |
+| `map_pusht.py` | 读取 Diffusion Policy 原始 Zarr，按两组标定点把二维位置转换为桌面米制坐标，导出 `reference_*.npz` 和 `manifest.json` 供仿真回放。 |
+| `Panda-MuJoCo-PushT/` | 运行所需的公开 MuJoCo 场景、机器人网格、采集脚本和 3 条测试示范。 |
+| `data/maniskill/` | 完整 ManiSkill 官方压缩包和本机新生成的适配结果。 |
+| `data/recordings/` | 共享的 7 条自采 HDF5、36 条通过复验的 ManiSkill HDF5 和批量回放的验收日志。共享副本已移除 XML 中的录制机器网格路径。 |
+| `data/panda_pusht_maniskill/` | 46 条示范的 50 Hz 混合训练集。 |
+| `data/raw_local/`、`data/panda_pusht/` | 分别存放本机新采集的 HDF5 与 10 条示范的训练基线。 |
 
 ## 下载共享训练数据
 
-仓库提供 `Push T/data/panda_pusht/`，包含 **10 个回合、5,301 帧**，格式为 **50 Hz 的 LeRobot v2.1**。相机图像已嵌入 Parquet。`meta/source_episodes.json` 按导出顺序记录每个回合的来源目录、文件名和帧数。
+训练可直接使用 `Push T/data/panda_pusht_maniskill/` 的 **46 条示范、11,894 帧**。仓库同时提供 `Push T/data/panda_pusht/`，包含 **10 个回合、5,301 帧**，供对照。两个训练集均为 **50 Hz 的 LeRobot v2.1**。相机图像已嵌入 Parquet。`meta/source_episodes.json` 按导出顺序记录每个回合的来源目录、文件名和帧数。
 
 | 来源 | 回合 | 帧数 |
 | --- | ---: | ---: |
@@ -24,10 +36,10 @@
 
 ```powershell
 git lfs install
-git lfs pull --include="Push T/data/panda_pusht/**"
+git lfs pull --include="Push T/**" --exclude=""
 ```
 
-下载完成后，`train.py` 使用此目录作为默认数据集。训练设备可以直接使用共享数据，回放、重新渲染和评估时再准备下文中的场景代码。
+下载完成后，用 `train.py --dataset "Push T/data/panda_pusht_maniskill"` 训练 46 条混合示范。省略 `--dataset` 默认使用 10 条基线数据。
 
 ## 1. 在运行设备准备环境
 
@@ -43,12 +55,7 @@ python -c "import mujoco, torch; print('MuJoCo', mujoco.__version__, 'CUDA', tor
 
 依赖清单使用仓库已验证的 PyTorch 2.7.1 与 CUDA 12.8 构建，CPU 短训也可使用这套安装。正式 GPU 训练需要兼容的 NVIDIA 显卡和驱动，数据转换、视频与评估需要可用的离屏渲染。首次使用默认 ResNet-18 权重需联网或已有缓存。
 
-首次在其他设备准备公开源码时，运行：
-
-```powershell
-git clone https://github.com/HarunSMetin/PushT-Franka-Panda-imitation-learning.git "Push T/Panda-MuJoCo-PushT"
-git -C "Push T/Panda-MuJoCo-PushT" checkout --detach efad682df6e53497c9adfb32488ba8c4f3bc8367
-```
+项目已携带公开 Panda MuJoCo 项目提交 `efad682df6e53497c9adfb32488ba8c4f3bc8367` 的运行文件与测试示范。原始许可随目录保留。[上游版本](https://github.com/HarunSMetin/PushT-Franka-Panda-imitation-learning/tree/efad682df6e53497c9adfb32488ba8c4f3bc8367) · [MIT 许可](Panda-MuJoCo-PushT/LICENSE) · [机器人网格的 Apache-2.0 许可](Panda-MuJoCo-PushT/assets/franka_emika_panda/LICENSE)
 
 在每个用于以下步骤的 PowerShell 窗口中设定路径：
 
@@ -127,3 +134,59 @@ python "Push T/infer.py" --source $pushtSource --episode $pushtExample --checkpo
 ```
 
 `--episode` 提供示范中保存的场景和相机设置。`--seed` 决定此次策略评估的起始布局。默认上限为 40 秒的仿真时间。短训 checkpoint 路径为 `Push T/outputs/act_smoke/checkpoints/000020/pretrained_model`。正式评估时，固定一组未用于训练的起始布局，记录成功回合数、总回合数、峰值覆盖率和最终覆盖率。
+
+## 5. 用 ManiSkill 官方示范扩充数据
+
+通过 Git LFS 下载的完整 `PushT-v1.zip` 放在 `data/maniskill/`。该压缩包共 35,715,188 字节，SHA-256 为 `c2960e5d5dcc99d04fb4506b8a6bb8d8232b54f75e9f4fd0462189256f84e851`。内含三组以不同控制模式录制的成功示范，分别是末端位置增量 **888 条**、末端位姿增量 **719 条**、关节位置增量 **999 条**。各组有重复的初始种子，建议先选一组试跑。源数据由 ManiSkill 项目发布，许可为 Apache-2.0。[数据集和许可](https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations) · [官方压缩包](https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/main/demos/PushT-v1.zip) · [Apache-2.0 文本](Panda-MuJoCo-PushT/assets/franka_emika_panda/LICENSE)
+
+### 适配和验收
+
+1. 输入是 ZIP 中的官方回合索引和 HDF5。适配脚本从每帧 Panda 关节位置计算推杆末端 XY。原始三种动作接口都可通过这条路径转换。
+2. 对齐目标 T 的质心和角度，再按 T 块横梁长度从 20 cm 缩放到 16 cm。原始推杆轨迹为 20 Hz。脚本按本地控制器的工作空间和速度上限生成 50 Hz 的目标 XY，在 MuJoCo 中重新执行。
+3. 原始回放和训练标签复放均需达到 **90% 覆盖率并保持 0.5 秒**。第二次从相同初始状态出发，执行 LeRobot 实际保存的 `float32` 米制目标。两次都通过的回合保存为项目原生 HDF5。导出时由 MuJoCo 重新渲染俯视图。每次回放的源回合编号、种子、峰值和最终覆盖率记录在 `replays.jsonl`。[ManiSkill 场景定义](https://github.com/haosulab/ManiSkill/blob/main/mani_skill/envs/tasks/tabletop/push_t.py) · [Panda 推杆模型](https://github.com/haosulab/ManiSkill/blob/802cb20bc72fffc07096934554830d6ec28fa6a8/mani_skill/assets/robots/panda/panda_stick.urdf)
+
+在 `pusht-collect` 或 `act-pusht` 环境运行以下命令，查看压缩包内容并试跑前 12 条末端位置示范。下载到其他设备时，将官方 ZIP 保存到 `Push T/data/maniskill/PushT-v1.zip`，可用 `Get-FileHash -Algorithm SHA256` 核对文件。
+
+```powershell
+python "Push T/adapt_maniskill.py" --inspect
+python "Push T/adapt_maniskill.py" --limit 12 --output "Push T/data/maniskill/replays_trial"
+```
+
+将 `--limit 12` 省略即可处理所选模式的完整回合列表。`--mode` 默认为 `pd_ee_delta_pos`，另支持 `pd_ee_delta_pose` 和 `pd_joint_delta_pos`。`--start` 指定从官方列表的位置开始，适合分批执行。每次运行使用新的输出目录。
+
+### 本次完整回放结果
+
+| 官方控制模式 | 尝试回合 | MuJoCo 初次达标 | 动作标签复放达标 | 导出帧数 |
+| --- | ---: | ---: | ---: | ---: |
+| `pd_ee_delta_pos` | 888 | 32 | 31 | 5,919 |
+| `pd_ee_delta_pose` | 719 | 6 | 3 | 485 |
+| `pd_joint_delta_pos` | 999 | 2 | 2 | 189 |
+| 合计 | 2,606 | 40 | 36 | 6,593 |
+
+本次通过 36 条，源种子各不相同。轨迹经过几何对齐后，推杆在两个仿真器中仍会受到不同的接触和控制动态影响。通过数约占原始示范的 1.4%。通过数最多的 `pd_ee_delta_pos` 回合初始覆盖率中位数为 28.8%，7 条自采示范为 3.0%。评估混合数据训练出的策略时，使用独立采样的项目起始布局。共享的批量回放日志在 `data/recordings/maniskill/replays_*/part_*/replays.jsonl`。末端位置模式最初在加入动作复验前运行，补做的检查见该模式目录中的 `action_audit.jsonl`。
+
+### 使用混合训练集
+
+混合数据为 `Push T/data/panda_pusht_maniskill/`，共 **46 个回合、11,894 帧，50 Hz，LeRobot v2.1**，约 170 MB。其中 3 条来自公开 Panda MuJoCo 测试示范，7 条是自行采集的示范，36 条来自 ManiSkill。已逐帧核对时间戳、末端位置和动作标签，对五组来源各抽一帧重渲染核对 RGB，并用 ACT 数据加载器读出了 100 步动作块。
+
+在训练设备拉取本仓库的 Push T LFS 文件后，从仓库根目录运行下面的命令。默认动作块为 100 步，每次预测后执行前 25 步。
+
+```powershell
+conda activate act-pusht
+python "Push T/train.py" --dataset "Push T/data/panda_pusht_maniskill" --output "Push T/outputs/act_maniskill" --device cuda --steps 10000 --batch-size 8
+```
+
+如需重新导出，在 `act-pusht` 环境里将每个合格回放目录各传一次 `--raw-dir`，并传入原有公开测试示范和自采 HDF5。以下命令以一个回放目录为例，`$pushtPublic`、`$pushtRaw` 按前文设置。完整导出的 `meta/source_episodes.json` 还记录每条 ManiSkill 示范的控制模式、源回合编号与种子。
+
+```powershell
+python "Push T/data.py" --source $pushtSource --raw-dir $pushtPublic --raw-dir $pushtRaw --raw-dir "Push T/data/maniskill/replays_trial" --output "Push T/data/panda_pusht_maniskill_trial"
+```
+
+## 6. 其他二维示范
+
+`map_pusht.py` 是 Diffusion Policy 原版二维示范的坐标标定工具。它读取解压后的 Zarr、拆分回合，并根据标定点和轴方向，将二维推头目标、实测推头和 T 块位置转换为 Panda 桌面的米制参考坐标。导出的 `.npz` 供后续仿真回放使用。
+
+```powershell
+python -m pip install "zarr>=2.18,<3"
+python "Push T/map_pusht.py" "<解压后的 .zarr 目录>" --source sim --inspect
+```

@@ -74,10 +74,19 @@ def convert(source, raw_dir, output, limit=None, *, fps=FPS, extra_raw_dirs=()):
                 dataset.save_episode()
             finally:
                 renderer.close()
-            sources.append({
+            source_info = {
                 "raw_dir": path.parent.name, "file": path.name,
                 "raw_steps": length, "frames": len(frames),
-            })
+            }
+            attrs = episode["attrs"]
+            if "source_episode_id" in attrs:
+                source_info.update(
+                    source_dataset=attrs["source_dataset"],
+                    source_mode=attrs["source_mode"],
+                    source_episode_id=int(attrs["source_episode_id"]),
+                    source_seed=int(attrs["seed"]),
+                )
+            sources.append(source_info)
         (staging / "meta" / "source_episodes.json").write_text(
             json.dumps(sources, indent=2) + "\n", encoding="utf-8",
         )

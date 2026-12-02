@@ -5,7 +5,7 @@
 | 路径 | 内容 |
 | --- | --- |
 | [`Lift/`](Lift/) | Panda Lift 环境、示范数据转换、训练、续训和推理。详见 [Lift 使用说明](Lift/README.md)。 |
-| [`Push T/`](Push%20T/) | Panda 推 T 的鼠标采集、示范回放、LeRobot 数据转换、ACT 训练和推理。使用单独的 MuJoCo 3.14.0 环境，详见 [Push T 使用说明](Push%20T/README.md)。 |
+| [`Push T/`](Push%20T/) | Panda 推 T 的采集、回放、转换、ACT 训练和推理。首次运行见 [PUSH T 如何训练](Push%20T/PUSH%20T如何训练的.md)。 |
 | [`Visualization/`](Visualization/) | 推理评估与绘图样例。Lift 成功率脚本和用法见[可视化说明](Visualization/README.md)。 |
 | [`environment.yml`](environment.yml)、[`requirements.txt`](requirements.txt) | Lift 的 Conda 环境定义和 Python 依赖。 |
 
@@ -26,7 +26,7 @@ conda activate act_simple
 
 - `Lift/data/`：包含 [robomimic 的 Lift PH v1.5 原始数据](https://huggingface.co/datasets/robomimic/robomimic_datasets)（MIT）和已转换的 LeRobot 数据。转换后的 Parquet 已包含相机帧，生成时留下的 `images/` 副本无需共享。
 - `Lift/outputs/checkpoints/010000/`：第 10,000 步 checkpoint。`pretrained_model/` 用于推理，续训还需要 `training_state/`。
-- `Push T/data/panda_pusht/` 提供 50 Hz 的 LeRobot v2.1 训练数据，包含公开项目的 3 条测试示范和本项目自采的 7 条示范。[推 T 下载与训练说明](Push%20T/README.md#下载共享训练数据)
+- `Push T/data/panda_pusht_maniskill/` 提供 46 条、11,894 帧的 50 Hz 混合训练集。仓库同时提供 Panda 场景、可用于重建训练集的 HDF5、完整 ManiSkill 官方压缩包和 10 条示范的基线数据。[推 T 下载与训练说明](Push%20T/PUSH%20T如何训练的.md)
 
 ### 快速检查
 
