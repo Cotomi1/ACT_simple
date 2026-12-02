@@ -1,3 +1,4 @@
 /Lift/data/**/*.hdf5 filter=lfs diff=lfs merge=lfs -text
 /Lift/data/**/*.parquet filter=lfs diff=lfs merge=lfs -text
 /Lift/outputs/**/*.safetensors filter=lfs diff=lfs merge=lfs -text
+"/Push T/data/panda_pusht/data/**/*.parquet" filter=lfs diff=lfs merge=lfs -text

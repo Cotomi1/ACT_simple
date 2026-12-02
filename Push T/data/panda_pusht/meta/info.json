@@ -1,0 +1,86 @@
+{
+    "codebase_version": "v2.1",
+    "robot_type": "panda_stick",
+    "total_episodes": 10,
+    "total_frames": 5301,
+    "total_tasks": 1,
+    "total_videos": 0,
+    "total_chunks": 1,
+    "chunks_size": 1000,
+    "fps": 50,
+    "splits": {
+        "train": "0:10"
+    },
+    "data_path": "data/chunk-{episode_chunk:03d}/episode_{episode_index:06d}.parquet",
+    "video_path": null,
+    "features": {
+        "observation.images.overhead": {
+            "dtype": "image",
+            "shape": [
+                96,
+                96,
+                3
+            ],
+            "names": [
+                "height",
+                "width",
+                "channels"
+            ]
+        },
+        "observation.state": {
+            "dtype": "float32",
+            "shape": [
+                2
+            ],
+            "names": [
+                "tip_x_m",
+                "tip_y_m"
+            ]
+        },
+        "action": {
+            "dtype": "float32",
+            "shape": [
+                2
+            ],
+            "names": [
+                "target_x_m",
+                "target_y_m"
+            ]
+        },
+        "timestamp": {
+            "dtype": "float32",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "frame_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "episode_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "task_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        }
+    }
+}

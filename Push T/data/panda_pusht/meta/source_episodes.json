@@ -1,0 +1,62 @@
+[
+  {
+    "raw_dir": "raw_smoke",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 50,
+    "frames": 50
+  },
+  {
+    "raw_dir": "raw_smoke",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 41,
+    "frames": 41
+  },
+  {
+    "raw_dir": "raw_smoke",
+    "file": "episode_000002.hdf5",
+    "raw_steps": 43,
+    "frames": 43
+  },
+  {
+    "raw_dir": "raw_local",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 759,
+    "frames": 759
+  },
+  {
+    "raw_dir": "raw_local",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 712,
+    "frames": 712
+  },
+  {
+    "raw_dir": "raw_local",
+    "file": "episode_000003.hdf5",
+    "raw_steps": 945,
+    "frames": 945
+  },
+  {
+    "raw_dir": "raw_local",
+    "file": "episode_000004.hdf5",
+    "raw_steps": 705,
+    "frames": 705
+  },
+  {
+    "raw_dir": "raw_local",
+    "file": "episode_000005.hdf5",
+    "raw_steps": 654,
+    "frames": 654
+  },
+  {
+    "raw_dir": "raw_local",
+    "file": "episode_000006.hdf5",
+    "raw_steps": 707,
+    "frames": 707
+  },
+  {
+    "raw_dir": "raw_local",
+    "file": "episode_000007.hdf5",
+    "raw_steps": 685,
+    "frames": 685
+  }
+]

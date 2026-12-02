@@ -26,7 +26,7 @@ FEATURES = {
 }
 
 
-def convert(source, raw_dir, output, limit=None, *, fps=FPS):
+def convert(source, raw_dir, output, limit=None, *, fps=FPS, extra_raw_dirs=()):
     controls_per_action(FPS, fps)
     use_source(source)
     from pusht.recorder import episode_attrs, list_episodes, load_episode
@@ -36,14 +36,18 @@ def convert(source, raw_dir, output, limit=None, *, fps=FPS):
 
     if output.exists():
         raise ValueError(f"Choose a new dataset directory: {output}")
+    directories = list(dict.fromkeys(path.resolve() for path in (raw_dir, *extra_raw_dirs)))
     paths = []
-    for path in list_episodes(raw_dir):
-        attrs = episode_attrs(path)
-        if attrs["success"] and not attrs["discard"]:
-            paths.append(path)
+    for directory in directories:
+        if not directory.is_dir():
+            raise ValueError(f"HDF5 directory does not exist: {directory}")
+        for path in list_episodes(directory):
+            attrs = episode_attrs(path)
+            if attrs["success"] and not attrs["discard"]:
+                paths.append(path)
     paths = paths[:limit]
     if not paths:
-        raise ValueError(f"No successful episode_*.hdf5 recordings found in {raw_dir}")
+        raise ValueError("No successful episode_*.hdf5 recordings found in the supplied directories")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temp:
@@ -70,7 +74,10 @@ def convert(source, raw_dir, output, limit=None, *, fps=FPS):
                 dataset.save_episode()
             finally:
                 renderer.close()
-            sources.append({"file": path.name, "raw_steps": length, "frames": len(frames)})
+            sources.append({
+                "raw_dir": path.parent.name, "file": path.name,
+                "raw_steps": length, "frames": len(frames),
+            })
         (staging / "meta" / "source_episodes.json").write_text(
             json.dumps(sources, indent=2) + "\n", encoding="utf-8",
         )
@@ -81,17 +88,19 @@ def convert(source, raw_dir, output, limit=None, *, fps=FPS):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path, help="Upstream Panda Push-T checkout")
-    parser.add_argument("--raw-dir", type=Path, help="HDF5 directory (default: source/data/raw_smoke)")
+    parser.add_argument("--raw-dir", type=Path, action="append",
+                        help="HDF5 directory, repeat to combine directories (default: source/data/raw_smoke)")
     parser.add_argument("--output", type=Path, default=DATASET_PATH)
     parser.add_argument("--fps", type=int, default=FPS, help=f"Dataset frequency (default: {FPS} Hz)")
     parser.add_argument("--episodes", type=int, help="Convert at most N successful episodes")
     args = parser.parse_args()
     if args.episodes is not None and args.episodes < 1:
         parser.error("--episodes must be positive")
+    directories = args.raw_dir or [args.source / "data" / "raw_smoke"]
     try:
         convert(
-            args.source, args.raw_dir or args.source / "data" / "raw_smoke",
-            args.output.resolve(), args.episodes, fps=args.fps,
+            args.source, directories[0], args.output.resolve(), args.episodes,
+            fps=args.fps, extra_raw_dirs=directories[1:],
         )
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

@@ -6,8 +6,28 @@
 
 - 采集、原始回放、LeRobot v2.1 转换、ACT 训练入口和 checkpoint 推理均已接通。当前本地保留 7 条自采成功示范，原始 HDF5 可以回放，正式 ACT 训练在训练设备进行。
 - 推 T 的默认数据和策略频率为 **50 Hz**，与原始录制和底层控制器频率一致。早期 8 条示范的动作标签复测中，10 Hz、25 Hz 和 50 Hz 分别成功回放 3/8、5/8 和 8/8。这些结果衡量示范动作的复现程度。策略表现用留出的起始布局评估。
-- `Panda-MuJoCo-PushT/` 是第三方场景和采集代码。原始录制、转换后的数据、训练输出和该源码目录均由 Git 忽略。换设备时按本页准备场景，并复制需要的 HDF5 或训练数据。
+- `Panda-MuJoCo-PushT/` 是第三方场景和采集代码。Git 共享 `data/panda_pusht/` 中的训练表和元信息，原始录制、训练输出和该源码目录由 Git 忽略。场景和完整状态回放所需的 HDF5 按本页准备。
 - `environment.py` 恢复示范中保存的场景和相机。`data.py` 负责转换，`train.py` 启动 ACT 训练，`infer.py` 负责回放和策略评估。仓库根目录的 `map_pusht.py` 用于原版二维 Zarr 轨迹的坐标映射。
+
+## 下载共享训练数据
+
+仓库提供 `Push T/data/panda_pusht/`，包含 **10 个回合、5,301 帧**，格式为 **50 Hz 的 LeRobot v2.1**。相机图像已嵌入 Parquet。`meta/source_episodes.json` 按导出顺序记录每个回合的来源目录、文件名和帧数。
+
+| 来源 | 回合 | 帧数 |
+| --- | ---: | ---: |
+| 公开 Panda Push-T 的 `data/raw_smoke` 测试示范 | 3 | 134 |
+| 本项目鼠标采集的 `data/raw_local` | 7 | 5,167 |
+
+公开仓库提供三条脚本生成的测试示范。原项目用于训练策略的完整示范集未在公开仓库中发布。[公开示范](https://github.com/HarunSMetin/PushT-Franka-Panda-imitation-learning/tree/efad682df6e53497c9adfb32488ba8c4f3bc8367/data/raw_smoke)
+
+安装 Git LFS 后，在仓库根目录运行：
+
+```powershell
+git lfs install
+git lfs pull --include="Push T/data/panda_pusht/**"
+```
+
+下载完成后，`train.py` 使用此目录作为默认数据集。训练设备可以直接使用共享数据，回放、重新渲染和评估时再准备下文中的场景代码。
 
 ## 1. 在运行设备准备环境
 
@@ -79,10 +99,11 @@ python "Push T/data.py" --source $pushtSource --output "Push T/data/panda_pusht_
 
 公开样例应得到 **3 个回合、134 帧**。检查 `meta/info.json` 的 `codebase_version` 为 `v2.1` 且 `fps` 为 50。`meta/source_episodes.json` 记录来源文件和每回合帧数。旧的 10 Hz 数据应从原始 HDF5 重新导出到新目录，以恢复中间控制步和对应的相机图像。每次导出使用一个新输出目录。
 
-导出自采数据时，把只用于训练的完整回合复制到训练设备的 `Push T/data/raw_local`，将留出的回合或初始布局用于评估。当前 7 条适合验收训练链路，正式训练需要补足示范数量和任务变化。
+要复现或扩充混合数据集，把自采的完整回合复制到训练设备的 `Push T/data/raw_local`。重复传入 `--raw-dir` 可按参数顺序合并多个来源。留出的回合或初始布局用于评估。共享的 10 条适合验收训练链路，正式训练需补充示范。重新导出的数据用 `--dataset` 指定后再训练。
 
 ```powershell
-python "Push T/data.py" --source $pushtSource --raw-dir $pushtRaw --output "Push T/data/panda_pusht"
+$pushtPublic = Join-Path $pushtSource 'data/raw_smoke'
+python "Push T/data.py" --source $pushtSource --raw-dir $pushtPublic --raw-dir $pushtRaw --output "Push T/data/panda_pusht_reexport"
 ```
 
 ## 4. 短训、正式训练与评估

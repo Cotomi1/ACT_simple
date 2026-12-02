@@ -1,3 +1,7 @@
-/data/
+/data/*
+!/data/panda_pusht/
+/data/panda_pusht/*
+!/data/panda_pusht/data/
+!/data/panda_pusht/meta/
 /outputs/
 /Panda-MuJoCo-PushT/

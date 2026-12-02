@@ -26,6 +26,7 @@ conda activate act_simple
 
 - `Lift/data/`：包含 [robomimic 的 Lift PH v1.5 原始数据](https://huggingface.co/datasets/robomimic/robomimic_datasets)（MIT）和已转换的 LeRobot 数据。转换后的 Parquet 已包含相机帧，生成时留下的 `images/` 副本无需共享。
 - `Lift/outputs/checkpoints/010000/`：第 10,000 步 checkpoint。`pretrained_model/` 用于推理，续训还需要 `training_state/`。
+- `Push T/data/panda_pusht/` 提供 50 Hz 的 LeRobot v2.1 训练数据，包含公开项目的 3 条测试示范和本项目自采的 7 条示范。[推 T 下载与训练说明](Push%20T/README.md#下载共享训练数据)
 
 ### 快速检查
 
