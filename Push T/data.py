@@ -84,8 +84,11 @@ def convert(source, raw_dir, output, limit=None, *, fps=FPS, extra_raw_dirs=()):
                     source_dataset=attrs["source_dataset"],
                     source_mode=attrs["source_mode"],
                     source_episode_id=int(attrs["source_episode_id"]),
-                    source_seed=int(attrs["seed"]),
                 )
+                if attrs["seed"] >= 0:
+                    source_info["source_seed"] = int(attrs["seed"])
+                if "source_revision" in attrs:
+                    source_info["source_revision"] = attrs["source_revision"]
             sources.append(source_info)
         (staging / "meta" / "source_episodes.json").write_text(
             json.dumps(sources, indent=2) + "\n", encoding="utf-8",

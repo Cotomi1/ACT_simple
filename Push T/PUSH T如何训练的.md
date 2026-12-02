@@ -91,6 +91,8 @@ python "Push T/data.py" --source $pushtSource @pushtRawArgs --output "Push T/dat
 
 预期得到同样的 **46 条、11,894 帧和 50 Hz**。仓库还包含完整的 `data/maniskill/PushT-v1.zip`，可用 `adapt_maniskill.py --inspect` 查看三组官方示范。鼠标采集、动作回放和重新适配官方示范的命令见 [Push T README](README.md)。
 
+需要训练包含 Isaac Lab 示范的扩展版时，先按 README 下载、复放和重新导出，再把 `train.py --dataset` 指向 `Push T/data/panda_pusht_with_isaac_lab`。[Isaac Lab 数据适配步骤](README.md#6-加入-isaac-lab-panda-push-t)
+
 ## 备用下载方法
 
 从仓库根目录在 PowerShell 中执行。命令按当前提交从 GitHub 下载缺失的 Push T 大文件，校验 SHA-256 后替换 Git LFS 指针。已正确下载的文件会跳过。

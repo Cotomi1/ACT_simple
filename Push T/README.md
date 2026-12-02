@@ -9,17 +9,29 @@
 - 采集、原始回放、LeRobot v2.1 转换、ACT 训练入口和 checkpoint 推理均已接通。当前本地保留 7 条自采成功示范，原始 HDF5 可以回放，正式 ACT 训练在训练设备进行。
 - 推 T 的默认数据和策略频率为 **50 Hz**，与原始录制和底层控制器频率一致。早期 8 条示范的动作标签复测中，10 Hz、25 Hz 和 50 Hz 分别成功回放 3/8、5/8 和 8/8。这些结果衡量示范动作的复现程度。策略表现用留出的起始布局评估。
 - Git 共享运行所需的 Panda 场景与采集代码、基线和混合训练集、可重新导出的 HDF5 和官方压缩包。新采集数据默认进入本地 `data/raw_local/`，训练输出保存在本地 `outputs/`。
-- `environment.py` 恢复示范中保存的场景和相机。`data.py` 负责转换，`train.py` 启动 ACT 训练，`infer.py` 负责回放和策略评估。外部示范的两个入口归在本目录，见下表。
+- `environment.py` 恢复示范中保存的场景和相机。`data.py` 负责转换，`train.py` 启动 ACT 训练，`infer.py` 负责回放和策略评估。
 
 | 文件或目录 | 用途 |
 | --- | --- |
 | `adapt_maniskill.py` | 把 ManiSkill 的关节状态恢复为推杆轨迹，在当前 MuJoCo 场景重新执行并记录通过验收的回合。 |
+| `adapt_isaac_lab.py` | 下载固定版本的 Isaac Lab 示范，按本项目的 T 块形状和推杆接触位置转换轨迹，并在 MuJoCo 中验收。 |
 | `map_pusht.py` | 读取 Diffusion Policy 原始 Zarr，按两组标定点把二维位置转换为桌面米制坐标，导出 `reference_*.npz` 和 `manifest.json` 供仿真回放。 |
 | `Panda-MuJoCo-PushT/` | 运行所需的公开 MuJoCo 场景、机器人网格、采集脚本和 3 条测试示范。 |
 | `data/maniskill/` | 完整 ManiSkill 官方压缩包和本机新生成的适配结果。 |
+| `data/isaac_lab/` | 从上游下载的 Isaac Lab `.npz`、本地验收日志及通过验收的 HDF5。 |
 | `data/recordings/` | 共享的 7 条自采 HDF5、36 条通过复验的 ManiSkill HDF5 和批量回放的验收日志。共享副本已移除 XML 中的录制机器网格路径。 |
 | `data/panda_pusht_maniskill/` | 46 条示范的 50 Hz 混合训练集。 |
+| `data/panda_pusht_with_isaac_lab/` | 加入 2 条 Isaac Lab 适配示范后本地生成的 48 条混合训练集。 |
 | `data/raw_local/`、`data/panda_pusht/` | 分别存放本机新采集的 HDF5 与 10 条示范的训练基线。 |
+
+## 数据集来源
+
+| 来源 | 在项目中的用途 |
+| --- | --- |
+| HarunSMetin 的 Panda MuJoCo Push-T | 3 条公开的脚本测试示范，直接在同一套 MuJoCo 场景中渲染和转换。[原始数据](https://github.com/HarunSMetin/PushT-Franka-Panda-imitation-learning/tree/efad682df6e53497c9adfb32488ba8c4f3bc8367/data/raw_smoke) |
+| 本项目的鼠标遥操作 | 7 条自行采集的 Panda MuJoCo 示范，原始 HDF5 位于 `data/recordings/raw_local/`。 |
+| ManiSkill 官方 PushT-v1 | 原始压缩包包含 2,606 条示范。其中 36 条通过本项目 MuJoCo 复验，进入共享的 46 条混合训练集。[官方数据](https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/main/demos/PushT-v1.zip) |
+| Hemoritris 的 Isaac Lab Franka Panda Push-T | 原始文件包含 204 条键盘遥操作轨迹。其中 2 条通过本地 MuJoCo 复验，进入本地的 48 条混合训练集。[固定版本的数据文件](https://github.com/Hemoritris/PushT-with-Franka-Panda/blob/99b4ce4e0a55e46f12a2acac5780e7857235f419/demonstrations/push_t_demos.npz) |
 
 ## 下载共享训练数据
 
@@ -182,7 +194,39 @@ python "Push T/train.py" --dataset "Push T/data/panda_pusht_maniskill" --output 
 python "Push T/data.py" --source $pushtSource --raw-dir $pushtPublic --raw-dir $pushtRaw --raw-dir "Push T/data/maniskill/replays_trial" --output "Push T/data/panda_pusht_maniskill_trial"
 ```
 
-## 6. 其他二维示范
+## 6. 加入 Isaac Lab Panda Push-T
+
+源文件 `demonstrations/push_t_demos.npz` 有 **204 条轨迹、68,154 帧**。遥操作仿真按 `1/120` 秒的物理步长、每两个物理步记录一次，控制频率为 **60 Hz**。每帧记录 T 块位置和姿态、Panda 机械手实测 XY 和下一步目标 XY。采集脚本允许保存未完成的回合。上游固定版本没有给示范文件标注再分发许可。GitHub 提供适配代码和复现命令，原始数据直接从发布者处下载，回放及派生训练集在本地生成。[上游仓库](https://github.com/Hemoritris/PushT-with-Franka-Panda/tree/99b4ce4e0a55e46f12a2acac5780e7857235f419)
+
+脚本以源示范中最后一个接近源目标的 T 块位姿为参照，对齐本项目的目标姿态。它使用实测机械手路径，在接触附近按 T 块轮廓修正了短茎与长茎、原机械手与圆推杆之间的差异。控制指令在现有 MuJoCo 控制器中以 **50 Hz** 执行，首次回放和训练标签复放都要达到 **90% 覆盖率并保持 0.5 秒**。通过后的图像和动作取自本项目 MuJoCo 回放，`source_episodes.json` 保留源轨迹编号与提交版本。
+
+本次检查了全部 204 条，203 条具备接近源目标的记录并执行了回放。5 条首次达标，2 条的训练标签复放也通过，源轨迹编号为 **15 和 73**（从 0 开始）。它们新增 **703 帧**，合并后为 **48 条、12,597 帧，50 Hz 的 LeRobot v2.1**。低通过率反映当前轨迹映射在两套场景中的复现程度。
+
+从仓库根目录，在 `pusht-collect` 或 `act-pusht` 环境下载并回放。下载会核对文件 SHA-256，逐条验收结果保存在 `data/isaac_lab/replays/replays.jsonl`。
+
+```powershell
+python "Push T/adapt_isaac_lab.py" --download
+python "Push T/adapt_isaac_lab.py" --inspect
+python "Push T/adapt_isaac_lab.py" --output "Push T/data/isaac_lab/replays"
+```
+
+切换到 `act-pusht`，拉取共享的 Push T 文件后，将通过验收的 Isaac Lab 回放与原有 46 条示范重新导出到新目录。
+
+```powershell
+conda activate act-pusht
+$pushtSource = 'Push T/Panda-MuJoCo-PushT'
+$pushtRawArgs = @('--raw-dir', "$pushtSource/data/raw_smoke", '--raw-dir', 'Push T/data/recordings/raw_local')
+foreach ($run in Get-ChildItem 'Push T/data/recordings/maniskill' -Directory | Sort-Object Name) {
+    foreach ($part in Get-ChildItem -LiteralPath $run.FullName -Directory | Sort-Object Name) {
+        $pushtRawArgs += @('--raw-dir', $part.FullName)
+    }
+}
+$pushtRawArgs += @('--raw-dir', 'Push T/data/isaac_lab/replays')
+python "Push T/data.py" --source $pushtSource @pushtRawArgs --output "Push T/data/panda_pusht_with_isaac_lab"
+python "Push T/train.py" --dataset "Push T/data/panda_pusht_with_isaac_lab" --output "Push T/outputs/act_with_isaac_lab" --device cuda --steps 10000 --batch-size 8
+```
+
+## 7. 其他二维示范
 
 `map_pusht.py` 是 Diffusion Policy 原版二维示范的坐标标定工具。它读取解压后的 Zarr、拆分回合，并根据标定点和轴方向，将二维推头目标、实测推头和 T 块位置转换为 Panda 桌面的米制参考坐标。导出的 `.npz` 供后续仿真回放使用。
 

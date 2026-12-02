@@ -10,6 +10,7 @@ import numpy as np
 
 from data import ROOT
 from environment import use_source
+from retarget import record_replay, rotation
 
 
 ARCHIVE = ROOT / "data" / "maniskill" / "PushT-v1.zip"
@@ -29,11 +30,6 @@ def read_catalog(archive, mode):
     if settings["env_id"] != "PushT-v1" or settings["env_kwargs"]["control_mode"] != mode:
         raise ValueError("Expected the official PushT-v1 demonstration archive")
     return catalog["episodes"]
-
-
-def rotation(yaw):
-    c, s = np.cos(yaw), np.sin(yaw)
-    return np.array([[c, -s], [s, c]])
 
 
 def tip_positions(states, env, fk_data):
@@ -79,63 +75,6 @@ def map_episode(group, env, fk_data, scale):
     return (tip - goal_xy) @ transform.T + env.target_pose[:2], block_pose
 
 
-def command_path(tip, env):
-    bounded = np.clip(tip, env.ctrl.ws_lo, env.ctrl.ws_hi)
-    distance = np.linalg.norm(np.diff(bounded, axis=0), axis=1)
-    # Lengthen fast segments to respect the existing MuJoCo controller's speed limit.
-    duration = np.maximum(1 / SOURCE_FPS, distance / (env.ctrl.max_step * env.control_hz))
-    source_times = np.r_[0.0, np.cumsum(duration)]
-    count = int(np.ceil(source_times[-1] * env.control_hz))
-    ticks = np.minimum(np.arange(1, count + 1) / env.control_hz, source_times[-1])
-    targets = np.column_stack([np.interp(ticks, source_times, axis) for axis in bounded.T])
-    return bounded[0], np.concatenate((targets, np.repeat(targets[-1:], env.hold_steps, axis=0)))
-
-
-def verify_action_replay(env, state, initial_target, actions):
-    from pusht.env import PushTEnv
-
-    check = PushTEnv(
-        scene_cfg=env.scene_cfg, collect_cfg=env.collect_cfg, xml=env.xml, model=env.model,
-    )
-    check.set_state(state, cmd_xy=initial_target)
-    peak = check.observe()["coverage"]
-    # Match the float32 absolute XY targets written by data.py at the native 50 Hz.
-    for action in np.asarray(actions, dtype=np.float32):
-        obs = check.step(action)
-        peak = max(peak, obs["coverage"])
-    return {"success": obs["success"], "peak_coverage": peak, "final_coverage": obs["coverage"]}
-
-
-def record_replay(env, recorder, tip, block_pose, episode, mode):
-    initial_tip, commands = command_path(tip, env)
-    obs = env.reset(block_pose=block_pose, tip_xy=initial_tip)
-    peak = obs["coverage"]
-    if peak >= env.success_cov:
-        return {"success": False, "reason": "initially_solved", "peak_coverage": peak, "final_coverage": peak}
-    recorder.start(
-        episode["episode_seed"], obs["block_pose"], obs["tip_xy"],
-        source_dataset=SOURCE_DATASET, source_mode=mode, source_episode_id=episode["episode_id"],
-    )
-    for command in commands:
-        state, before = env.get_state(), obs
-        obs = env.step(command)
-        recorder.record(state, before, command, mouse_down=False)
-        peak = max(peak, obs["coverage"])
-        if obs["success"]:
-            break
-    result = {"success": obs["success"], "peak_coverage": peak, "final_coverage": obs["coverage"]}
-    if obs["success"]:
-        verified = verify_action_replay(env, recorder.buf["state"][0], recorder.meta["init_cmd_xy"],
-                                        recorder.buf["action_xy"])
-        result["action_replay"] = verified
-        if verified["success"]:
-            result["file"] = recorder.save(True, note="Retargeted ManiSkill PushT-v1 replay").name
-            return result
-        result.update(success=False, reason="float32_action_replay_failed")
-    recorder.discard()
-    return result
-
-
 def adapt(args):
     use_source(args.source)
     import h5py
@@ -170,7 +109,11 @@ def adapt(args):
                 if not episode["success"] or not group["success"][-1]:
                     raise ValueError(f"Unexpected failed source episode {episode_id} in official archive")
                 tip, block_pose = map_episode(group, env, fk_data, scale)
-                result = record_replay(env, recorder, tip, block_pose, episode, args.mode)
+                result = record_replay(
+                    env, recorder, tip, block_pose, SOURCE_FPS,
+                    note="Retargeted ManiSkill PushT-v1 replay", seed=episode["episode_seed"],
+                    source_dataset=SOURCE_DATASET, source_mode=args.mode, source_episode_id=episode_id,
+                )
                 saved += result["success"]
                 log.write(json.dumps({
                     "source_mode": args.mode, "source_offset": index,
