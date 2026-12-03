@@ -1,0 +1,167 @@
+"""Replay a recorded Panda Push-T episode or evaluate an ACT checkpoint."""
+
+import argparse
+import json
+from pathlib import Path
+
+from environment import (
+    CHECKPOINT_METADATA, FPS, IMAGE_KEY, IMAGE_SIZE, PANDA_RECORDINGS, PANDA_SOURCE, STATE_KEY, controls_per_action,
+    interval_targets, make_environment, policy_observation, use_source,
+)
+
+
+def load_policy(checkpoint, device):
+    import draccus
+    import torch
+    from lerobot.configs.policies import PreTrainedConfig
+    from lerobot.policies.act.configuration_act import ACTConfig
+    from lerobot.policies.act.modeling_act import ACTPolicy
+
+    if device == "cuda" and not torch.cuda.is_available():
+        raise ValueError("CUDA is unavailable. Pass --device cpu or check the training machine's GPU.")
+    if not (checkpoint / "model.safetensors").is_file():
+        raise ValueError(f"Pass the checkpoint's pretrained_model directory: {checkpoint}")
+    # Load locally as in Lift, avoiding LeRobot 0.3.3's locked config temp file on Windows.
+    with (checkpoint / "config.json").open(encoding="utf-8") as file, draccus.config_type("json"):
+        config = draccus.load(PreTrainedConfig, file)
+    expected_inputs = {STATE_KEY: (2,), IMAGE_KEY: (3, IMAGE_SIZE, IMAGE_SIZE)}
+    if not isinstance(config, ACTConfig) or (
+        {key: tuple(feature.shape) for key, feature in config.input_features.items()} != expected_inputs
+        or {key: tuple(feature.shape) for key, feature in config.output_features.items()} != {"action": (2,)}
+    ):
+        raise ValueError(f"Expected a Push-T ACT checkpoint: {checkpoint}")
+    config.device = device
+    config.pretrained_backbone_weights = None
+    return ACTPolicy.from_pretrained(checkpoint, config=config, strict=True)
+
+
+def checkpoint_fps(checkpoint, override):
+    metadata = checkpoint / CHECKPOINT_METADATA
+    if not metadata.is_file():
+        if override is None:
+            raise ValueError("Checkpoint has no action frequency. Pass --fps used for training "
+                             "(10 for older Push-T checkpoints).")
+        return override
+    saved = json.loads(metadata.read_text(encoding="utf-8"))["fps"]
+    if override is not None and saved != override:
+        raise ValueError(f"Checkpoint was trained at {saved} Hz, but --fps is {override}")
+    return saved
+
+
+def replay(env, episode, capture, *, fps=FPS, replay_actions=False):
+    import numpy as np
+
+    stride = controls_per_action(env.control_hz, fps)
+    env.set_state(episode["state"][0], cmd_xy=episode["attrs"]["init_cmd_xy"])
+    commands = episode["setpoint_xy"]
+    if replay_actions:
+        targets = interval_targets(episode["action_xy"], stride)
+        commands = np.repeat(targets, stride, axis=0)[:len(commands)]
+    errors = []
+    peak = env.observe()["coverage"]
+    for t, setpoint in enumerate(commands):
+        tip_xy = env.tip_xyz()[:2]
+        errors.append(np.linalg.norm(tip_xy - episode["tip_xy"][t]))
+        if t % stride == 0:
+            capture(tip_xy)
+        obs = env.step(setpoint)
+        peak = max(peak, obs["coverage"])
+    capture(obs["tip_xy"])
+    print(f"Tip RMSE against recording: {np.sqrt(np.mean(np.square(errors))) * 1000:.2f} mm")
+    return obs, peak
+
+
+def run_policy(env, policy, seed, steps, capture, *, fps=FPS):
+    import torch
+
+    stride = controls_per_action(env.control_hz, fps)
+    policy.reset()
+    obs = env.reset(seed=seed)
+    peak = obs["coverage"]
+    with torch.inference_mode():
+        for _ in range(steps):
+            frame = capture(obs["tip_xy"])
+            batch = {}
+            for key, value in frame.items():
+                tensor = torch.from_numpy(value)
+                if key == IMAGE_KEY:
+                    tensor = tensor.permute(2, 0, 1).float().div(255)
+                batch[key] = tensor.unsqueeze(0).to(policy.config.device)
+            target = policy.select_action(batch)[0].cpu().numpy()
+            for _ in range(stride):
+                obs = env.step(target)
+                peak = max(peak, obs["coverage"])
+                if obs["success"]:
+                    capture(obs["tip_xy"])
+                    return obs, peak
+        capture(obs["tip_xy"])
+    return obs, peak
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=PANDA_SOURCE, help="Panda Push-T scene directory")
+    parser.add_argument("--episode", type=Path, default=PANDA_RECORDINGS / "episode_000000.hdf5",
+                        help="HDF5 with scene and camera settings")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--replay", action="store_true", help="Run the recorded commands from the initial state")
+    mode.add_argument("--replay-actions", action="store_true", help="Replay the exported action targets")
+    mode.add_argument("--checkpoint", type=Path, help="ACT checkpoint's pretrained_model directory")
+    parser.add_argument("--fps", type=int, help=f"Replay frequency (default: {FPS} Hz) or legacy checkpoint frequency")
+    parser.add_argument("--seed", type=int, default=42, help="New layout for policy evaluation")
+    parser.add_argument("--steps", type=int, help="Maximum policy steps (default: 40 s at the checkpoint frequency)")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--video", type=Path, help="Optional new MP4 path")
+    args = parser.parse_args()
+    if (args.steps is not None and args.steps < 1) or args.seed < 0:
+        parser.error("--steps must be positive and --seed nonnegative")
+
+    try:
+        use_source(args.source)
+        from pusht.recorder import load_episode
+
+        episode = load_episode(args.episode)
+        fps = checkpoint_fps(args.checkpoint, args.fps) if args.checkpoint else (
+            FPS if args.fps is None else args.fps
+        )
+        controls_per_action(episode["attrs"]["control_hz"], fps)
+        policy = load_policy(args.checkpoint, args.device) if args.checkpoint else None
+        env, renderer = make_environment(episode)
+        writer = None
+        try:
+            if args.video:
+                import cv2
+
+                if args.video.exists():
+                    raise ValueError(f"Choose a new video path: {args.video}")
+                args.video.parent.mkdir(parents=True, exist_ok=True)
+                writer = cv2.VideoWriter(
+                    str(args.video), cv2.VideoWriter_fourcc(*"mp4v"), fps, (IMAGE_SIZE, IMAGE_SIZE),
+                )
+                if not writer.isOpened():
+                    raise ValueError(f"Cannot open MP4 writer: {args.video}")
+
+            def capture(tip_xy):
+                frame = policy_observation(env, renderer, tip_xy)
+                if writer is not None:
+                    writer.write(cv2.cvtColor(frame[IMAGE_KEY], cv2.COLOR_RGB2BGR))
+                return frame
+
+            if policy is None:
+                obs, peak = replay(
+                    env, episode, capture if writer is not None else lambda _: None,
+                    fps=fps, replay_actions=args.replay_actions,
+                )
+            else:
+                obs, peak = run_policy(env, policy, args.seed, args.steps or 40 * fps, capture, fps=fps)
+        finally:
+            if writer is not None:
+                writer.release()
+            renderer.close()
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
+    print(f"{fps} Hz | Success: {obs['success']} | peak coverage: {peak:.1%} | final coverage: {obs['coverage']:.1%}")
+
+
+if __name__ == "__main__":
+    main()

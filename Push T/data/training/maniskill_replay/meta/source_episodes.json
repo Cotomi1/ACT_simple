@@ -1,0 +1,468 @@
+[
+  {
+    "raw_dir": "panda_mujoco",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 50,
+    "frames": 50,
+    "raw_path": "data/panda_mujoco/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "panda_mujoco",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 41,
+    "frames": 41,
+    "raw_path": "data/panda_mujoco/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "panda_mujoco",
+    "file": "episode_000002.hdf5",
+    "raw_steps": 43,
+    "frames": 43,
+    "raw_path": "data/panda_mujoco/episode_000002.hdf5"
+  },
+  {
+    "raw_dir": "published",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 759,
+    "frames": 759,
+    "raw_path": "data/self_collected/published/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "published",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 712,
+    "frames": 712,
+    "raw_path": "data/self_collected/published/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "published",
+    "file": "episode_000003.hdf5",
+    "raw_steps": 945,
+    "frames": 945,
+    "raw_path": "data/self_collected/published/episode_000003.hdf5"
+  },
+  {
+    "raw_dir": "published",
+    "file": "episode_000004.hdf5",
+    "raw_steps": 705,
+    "frames": 705,
+    "raw_path": "data/self_collected/published/episode_000004.hdf5"
+  },
+  {
+    "raw_dir": "published",
+    "file": "episode_000005.hdf5",
+    "raw_steps": 654,
+    "frames": 654,
+    "raw_path": "data/self_collected/published/episode_000005.hdf5"
+  },
+  {
+    "raw_dir": "published",
+    "file": "episode_000006.hdf5",
+    "raw_steps": 707,
+    "frames": 707,
+    "raw_path": "data/self_collected/published/episode_000006.hdf5"
+  },
+  {
+    "raw_dir": "published",
+    "file": "episode_000007.hdf5",
+    "raw_steps": 685,
+    "frames": 685,
+    "raw_path": "data/self_collected/published/episode_000007.hdf5"
+  },
+  {
+    "raw_dir": "part_0000",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 188,
+    "frames": 188,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 10,
+    "source_seed": 1956696334,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0000/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0000",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 367,
+    "frames": 367,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 31,
+    "source_seed": 1569184122,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0000/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "part_0000",
+    "file": "episode_000002.hdf5",
+    "raw_steps": 215,
+    "frames": 215,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 57,
+    "source_seed": 1480856810,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0000/episode_000002.hdf5"
+  },
+  {
+    "raw_dir": "part_0000",
+    "file": "episode_000003.hdf5",
+    "raw_steps": 110,
+    "frames": 110,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 65,
+    "source_seed": 40022731,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0000/episode_000003.hdf5"
+  },
+  {
+    "raw_dir": "part_0000",
+    "file": "episode_000004.hdf5",
+    "raw_steps": 113,
+    "frames": 113,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 67,
+    "source_seed": 1187281619,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0000/episode_000004.hdf5"
+  },
+  {
+    "raw_dir": "part_0000",
+    "file": "episode_000005.hdf5",
+    "raw_steps": 245,
+    "frames": 245,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 73,
+    "source_seed": 213224858,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0000/episode_000005.hdf5"
+  },
+  {
+    "raw_dir": "part_0111",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 218,
+    "frames": 218,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 159,
+    "source_seed": 717883303,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0111/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0111",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 370,
+    "frames": 370,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 251,
+    "source_seed": 172075992,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0111/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "part_0222",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 171,
+    "frames": 171,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 290,
+    "source_seed": 535433764,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0222/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0222",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 167,
+    "frames": 167,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 324,
+    "source_seed": 329202534,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0222/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "part_0222",
+    "file": "episode_000002.hdf5",
+    "raw_steps": 134,
+    "frames": 134,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 343,
+    "source_seed": 1429296420,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0222/episode_000002.hdf5"
+  },
+  {
+    "raw_dir": "part_0222",
+    "file": "episode_000003.hdf5",
+    "raw_steps": 108,
+    "frames": 108,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 384,
+    "source_seed": 583395262,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0222/episode_000003.hdf5"
+  },
+  {
+    "raw_dir": "part_0333",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 188,
+    "frames": 188,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 408,
+    "source_seed": 1767880523,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0333/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0333",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 230,
+    "frames": 230,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 409,
+    "source_seed": 5237569,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0333/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "part_0444",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 198,
+    "frames": 198,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 528,
+    "source_seed": 1258504004,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0444/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0444",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 200,
+    "frames": 200,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 532,
+    "source_seed": 1471038838,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0444/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "part_0444",
+    "file": "episode_000002.hdf5",
+    "raw_steps": 71,
+    "frames": 71,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 571,
+    "source_seed": 1702507988,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0444/episode_000002.hdf5"
+  },
+  {
+    "raw_dir": "part_0444",
+    "file": "episode_000003.hdf5",
+    "raw_steps": 172,
+    "frames": 172,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 613,
+    "source_seed": 719539478,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0444/episode_000003.hdf5"
+  },
+  {
+    "raw_dir": "part_0444",
+    "file": "episode_000004.hdf5",
+    "raw_steps": 117,
+    "frames": 117,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 629,
+    "source_seed": 1095987638,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0444/episode_000004.hdf5"
+  },
+  {
+    "raw_dir": "part_0444",
+    "file": "episode_000005.hdf5",
+    "raw_steps": 165,
+    "frames": 165,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 637,
+    "source_seed": 1525333371,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0444/episode_000005.hdf5"
+  },
+  {
+    "raw_dir": "part_0555",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 219,
+    "frames": 219,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 723,
+    "source_seed": 1068706177,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0555/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0555",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 283,
+    "frames": 283,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 742,
+    "source_seed": 1760344982,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0555/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "part_0555",
+    "file": "episode_000002.hdf5",
+    "raw_steps": 196,
+    "frames": 196,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 765,
+    "source_seed": 643864815,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0555/episode_000002.hdf5"
+  },
+  {
+    "raw_dir": "part_0555",
+    "file": "episode_000003.hdf5",
+    "raw_steps": 243,
+    "frames": 243,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 767,
+    "source_seed": 264197154,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0555/episode_000003.hdf5"
+  },
+  {
+    "raw_dir": "part_0666",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 163,
+    "frames": 163,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 789,
+    "source_seed": 1261930456,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0666/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0666",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 202,
+    "frames": 202,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 791,
+    "source_seed": 419357474,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0666/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "part_0666",
+    "file": "episode_000002.hdf5",
+    "raw_steps": 143,
+    "frames": 143,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 819,
+    "source_seed": 1578663284,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0666/episode_000002.hdf5"
+  },
+  {
+    "raw_dir": "part_0666",
+    "file": "episode_000003.hdf5",
+    "raw_steps": 199,
+    "frames": 199,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 834,
+    "source_seed": 612685976,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0666/episode_000003.hdf5"
+  },
+  {
+    "raw_dir": "part_0666",
+    "file": "episode_000004.hdf5",
+    "raw_steps": 134,
+    "frames": 134,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 863,
+    "source_seed": 1772190974,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0666/episode_000004.hdf5"
+  },
+  {
+    "raw_dir": "part_0777",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 209,
+    "frames": 209,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 970,
+    "source_seed": 638955052,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0777/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0777",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 181,
+    "frames": 181,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pos",
+    "source_episode_id": 973,
+    "source_seed": 1330511657,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pos/part_0777/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "part_0333",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 70,
+    "frames": 70,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pose",
+    "source_episode_id": 490,
+    "source_seed": 278008524,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pose/part_0333/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0555",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 242,
+    "frames": 242,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pose",
+    "source_episode_id": 830,
+    "source_seed": 740604344,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pose/part_0555/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0666",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 173,
+    "frames": 173,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_ee_delta_pose",
+    "source_episode_id": 993,
+    "source_seed": 1762572933,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_ee_delta_pose/part_0666/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0111",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 77,
+    "frames": 77,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_joint_delta_pos",
+    "source_episode_id": 226,
+    "source_seed": 2115785288,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_joint_delta_pos/part_0111/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "part_0888",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 112,
+    "frames": 112,
+    "source_dataset": "ManiSkill/PushT-v1",
+    "source_mode": "pd_joint_delta_pos",
+    "source_episode_id": 990,
+    "source_seed": 1762398330,
+    "raw_path": "data/maniskill_processed/replay/replays_pd_joint_delta_pos/part_0888/episode_000000.hdf5"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "baseline": "panda_pusht_with_isaac_lab",
+  "sources": {
+    "Hemoritris/PushT-with-Franka-Panda": {
+      "source_trajectories": 204,
+      "above_initial_coverage_limit": 134,
+      "outside_workspace": 9,
+      "eligible": 58,
+      "already_in_baseline": 2,
+      "no_source_goal_pose": 1,
+      "selected": 58
+    },
+    "ManiSkill/PushT-v1": {
+      "source_trajectories": 2606,
+      "above_initial_coverage_limit": 716,
+      "eligible": 223,
+      "already_in_baseline": 36,
+      "outside_workspace": 39,
+      "duplicate_seed": 1592,
+      "selected": 223
+    }
+  }
+}

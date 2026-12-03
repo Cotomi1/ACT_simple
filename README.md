@@ -26,8 +26,8 @@ conda activate act_simple
 
 - `Lift/data/`：包含 [robomimic 的 Lift PH v1.5 原始数据](https://huggingface.co/datasets/robomimic/robomimic_datasets)（MIT）和已转换的 LeRobot 数据。转换后的 Parquet 已包含相机帧，生成时留下的 `images/` 副本无需共享。
 - `Lift/outputs/checkpoints/010000/`：第 10,000 步 checkpoint。`pretrained_model/` 用于推理，续训还需要 `training_state/`。
-- `Push T/data/panda_pusht_maniskill/` 提供 46 条、11,894 帧的 50 Hz 混合训练集。仓库同时提供 Panda 场景、可用于重建训练集的 HDF5、完整 ManiSkill 官方压缩包和 10 条示范的基线数据。[推 T 下载与训练说明](Push%20T/PUSH%20T如何训练的.md)
-- Push T 也可加入 Isaac Lab Franka Panda 的键盘遥操作示范，从固定版本下载并在 MuJoCo 中验收后本地生成扩展训练集。[数据集来源](Push%20T/README.md#数据集来源) · [Isaac Lab 适配步骤](Push%20T/README.md#6-加入-isaac-lab-panda-push-t)
+- `Push T/data/training/maniskill_expanded/` 提供 269 条、142,342 帧的 50 Hz 训练集。仓库同时提供 Panda 仿真、分来源的 HDF5、ManiSkill 官方压缩包和 10 条示范的基线。[推 T 下载与训练说明](Push%20T/PUSH%20T如何训练的.md)
+- 含 Isaac Lab Franka Panda 的 329 条训练集可从固定版本下载源数据后在本地复现。[全部数据集来源](Push%20T/README.md#数据集来源) · [本地复现](Push%20T/README.md#重建含-isaac-lab-的本地数据)
 
 ### 快速检查
 
