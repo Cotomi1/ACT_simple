@@ -1,0 +1,8 @@
+{
+  "source_dataset": "yueduduo/isaac_pusht",
+  "source_revision": "5c8dd32f9841acc266121b6fb2d726940d0ebdf5",
+  "source_episodes": 200,
+  "results": {
+    "source_yaw_resampled_xy": 200
+  }
+}

@@ -11,12 +11,14 @@
 /data/isaac_lab_processed/*
 !/data/isaac_lab_processed/replay/
 !/data/isaac_lab_processed/replan/
+!/data/yueduduo_isaac_processed/
 !/data/training/
 /data/training/*
 !/data/training/baseline/
 !/data/training/maniskill_replay/
 !/data/training/maniskill_expanded/
 !/data/training/all_sources/
+!/data/training/all_sources_yueduduo/
 !/data/training/replan_selection.json
 /data/training/*/images/
 /output/

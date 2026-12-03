@@ -1,6 +1,6 @@
 # PUSH T 如何训练
 
-在训练设备上克隆项目，下载 **329 条、185,326 帧、50 Hz** 的完整训练集。从克隆仓库的根目录执行以下命令。正式训练用 NVIDIA GPU，本地也可用 CPU 验证流程。
+在训练设备上克隆项目，下载 **529 条、312,949 帧、50 Hz** 的扩展训练集。从克隆仓库的根目录执行以下命令。正式训练用 NVIDIA GPU，本地也可用 CPU 验证流程。
 
 ## 1. 下载项目和训练集
 
@@ -12,7 +12,7 @@ $env:GIT_LFS_SKIP_SMUDGE = '1'
 git clone https://github.com/Cotomi1/ACT_simple.git
 Remove-Item Env:GIT_LFS_SKIP_SMUDGE
 Set-Location ACT_simple
-git lfs pull --include="Push T/data/training/all_sources/**,Push T/Panda-MuJoCo-PushT/examples/**" --exclude=""
+git lfs pull --include="Push T/data/training/all_sources_yueduduo/**,Push T/Panda-MuJoCo-PushT/examples/**" --exclude=""
 ```
 
 已有项目的电脑用 `git pull --ff-only` 更新，再执行最后一行。Linux 可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Cotomi1/ACT_simple.git`，然后 `cd ACT_simple`，执行相同的下载命令。
@@ -39,12 +39,14 @@ python -c "import mujoco, torch; print('MuJoCo', mujoco.__version__, 'PyTorch', 
 
 ## 3. 检查数据并训练
 
+下面使用 529 条扩展集。如果要复现原来的 329 条实验，先下载 `all_sources/` 的 Git LFS 文件，再把 `$trainData` 改为 `Push T/data/training/all_sources`。[重建扩展训练集](README.md#重建含-yueduduo-的训练集)
+
 ```powershell
-$trainData = 'Push T/data/training/all_sources'
+$trainData = 'Push T/data/training/all_sources_yueduduo'
 python -c "import json; from pathlib import Path; p=Path(r'$trainData'); m=json.loads((p/'meta/info.json').read_text()); print(m['codebase_version'],m['fps'],m['total_episodes'],m['total_frames']); assert len(list(p.glob('data/**/*.parquet')))==m['total_episodes']; assert (p/'data/chunk-000/episode_000000.parquet').open('rb').read(4)==b'PAR1', 'Run git lfs pull'"
 ```
 
-完整训练集应输出 `v2.1 50 329 185326`。仓库也提供 269 条的 ManiSkill 对照集 `data/training/maniskill_expanded/` 和 10 条的基线 `data/training/baseline/`。[数据来源和复现步骤](README.md#数据集来源)
+329 条训练集应输出 `v2.1 50 329 185326`，529 条扩展集应输出 `v2.1 50 529 312949`。仓库也提供 269 条的 ManiSkill 对照集 `data/training/maniskill_expanded/` 和 10 条的基线 `data/training/baseline/`。[数据来源和复现步骤](README.md#数据集来源)
 
 先做 20 步 CPU 短训，检查损失是否为有限数值，以及 checkpoint 是否成功保存。短训跳过预训练视觉权重。
 

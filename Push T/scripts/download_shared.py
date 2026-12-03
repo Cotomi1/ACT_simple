@@ -15,7 +15,7 @@ from environment import ROOT
 
 REPOSITORY = ROOT.parent
 GITHUB_MEDIA = "https://media.githubusercontent.com/media/Cotomi1/ACT_simple"
-QUICK_START = ("Push T/data/training/all_sources/", "Push T/Panda-MuJoCo-PushT/examples/")
+QUICK_START = ("Push T/data/training/all_sources_yueduduo/", "Push T/Panda-MuJoCo-PushT/examples/")
 
 
 def git(*args):

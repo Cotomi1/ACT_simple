@@ -3,7 +3,9 @@
 import argparse
 from contextlib import ExitStack
 import json
+import os
 from pathlib import Path
+from shutil import copy2, copytree
 from tempfile import TemporaryDirectory
 
 from environment import (
@@ -27,7 +29,7 @@ FEATURES = {
 }
 
 
-def convert(source, raw_dir, output, limit=None, *, fps=FPS, extra_raw_dirs=()):
+def convert(source, raw_dir, output, limit=None, *, fps=FPS, extra_raw_dirs=(), base_dataset=None):
     controls_per_action(FPS, fps)
     use_source(source)
     from pusht.recorder import episode_attrs, list_episodes, load_episode
@@ -53,13 +55,18 @@ def convert(source, raw_dir, output, limit=None, *, fps=FPS, extra_raw_dirs=()):
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temp, ExitStack() as cleanup:
         staging = Path(temp) / "dataset"
-        dataset = LeRobotDataset.create(
-            repo_id=DATASET_ID, root=staging, fps=fps, robot_type="panda_stick",
-            features=FEATURES, use_videos=False, video_backend="pyav",
-            image_writer_threads=4,
-        )
+        if base_dataset is None:
+            dataset = LeRobotDataset.create(
+                repo_id=DATASET_ID, root=staging, fps=fps, robot_type="panda_stick",
+                features=FEATURES, use_videos=False, video_backend="pyav",
+                image_writer_threads=4,
+            )
+            sources = []
+        else:
+            sources = stage_base_dataset(base_dataset, staging, fps)
+            dataset = LeRobotDataset(DATASET_ID, root=staging, video_backend="pyav", download_videos=False)
+            dataset.start_image_writer(num_threads=4)
         cleanup.callback(dataset.stop_image_writer)
-        sources = []
         for path in tqdm(paths, desc="Panda Push-T episodes"):
             episode = load_episode(path)
             stride = controls_per_action(episode["attrs"]["control_hz"], fps)
@@ -96,12 +103,41 @@ def convert(source, raw_dir, output, limit=None, *, fps=FPS, extra_raw_dirs=()):
                     source_info["source_revision"] = attrs["source_revision"]
                 if "generation_method" in attrs:
                     source_info["generation_method"] = attrs["generation_method"]
+                if "layout_method" in attrs:
+                    source_info["layout_method"] = attrs["layout_method"]
+                if "layout_shift_m" in attrs:
+                    source_info["layout_shift_m"] = float(attrs["layout_shift_m"])
             sources.append(source_info)
         (staging / "meta" / "source_episodes.json").write_text(
             json.dumps(sources, indent=2) + "\n", encoding="utf-8",
         )
         staging.rename(output)
     print(f"Wrote {len(sources)} episodes and {dataset.num_frames} frames at {fps} Hz to {output}")
+
+
+def stage_base_dataset(base, staging, fps):
+    meta = base / "meta"
+    info = json.loads((meta / "info.json").read_text(encoding="utf-8"))
+    if info["codebase_version"] != "v2.1" or info["fps"] != fps or info["total_videos"]:
+        raise ValueError("The base must use the same LeRobot v2.1 frequency and embedded RGB format")
+    for name, expected in FEATURES.items():
+        feature = info["features"].get(name)
+        if not feature or feature["dtype"] != expected["dtype"] or tuple(feature["shape"]) != expected["shape"]:
+            raise ValueError(f"Incompatible base feature: {name}")
+    sources = json.loads((meta / "source_episodes.json").read_text(encoding="utf-8"))
+    paths = sorted((base / "data").glob("chunk-*/episode_*.parquet"))
+    if len(paths) != info["total_episodes"] or len(sources) != len(paths):
+        raise ValueError("The base dataset is missing Parquet episodes or source records")
+    copytree(meta, staging / "meta")
+    # Episodes are immutable. Only the copied metadata is modified when appending.
+    for path in paths:
+        dest = staging / path.relative_to(base)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.link(path, dest)
+        except OSError:
+            copy2(path, dest)
+    return sources
 
 
 def preset_directories(preset):
@@ -132,6 +168,7 @@ def main():
                         help="HDF5 directory, repeat to combine directories (default: data/panda_mujoco)")
     inputs.add_argument("--preset", choices=("baseline", "shared", "all"), help="Export a documented data recipe")
     parser.add_argument("--output", type=Path, default=DATA_ROOT / "training" / "export")
+    parser.add_argument("--base-dataset", type=Path, help="Append to a copy of an existing local Push-T dataset")
     parser.add_argument("--fps", type=int, default=FPS, help=f"Dataset frequency (default: {FPS} Hz)")
     parser.add_argument("--episodes", type=int, help="Convert at most N successful episodes")
     args = parser.parse_args()
@@ -141,7 +178,7 @@ def main():
         directories = preset_directories(args.preset) if args.preset else args.raw_dir or [PANDA_RECORDINGS]
         convert(
             args.source, directories[0], args.output.resolve(), args.episodes,
-            fps=args.fps, extra_raw_dirs=directories[1:],
+            fps=args.fps, extra_raw_dirs=directories[1:], base_dataset=args.base_dataset,
         )
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
