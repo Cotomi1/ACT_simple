@@ -47,7 +47,7 @@ def download(entry, revision):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all", action="store_true", help="Get all shared Push-T data, including raw HDF5 and ZIP")
+    parser.add_argument("--all", action="store_true", help="Get all shared Push-T data, including HDF5 and baseline data")
     args = parser.parse_args()
     revision = git("rev-parse", "HEAD").strip()
     items = json.loads(git("lfs", "ls-files", "--json", "--include=Push T/**"))["files"]

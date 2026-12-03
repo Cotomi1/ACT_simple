@@ -3,9 +3,6 @@
 /data/self_collected/*
 !/data/self_collected/published/
 !/data/panda_mujoco/
-!/data/maniskill_original/
-/data/maniskill_original/*
-!/data/maniskill_original/PushT-v1.zip
 !/data/maniskill_processed/
 /data/maniskill_processed/*
 !/data/maniskill_processed/replay/

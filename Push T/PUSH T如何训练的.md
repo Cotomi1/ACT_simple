@@ -17,7 +17,7 @@ git lfs pull --include="Push T/data/training/maniskill_expanded/**,Push T/data/p
 
 已有项目的电脑用 `git pull --ff-only` 更新，再执行最后一行。Linux 可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Cotomi1/ACT_simple.git`，然后 `cd ACT_simple`，执行相同的下载命令。
 
-首次只需下载训练表、评估示范和 Git 自带的仿真文件。需要完整源数据、对照组和 HDF5 时，用 `git lfs pull --include="Push T/**" --exclude=""`。如果 Git LFS 长时间没有传输进度，可以停下来，在配好下一节的 Python 环境后改用：
+首次只需下载训练表、评估示范和 Git 自带的仿真文件。需要对照组和处理后的 HDF5 时，用 `git lfs pull --include="Push T/**" --exclude=""`。如果 Git LFS 长时间没有传输进度，可以停下来，在配好下一节的 Python 环境后改用：
 
 ```powershell
 python "Push T/scripts/download_shared.py"
