@@ -111,9 +111,10 @@ def preset_directories(preset):
     mani = DATA_ROOT / "maniskill_processed"
     isaac = DATA_ROOT / "isaac_lab_processed"
     directories += replay_parts(mani / "replay", "replays_*/part_*")
+    directories += replay_parts(mani / "replan", "part_*")
     if preset == "all":
         directories += [isaac / "replay", *replay_parts(isaac / "replan", "part_*")]
-    return directories + replay_parts(mani / "replan", "part_*")
+    return directories
 
 
 def replay_parts(root, pattern):

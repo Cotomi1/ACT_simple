@@ -2,6 +2,8 @@
 
 Panda 用圆推杆将 T 形块推到目标位置和角度。ACT 每个控制步读取俯视 RGB 和推杆实测 XY，预测下一段绝对目标 XY。训练、数据转换和评估统一使用 **50 Hz**、米制坐标和 LeRobot v2.1。
 
+本项目为非商业课程作业，用于机器人仿真与模仿学习实验。
+
 首次在训练电脑运行，请看 [PUSH T 如何训练](PUSH%20T如何训练的.md)。
 
 ## 目录
@@ -10,9 +12,9 @@ Panda 用圆推杆将 T 形块推到目标位置和角度。ACT 每个控制步�
 | --- | --- |
 | `scripts/` | 数据转换、ACT 训练和推理、外部示范适配及 MuJoCo 再规划。 |
 | `Panda-MuJoCo-PushT/` | 采集和评估依赖的 MuJoCo 场景、机器人网格、配置、控制器、渲染器和鼠标采集入口。 |
-| `data/self_collected/` | 自采 HDF5。`published/` 是共享的 7 条示范，`local/` 存本机原始文件和新采集。 |
+| `data/self_collected/` | 自采 HDF5。`published/` 是共享的 7 条示范，新采集时会创建本机的 `local/`。 |
 | `data/panda_mujoco/` | 3 条公开 Panda MuJoCo 脚本测试示范，亦用于加载评估场景。 |
-| `data/maniskill_processed/`、`data/isaac_lab_processed/` | 按来源存放 `replay/` 适配回放、`replan/` 本地再规划 HDF5 和验收日志。ManiSkill 的早期试验存放在本机的 `local_experiments/`。 |
+| `data/maniskill_processed/`、`data/isaac_lab_processed/` | 按来源存放 `replay/` 适配回放、`replan/` 本地再规划 HDF5 和验收日志。 |
 | `data/training/` | 可直接用于 ACT 的 LeRobot 数据集。 |
 | `outputs/` | 本机训练 checkpoint、评估视频和日志。 |
 
@@ -27,15 +29,16 @@ Panda 仿真运行文件来自上游固定提交，场景网格和许可随项�
 | ManiSkill 官方 PushT-v1 | 2,606 条，20 Hz，包含三种控制模式，Apache-2.0 [官方压缩包](https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/main/demos/PushT-v1.zip) | 36 条轨迹适配，223 条基于源布局在本地再规划 |
 | Hemoritris 的 Isaac Lab Franka Panda Push-T | 204 条键盘遥操作轨迹，68,154 帧，60 Hz [固定版本](https://github.com/Hemoritris/PushT-with-Franka-Panda/blob/99b4ce4e0a55e46f12a2acac5780e7857235f419/demonstrations/push_t_demos.npz) | 2 条轨迹适配，58 条基于源布局在本地再规划 |
 
-ACT 直接读取 `data/training/` 中已导出的 Parquet。重新导出训练集使用处理后的 HDF5。只有重新迁移外部示范时才需要按上表链接获取原件。ManiSkill 原始 ZIP 的 SHA-256 为 `c2960e5d5dcc99d04fb4506b8a6bb8d8232b54f75e9f4fd0462189256f84e851`。Isaac Lab 的固定版本未注明该 NPZ 的再分发许可，含该来源的派生 HDF5 和训练集在本地生成。
+ACT 直接读取 `data/training/` 中已导出的 Parquet。重新导出训练集使用处理后的 HDF5。ManiSkill 原始 ZIP 的 SHA-256 为 `c2960e5d5dcc99d04fb4506b8a6bb8d8232b54f75e9f4fd0462189256f84e851`。
+
+Isaac Lab 原始 NPZ 由上游发布，该固定版本未单独注明 NPZ 的再分发许可。仓库中的 60 条 Isaac Lab 来源示范是项目 MuJoCo 场景执行后记录的 HDF5、RGB 和动作，其中 2 条来自轨迹适配，58 条使用源布局再规划。重新迁移源示范时可从上游获取原件。[Isaac Lab 原始数据](https://github.com/Hemoritris/PushT-with-Franka-Panda/blob/99b4ce4e0a55e46f12a2acac5780e7857235f419/demonstrations/push_t_demos.npz)
 
 | `data/training/` 下的目录 | 示范 / 帧 | 用途 |
 | --- | ---: | --- |
 | `baseline/` | 10 / 5,301 | 自采和公开 Panda 对照组 |
 | `maniskill_replay/` | 46 / 11,894 | 加入 36 条 ManiSkill 适配回放，也供再规划排除已入库种子 |
-| `maniskill_expanded/` | **269 / 142,342** | GitHub 共享的默认训练集，加入 223 条 ManiSkill 再规划示范 |
-| `isaac_replay/` | 48 / 12,597 | 本地保留的早期四来源对照组 |
-| `all_sources/` | **329 / 185,326** | 本地四来源扩展集，含 60 条 Isaac Lab 派生示范 |
+| `maniskill_expanded/` | 269 / 142,342 | ManiSkill 扩展对照组，含 223 条 ManiSkill 再规划示范 |
+| `all_sources/` | **329 / 185,326** | GitHub 完整训练集，在 269 条对照组后追加 60 条 Isaac Lab 派生示范 |
 
 各训练集的 RGB 已嵌入 Parquet。`meta/source_episodes.json` 记录每条训练回合对应的 HDF5 路径、原始回合编号与适用的种子或版本。`generation_method: mujoco_push_replan` 标识本地再规划。
 
@@ -59,26 +62,25 @@ python -X utf8 "Push T/Panda-MuJoCo-PushT/scripts/02_collect.py" --raw-dir $push
 按住鼠标左键移动推杆。成功达标后自动保存，`R` 换布局，`Q` 退出。可把下面的 `--episode` 指向某条自采示范，也可省略该参数，使用随仓库分发的公开样例。
 
 ```powershell
-python "Push T/scripts/infer.py" --episode "Push T/data/self_collected/local/episode_000000.hdf5" --replay-actions
+python "Push T/scripts/infer.py" --episode "Push T/data/self_collected/published/episode_000000.hdf5" --replay-actions
 ```
 
 ### 重建共享数据
 
-拉取完整 Push T 的 Git LFS 文件后，可用已有的 HDF5 重建 269 条训练示范。需要加录自采示范时，可以重复传入 `--raw-dir` 指定所需的 HDF5 目录。
+拉取完整 Push T 的 Git LFS 文件后，可用已有的 HDF5 重建 329 条训练示范。`--preset shared` 可重建 269 条对照组。需要加录自采示范时，可以重复传入 `--raw-dir` 指定所需的 HDF5 目录。
 
 ```powershell
-python "Push T/scripts/data.py" --preset shared --output "Push T/data/training/shared_reexport"
+python "Push T/scripts/data.py" --preset all --output "Push T/data/training/all_sources_reexport"
 ```
 
-### 重建含 Isaac Lab 的本地数据
+### 重新迁移 Isaac Lab 源示范
 
-已有处理后 HDF5 时，运行最后一行即可重新合并。需要重新适配源轨迹时，先用 `--download` 从上游下载并校验 NPZ，再执行对应的回放和再规划命令。
+需要试验新的轨迹适配时，先用 `--download` 从上游下载并校验 NPZ，再将结果写入新的目录。
 
 ```powershell
 python "Push T/scripts/adapt_isaac_lab.py" --download
-python "Push T/scripts/adapt_isaac_lab.py" --output "Push T/data/isaac_lab_processed/replay"
-python "Push T/scripts/repair_demos.py" --dataset isaac_lab --workers 8 --output "Push T/data/isaac_lab_processed/replan"
-python "Push T/scripts/data.py" --preset all --output "Push T/data/training/all_sources"
+python "Push T/scripts/adapt_isaac_lab.py" --output "Push T/data/isaac_lab_processed/replay_trial"
+python "Push T/scripts/repair_demos.py" --dataset isaac_lab --workers 8 --output "Push T/data/isaac_lab_processed/replan_trial"
 ```
 
 需要重新适配 ManiSkill 时，把官方 ZIP 放在 `Push T/data/maniskill_original/PushT-v1.zip`，再运行 `python "Push T/scripts/adapt_maniskill.py" --inspect` 或 `python "Push T/scripts/repair_demos.py" --dataset maniskill --inspect`。回放和导出输出目录须为新目录。[ManiSkill 官方 ZIP](https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/main/demos/PushT-v1.zip)

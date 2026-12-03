@@ -12,7 +12,9 @@ from environment import CHECKPOINT_METADATA, FPS, controls_per_action
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=DATASET_PATH)
+    full_dataset = DATASET_PATH.with_name("all_sources")
+    default_dataset = full_dataset if (full_dataset / "meta" / "info.json").is_file() else DATASET_PATH
+    parser.add_argument("--dataset", type=Path, default=default_dataset, help=f"Training dataset (default: {default_dataset})")
     parser.add_argument("--output", type=Path, default=ROOT / "outputs" / "act_pusht")
     parser.add_argument("--steps", type=int, default=10_000)
     parser.add_argument("--batch-size", type=int, default=8)
