@@ -9,7 +9,7 @@ max_tip_speed: 0.25       # m/s, commanded tip target is rate-limited to this
 success_coverage: 0.90
 success_hold_time: 0.5    # s the coverage must stay above threshold to count as success
 max_episode_time: 90.0    # s, episode auto-stops (not a success) after this
-raw_dir: ../data/self_collected/local
+raw_dir: ../data/new_recordings
 
 task: "Push the T-shaped block onto the T-shaped target."
 

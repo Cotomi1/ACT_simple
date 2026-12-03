@@ -25,6 +25,9 @@
 !/Panda-MuJoCo-PushT/LICENSE
 !/Panda-MuJoCo-PushT/assets/
 !/Panda-MuJoCo-PushT/configs/
+!/Panda-MuJoCo-PushT/examples/
+/Panda-MuJoCo-PushT/examples/*
+!/Panda-MuJoCo-PushT/examples/episode_000000.hdf5
 !/Panda-MuJoCo-PushT/pusht/
 !/Panda-MuJoCo-PushT/scripts/
 /Panda-MuJoCo-PushT/scripts/*

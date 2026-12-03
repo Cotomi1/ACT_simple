@@ -5,7 +5,7 @@
 | 路径 | 内容 |
 | --- | --- |
 | [`Lift/`](Lift/) | Panda Lift 环境、示范数据转换、训练、续训和推理。详见 [Lift 使用说明](Lift/README.md)。 |
-| [`Push T/`](Push%20T/) | Panda 推 T 的采集、回放、转换、ACT 训练和推理。首次运行见 [PUSH T 如何训练](Push%20T/PUSH%20T如何训练的.md)。 |
+| [`Push T/`](Push%20T/) | Panda 推 T 的鼠标采集、回放、数据转换和 ACT。见 [如何采集数据](Push%20T/如何采集数据.md) 与 [PUSH T 如何训练](Push%20T/PUSH%20T如何训练的.md)。 |
 | [`Visualization/`](Visualization/) | 推理评估与绘图样例。Lift 成功率脚本和用法见[可视化说明](Visualization/README.md)。 |
 | [`environment.yml`](environment.yml)、[`requirements.txt`](requirements.txt) | Lift 的 Conda 环境定义和 Python 依赖。 |
 

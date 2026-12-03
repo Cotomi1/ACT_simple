@@ -4,16 +4,17 @@ Panda 用圆推杆将 T 形块推到目标位置和角度。ACT 每个控制步�
 
 本项目为非商业课程作业，用于机器人仿真与模仿学习实验。
 
-首次在训练电脑运行，请看 [PUSH T 如何训练](PUSH%20T如何训练的.md)。
+首次在训练电脑运行，请看 [PUSH T 如何训练](PUSH%20T如何训练的.md)。鼠标采集、回放检查和导出见 [如何采集数据](如何采集数据.md)。
 
 ## 目录
 
 | 位置 | 内容 |
 | --- | --- |
 | `scripts/` | 数据转换、ACT 训练和推理、外部示范适配及 MuJoCo 再规划。 |
-| `Panda-MuJoCo-PushT/` | 采集和评估依赖的 MuJoCo 场景、机器人网格、配置、控制器、渲染器和鼠标采集入口。 |
-| `data/self_collected/` | 自采 HDF5。`published/` 是共享的 7 条示范，新采集时会创建本机的 `local/`。 |
-| `data/panda_mujoco/` | 3 条公开 Panda MuJoCo 脚本测试示范，亦用于加载评估场景。 |
+| `Panda-MuJoCo-PushT/` | MuJoCo 场景、网格、控制器、渲染器、鼠标采集脚本和默认评估所用的 `examples/` 样例。 |
+| `data/new_recordings/` | 鼠标采集时自动创建，保存本机新录制的 HDF5。 |
+| `data/self_collected/` | 已共享的 7 条自采 HDF5。 |
+| `data/panda_mujoco/` | 3 条公开 Panda MuJoCo 测试示范，供重建训练集。 |
 | `data/maniskill_processed/`、`data/isaac_lab_processed/` | 按来源存放 `replay/` 适配回放、`replan/` 本地再规划 HDF5 和验收日志。 |
 | `data/training/` | 可直接用于 ACT 的 LeRobot 数据集。 |
 | `outputs/` | 本机训练 checkpoint、评估视频和日志。 |
@@ -50,24 +51,11 @@ Isaac Lab 原始 NPZ 由上游发布，该固定版本未单独注明 NPZ 的再
 
 ## 采集和复现
 
-以下 PowerShell 命令从仓库根目录执行。鼠标采集可沿用 `pusht-collect` 环境，数据导出和训练使用 [训练环境](PUSH%20T如何训练的.md#2-配置训练环境)。
-
-```powershell
-$env:MUJOCO_GL = 'glfw'
-$env:PYOPENGL_PLATFORM = 'win32'
-$pushtRaw = Join-Path $PWD.Path 'Push T/data/self_collected/local'
-python -X utf8 "Push T/Panda-MuJoCo-PushT/scripts/02_collect.py" --raw-dir $pushtRaw
-```
-
-按住鼠标左键移动推杆。成功达标后自动保存，`R` 换布局，`Q` 退出。可把下面的 `--episode` 指向某条自采示范，也可省略该参数，使用随仓库分发的公开样例。
-
-```powershell
-python "Push T/scripts/infer.py" --episode "Push T/data/self_collected/published/episode_000000.hdf5" --replay-actions
-```
+采集脚本会启动鼠标操作窗口，并把新示范写入 `data/new_recordings/`。从 Conda 环境准备到按键、复放和导出，见 [如何采集数据](如何采集数据.md)。
 
 ### 重建共享数据
 
-拉取完整 Push T 的 Git LFS 文件后，可用已有的 HDF5 重建 329 条训练示范。`--preset shared` 可重建 269 条对照组。需要加录自采示范时，可以重复传入 `--raw-dir` 指定所需的 HDF5 目录。
+可用仓库的四组 HDF5 重建 329 条训练示范。`--preset shared` 可重建 269 条对照组。需要加录自采示范时，可以重复传入 `--raw-dir` 指定所需的 HDF5 目录。若本机签出省略了旧录制，先按采集指南末尾恢复。[恢复旧录制](如何采集数据.md#5-需要重新导出已有示范时)
 
 ```powershell
 python "Push T/scripts/data.py" --preset all --output "Push T/data/training/all_sources_reexport"

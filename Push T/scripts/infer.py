@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from environment import (
-    CHECKPOINT_METADATA, FPS, IMAGE_KEY, IMAGE_SIZE, PANDA_RECORDINGS, PANDA_SOURCE, STATE_KEY, controls_per_action,
+    CHECKPOINT_METADATA, FPS, IMAGE_KEY, IMAGE_SIZE, PANDA_EXAMPLE, PANDA_SOURCE, STATE_KEY, controls_per_action,
     interval_targets, make_environment, policy_observation, use_source,
 )
 
@@ -101,7 +101,7 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=PANDA_SOURCE, help="Panda Push-T scene directory")
-    parser.add_argument("--episode", type=Path, default=PANDA_RECORDINGS / "episode_000000.hdf5",
+    parser.add_argument("--episode", type=Path, default=PANDA_EXAMPLE,
                         help="HDF5 with scene and camera settings")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--replay", action="store_true", help="Run the recorded commands from the initial state")

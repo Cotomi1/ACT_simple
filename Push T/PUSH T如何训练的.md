@@ -12,7 +12,7 @@ $env:GIT_LFS_SKIP_SMUDGE = '1'
 git clone https://github.com/Cotomi1/ACT_simple.git
 Remove-Item Env:GIT_LFS_SKIP_SMUDGE
 Set-Location ACT_simple
-git lfs pull --include="Push T/data/training/all_sources/**,Push T/data/panda_mujoco/**" --exclude=""
+git lfs pull --include="Push T/data/training/all_sources/**,Push T/Panda-MuJoCo-PushT/examples/**" --exclude=""
 ```
 
 已有项目的电脑用 `git pull --ff-only` 更新，再执行最后一行。Linux 可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Cotomi1/ACT_simple.git`，然后 `cd ACT_simple`，执行相同的下载命令。
@@ -60,7 +60,7 @@ python "Push T/scripts/train.py" --dataset $trainData --output "Push T/outputs/a
 
 ## 4. 评估 checkpoint
 
-先用公开示范检查仿真。默认样例来自 `data/panda_mujoco/`，命令应打印 `Success: True`。
+先用随仿真提供的公开示范检查仿真。默认样例位于 `Panda-MuJoCo-PushT/examples/`，命令应打印 `Success: True`。
 
 ```powershell
 python "Push T/scripts/infer.py" --replay-actions

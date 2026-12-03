@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = ROOT / "data"
 PANDA_SOURCE = ROOT / "Panda-MuJoCo-PushT"
 PANDA_RECORDINGS = DATA_ROOT / "panda_mujoco"
+PANDA_EXAMPLE = PANDA_SOURCE / "examples" / "episode_000000.hdf5"
 FPS = 50
 CHECKPOINT_METADATA = "pusht.json"
 CAMERA = "overhead"
