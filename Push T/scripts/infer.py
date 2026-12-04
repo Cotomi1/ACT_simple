@@ -1,12 +1,20 @@
 """Replay a recorded Panda Push-T episode or evaluate an ACT checkpoint."""
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
 from environment import (
     CHECKPOINT_METADATA, FPS, IMAGE_KEY, IMAGE_SIZE, PANDA_EXAMPLE, PANDA_SOURCE, STATE_KEY, controls_per_action,
     interval_targets, make_environment, policy_observation, use_source,
+)
+
+
+TRACE_COLUMNS = (
+    "control_step", "time_s", "chunk_start", "blend_weight",
+    "policy_x_m", "policy_y_m", "setpoint_x_m", "setpoint_y_m", "command_x_m", "command_y_m",
+    "tip_x_m", "tip_y_m", "block_x_m", "block_y_m", "block_yaw_rad", "coverage", "stick_t_contact",
 )
 
 
@@ -71,15 +79,23 @@ def replay(env, episode, capture, *, fps=FPS, replay_actions=False):
     return obs, peak
 
 
-def run_policy(env, policy, seed, steps, capture, *, fps=FPS):
+def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, trace_rows=None):
     import torch
 
     stride = controls_per_action(env.control_hz, fps)
+    execute = policy.config.n_action_steps
+    if blend_steps and (policy.config.temporal_ensemble_coeff is not None or
+                        not 1 <= blend_steps <= min(execute, policy.config.chunk_size - execute)):
+        raise ValueError("Chunk blending requires an unensembled ACT queue and enough old predictions to overlap.")
     policy.reset()
     obs = env.reset(seed=seed)
     peak = obs["coverage"]
+    previous_chunk = chunk = None
+    if trace_rows is not None:
+        stick_geoms = {env.model.geom(name).id for name in ("stick", "stick_tip")}
+        block_geoms = {env.model.geom(name).id for name in ("t_block_bar", "t_block_stem")}
     with torch.inference_mode():
-        for _ in range(steps):
+        for step in range(steps):
             frame = capture(obs["tip_xy"])
             batch = {}
             for key, value in frame.items():
@@ -87,10 +103,34 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS):
                 if key == IMAGE_KEY:
                     tensor = tensor.permute(2, 0, 1).float().div(255)
                 batch[key] = tensor.unsqueeze(0).to(policy.config.device)
-            target = policy.select_action(batch)[0].cpu().numpy()
-            for _ in range(stride):
+            index = step % execute
+            weight = 1.0
+            if blend_steps:
+                if index == 0:
+                    previous_chunk = chunk
+                    chunk = policy.predict_action_chunk(batch)[0].cpu().numpy()
+                raw = target = chunk[index]
+                if previous_chunk is not None and index < blend_steps:
+                    # The old block's unexecuted suffix predicts the same absolute timesteps.
+                    weight = (index + 1) / (blend_steps + 1)
+                    target = (1 - weight) * previous_chunk[execute + index] + weight * raw
+            else:
+                raw = target = policy.select_action(batch)[0].cpu().numpy()
+            for substep in range(stride):
                 obs = env.step(target)
                 peak = max(peak, obs["coverage"])
+                if trace_rows is not None:
+                    contact = any(
+                        c.efc_address >= 0 and (
+                            (c.geom1 in stick_geoms and c.geom2 in block_geoms) or
+                            (c.geom2 in stick_geoms and c.geom1 in block_geoms)
+                        )
+                        for c in env.data.contact
+                    )
+                    tick = step * stride + substep
+                    trace_rows.append((tick, (tick + 1) / env.control_hz, int(index == 0 and substep == 0), weight,
+                                       *raw, *target, *obs["cmd_xy"], *obs["tip_xy"], *obs["block_pose"],
+                                       obs["coverage"], int(contact)))
                 if obs["success"]:
                     capture(obs["tip_xy"])
                     return obs, peak
@@ -112,9 +152,16 @@ def main():
     parser.add_argument("--steps", type=int, help="Maximum policy steps (default: 40 s at the checkpoint frequency)")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--video", type=Path, help="Optional new MP4 path")
+    parser.add_argument("--chunk-blend-steps", type=int, default=0,
+                        help="Blend matching timesteps at each ACT chunk boundary")
+    parser.add_argument("--trace", type=Path, help="Optional new per-control-step policy CSV path")
     args = parser.parse_args()
     if (args.steps is not None and args.steps < 1) or args.seed < 0:
         parser.error("--steps must be positive and --seed nonnegative")
+    if args.chunk_blend_steps < 0 or ((args.chunk_blend_steps or args.trace) and args.checkpoint is None):
+        parser.error("--chunk-blend-steps and --trace require --checkpoint, with a non-negative blend length")
+    if args.trace and args.trace.exists():
+        parser.error(f"Choose a new trace path: {args.trace}")
 
     try:
         use_source(args.source)
@@ -128,6 +175,7 @@ def main():
         policy = load_policy(args.checkpoint, args.device) if args.checkpoint else None
         env, renderer = make_environment(episode)
         writer = None
+        trace_rows = [] if args.trace else None
         try:
             if args.video:
                 import cv2
@@ -153,11 +201,18 @@ def main():
                     fps=fps, replay_actions=args.replay_actions,
                 )
             else:
-                obs, peak = run_policy(env, policy, args.seed, args.steps or 40 * fps, capture, fps=fps)
+                obs, peak = run_policy(env, policy, args.seed, args.steps or 40 * fps, capture, fps=fps,
+                                       blend_steps=args.chunk_blend_steps, trace_rows=trace_rows)
         finally:
             if writer is not None:
                 writer.release()
             renderer.close()
+        if args.trace:
+            args.trace.parent.mkdir(parents=True, exist_ok=True)
+            with args.trace.open("x", encoding="utf-8", newline="") as trace:
+                trace_writer = csv.writer(trace)
+                trace_writer.writerow(TRACE_COLUMNS)
+                trace_writer.writerows(trace_rows)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     print(f"{fps} Hz | Success: {obs['success']} | peak coverage: {peak:.1%} | final coverage: {obs['coverage']:.1%}")
