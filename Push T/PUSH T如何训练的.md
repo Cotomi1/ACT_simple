@@ -1,8 +1,18 @@
 # Push-T ACT 训练指南
 
-## 本轮实验
+## 已完成的训练与下一轮目标
 
-从独立测试成功 **21/50（42%）** 的 75k checkpoint 出发，先比较同一权重的动作执行窗口，再比较同一批示范换视角续训的效果。**使用现有示范，保留 LeRobot ACT。** 验收目标是在一批新布局上成功 **35/50（70%）**。`3001–3050` 已用于上轮独立测试，继续作为历史对照。[训练过程与结果](Push-T-训练过程与结果.md)
+上一轮用 528 条清洗示范从 70k 续训到 90k。在验证集 `2001–2020` 上，75k、80k、85k、90k 分别成功 **12、11、4、10 局（各 20 局）**。75k 的成功数最高，80k 的平均最终覆盖率更高，可保留作备选。下一轮从 **75k** 开始，使用现有示范和 LeRobot ACT，先测动作执行窗口，再测视角续训。验收目标是在新布局上成功 **35/50（70%）**。[训练过程与结果](Push-T-训练过程与结果.md)
+
+在历史独立测试 `3001–3050` 上，70k 到 75k 从 **16/50（32%）** 提升到 **21/50（42%）**。其中 11 局由失败变成功，6 局由成功变失败。新增的 11 局在 70k 时都已持续接触 T，主要变化发生在接触之后。75k 的失败分布如下，按原始逐局 CSV 统计。
+
+| 75k 失败阶段 | 局数 | 优先检查 |
+| --- | ---: | --- |
+| 全程无接触 | 2 | `3041`、`3050` 的执行块切换、推头是否折返 |
+| 有接触但未持续 | 5 | 推头首次碰到哪条边，是否立即离开 |
+| 持续接触但峰值低于 90% | 22 | 其中 9 局峰值在 80%–90%，12 局低于 50%。分别看最后一推和触块后的推行方向 |
+
+即使把前两类 7 局都挽救，这批布局也只有 **28/50（56%）**。因此，执行窗口实验重点看能否更顺利地接触，视角续训还要看**形成持续接触后，到达 90% 并保持住的局数**。上述结果是原续训实验，本轮的 25/40 步对照和换视角续训仍待实测。
 
 | 项目 | 本轮设置 |
 | --- | --- |
@@ -37,6 +47,8 @@ python -c "import mujoco, torch; assert mujoco.__version__=='3.14.0'; assert tor
 ```powershell
 $parent = "Push T/outputs/act_pusht_clean528_a_70k_to_90k_b32/checkpoints/075000"
 $weights = Join-Path $parent "pretrained_model"
+$dev25 = "Push T/outputs/eval_75k_dev_exec25"
+$dev40 = "Push T/outputs/eval_75k_dev_exec40"
 $baseData = "Push T/data/training/all_sources_yueduduo_clean"
 $cornerData = "Push T/data/training/clean528_corner_left"
 $runA = "Push T/outputs/act_75k_overhead_to_80k_b32"
@@ -55,21 +67,56 @@ GitHub 上的 `all_sources_yueduduo` 发布版有 **529 条、312,949 帧**。�
 25 步和 40 步分别执行 0.5 秒和 0.8 秒，再读新画面预测动作。两组加载同一个 checkpoint，每次仍预测 100 步，使用硬切换。`--action-steps` 只影响本次评估。
 
 ```powershell
-python "Push T/scripts/evaluate.py" --checkpoint "$weights" --device cuda --fps 50 --action-steps 25 --seeds 2101 2130 --output "Push T/outputs/eval_75k_dev_exec25"
-python "Push T/scripts/evaluate.py" --checkpoint "$weights" --device cuda --fps 50 --action-steps 40 --seeds 2101 2130 --output "Push T/outputs/eval_75k_dev_exec40"
+python "Push T/scripts/evaluate.py" --checkpoint "$weights" --device cuda --fps 50 --action-steps 25 --seeds 2101 2130 --output "$dev25"
+python "Push T/scripts/evaluate.py" --checkpoint "$weights" --device cuda --fps 50 --action-steps 40 --seeds 2101 2130 --output "$dev40"
 ```
 
 每次评估写出 `results.csv` 和每局的 `traces/seed_*.csv`。按种子配对看成功次数与得失局，再看以下指标。覆盖率列为 0–1，`first_sustained_contact_s` 以连续 3 个控制步接触为准。覆盖率达到 90% 之后的保持时间仍按 0.5 秒判定。
 
-- **接触前折返**。对比 `pre_contact_boundary_p95_mm` 与块内跳变。单局可沿 `chunk_start` 同时查看 `policy_*`、限幅后的 `command_*` 和实际 `tip_*`。跳变很大但推头实际轨迹平顺的回合，要和真实折返区分。
-- **接触质量**。用 `contact_steps` 和首次持续接触时间区分完全没接触、擦碰和稳定接触。结合 `peak_coverage`、`final_coverage`、`longest_goal_hold_s` 判断推偏、推到后滑开等失效阶段。
-- **窗口选择**。成功数为主，结合最终覆盖率和接触指标解释差异。两种窗口都保留换块折返时，再试在 15–40 步间选低速切换点。首轮命令只跑固定窗口对照。[PACE 动作块调度思路](https://arxiv.org/abs/2606.00537)
+- **接触前折返**。对比 `pre_contact_boundary_p95_mm` 与块内跳变。沿 `chunk_start` 同时检查 `policy_*`、限幅后的 `command_*` 和实际 `tip_*`，确认策略目标反向是否带来了推头折返。这个新指标衡量换块时的策略目标跳变，旧 CSV 的 `pre_contact_tip_d2_p95_mm` 衡量接触前实际推头轨迹的二阶差分，两者的数值含义不同。
+- **接触后的进展**。对照 `first_sustained_contact_s` 之后的 `coverage`、`block_yaw_rad` 和 `stick_t_contact`。持续接触后覆盖率始终偏低，看推行方向和接触边是否合适。峰值接近 90% 或覆盖率一度达标后又下降时，看最后几次推行以及 `longest_goal_hold_s`。
+- **窗口选择**。用同种子成功数、得失局和最终覆盖率选择。40 步只减少跳变、且闭环结果与 25 步相近时，保留 25 步作默认，40 步作诊断对照。两个窗口都经常在换块处折返时，可另试在 15–40 步间选低速切换点。[PACE 动作块调度思路](https://arxiv.org/abs/2606.00537)
 
-需要视频时，对同一局单独运行下列命令，把种子换成待检查的失败回合。
+### 对照同种子的失败阶段
+
+以下函数直接读取新版评估脚本生成的 `results.csv`。先比较各阶段的转移次数，再找改善和退化的种子。结果中的覆盖率变化以百分点计。第 3 节的相机对照和第 4 节的盲测也用同一个函数。
 
 ```powershell
-python "Push T/scripts/infer.py" --checkpoint "$weights" --device cuda --fps 50 --action-steps 25 --seed 2101 --video "Push T/outputs/75k_seed2101_exec25.mp4"
+function Get-PushTOutcome($row) {
+    if ($row.success -eq "True") { return "success" }
+    if (!$row.first_contact_s) { return "no_contact" }
+    if (!$row.first_sustained_contact_s) { return "brief_contact" }
+    if ([double]$row.peak_coverage -ge 0.90) { return "goal_without_hold" }
+    return "sustained_below_goal"
+}
+
+function Compare-PushTRuns($baselineDir, $candidateDir) {
+    $baseline = @(Import-Csv -LiteralPath (Join-Path $baselineDir "results.csv"))
+    $candidate = @(Import-Csv -LiteralPath (Join-Path $candidateDir "results.csv"))
+    if ($baseline.Count -eq 0 -or $baseline.Count -ne $candidate.Count -or
+        (Compare-Object ($baseline.seed | Sort-Object) ($candidate.seed | Sort-Object))) {
+        throw "两组评估需要使用相同的种子"
+    }
+    $bySeed = @{}
+    foreach ($row in $baseline) { $bySeed.Add($row.seed, $row) }
+    foreach ($row in $candidate) {
+        $old = $bySeed[$row.seed]
+        [pscustomobject]@{
+            Seed = [int]$row.seed
+            Before = Get-PushTOutcome $old
+            After = Get-PushTOutcome $row
+            PeakChangePp = [math]::Round(100 * ([double]$row.peak_coverage - [double]$old.peak_coverage), 1)
+            FinalChangePp = [math]::Round(100 * ([double]$row.final_coverage - [double]$old.final_coverage), 1)
+        }
+    }
+}
+
+$paired = Compare-PushTRuns "$dev25" "$dev40"
+$paired | Group-Object Before, After | Select-Object Count, Name
+$paired | Where-Object { $_.Before -ne $_.After } | Format-Table -AutoSize
 ```
+
+如果训练机保留了原续训的 `080000`，可以在同一批 `2101–2130` 用执行 25 步评估一次，作为备选权重。相机对照仍从同一个 75k 开始，保证两组训练起点一致。如果只调整窗口就已在开发集达到 **21/30**，可以先锁定该方案进入第 4 节；开发集结果用于选型，70% 目标由独立盲测验收。
 
 ## 3. 重渲染已有示范并做续训对照
 
@@ -99,7 +146,7 @@ python "Push T/scripts/train.py" --resume "$parent" --checkpoint-fps 50 --datase
 
 如果仅保留了 `pretrained_model/`，这两组都改用 `--init-from "$weights" --checkpoint-fps 50 --steps 5000`，去掉 `--resume "$parent"`，其余参数保持一致。新优化器的累计计数从 0 开始，检查点是 `002500` 和 `005000`。
 
-验证 A/B 时先统一用 **执行 25 步**，把训练视角和执行窗口的影响分开。选中权重后，如果第 2 节的 40 步优于 25 步，再在同一验证集上复核两种执行窗口。
+验证 A/B 时，75k、A 组和 B 组都先用 **执行 25 步**，并使用同一批 `2101–2130`。对照 **A 与原 75k** 看多训是否有效，对照 **B 与同一步的 A** 看换视角是否有效。选中权重后，如果第 2 节显示 40 步更好，再用该权重复核一次 25/40 步。
 
 ```powershell
 foreach ($run in $runA, $runB) {
@@ -110,18 +157,31 @@ foreach ($run in $runA, $runB) {
         if ($LASTEXITCODE -ne 0) { throw "验证失败，检查 $model" }
     }
 }
+
+# 以累计 80,000 步为例，77,500 步同样比较
+Compare-PushTRuns "$dev25" (Join-Path $runA "eval_dev_080000") |
+    Group-Object Before, After | Select-Object Count, Name
+Compare-PushTRuns (Join-Path $runA "eval_dev_080000") (Join-Path $runB "eval_dev_080000") |
+    Group-Object Before, After | Select-Object Count, Name
 ```
 
-如果换视角后接触质量改善，轨迹还显示接触前有规律地在边界折返，再做跨块一致性损失的独立对照。对齐同一回合中 `t` 和 `t+25` 的预测，在相同执行时刻比较两块的前后五个重叠目标，屏蔽回合末尾填充，保留 ACT 原有的动作监督和 KL 损失。该损失待上述指标支持后再实现。
+如果 B 组的平均覆盖率提高，但成功次数没有改善，先检查新增的持续接触有没有转化成达标，以及达标后保持时间是否变短。A/B 都未超过原 75k 时，保留 75k 并用轨迹定位主要失败阶段，再决定加训预算。已有的 85k 结果表明沿原设置追加步数的效果会波动。
+
+如果轨迹仍显示接触前有规律地在边界折返，再做跨块一致性损失的独立对照。对齐同一回合中 `t` 和 `t+25` 的预测，在相同执行时刻比较两块的前后五个重叠目标，屏蔽回合末尾填充，保留 ACT 原有的动作监督和 KL 损失。测试时同时观察接触后的纠偏能力。
 
 ## 4. 锁定方案，验证 70%
 
-用验证集锁定权重和窗口，盲测一次 **3101–3150**。示例中的权重和动作步数按实际入选结果修改。
+用验证集锁定权重和窗口，再在 **3101–3150** 上做一次盲测。原 75k 也用这 50 局和原执行 25 步设置跑一遍，得到同种子的对照。示例中的候选权重和动作步数按实际入选结果修改。若入选的就是原 75k、执行 25 步，运行基线命令一次即可。
 
 ```powershell
 $best = Join-Path $runB "checkpoints/080000/pretrained_model"
 $bestExec = 25
-python "Push T/scripts/evaluate.py" --checkpoint "$best" --device cuda --fps 50 --action-steps $bestExec --seeds 3101 3150 --output "Push T/outputs/eval_final_3101_3150"
+$finalBaseline = "Push T/outputs/eval_final_75k_exec25_3101_3150"
+$finalCandidate = "Push T/outputs/eval_final_candidate_3101_3150"
+python "Push T/scripts/evaluate.py" --checkpoint "$weights" --device cuda --fps 50 --action-steps 25 --seeds 3101 3150 --output "$finalBaseline"
+python "Push T/scripts/evaluate.py" --checkpoint "$best" --device cuda --fps 50 --action-steps $bestExec --seeds 3101 3150 --output "$finalCandidate"
+Compare-PushTRuns "$finalBaseline" "$finalCandidate" |
+    Group-Object Before, After | Select-Object Count, Name
 ```
 
-**35/50 是这批独立布局上的 70% 验收线。** 记录 checkpoint、数据路径、相机、执行窗口、成功数、Wilson 95% 置信区间，以及接触和覆盖率数据。比较可用的历史结果时，保留 75k 的 21/50 和历史种子范围，报告每组实测结果。
+**35/50 是这批独立布局上的 70% 验收线。** 记录两组成功数、Wilson 95% 置信区间、失败阶段与同种子得失局。保留 checkpoint、数据路径、相机和执行窗口。历史 `3001–3050` 的 21/50 单独报告。后续若继续调参，回到开发种子，最终结果使用另一批未参与选型的布局。
