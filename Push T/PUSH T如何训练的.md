@@ -11,7 +11,7 @@
 | 90k | 3/10 | **57.0%** | 49.7% | 0.114 |
 | 100k | 4/10 | 45.3% | 45.2% | **0.110** |
 
-70k 是旧回归集上的首选，60k 的平均最终覆盖率更高，两者只差一个成功回合。60k 之后同时改变了数据、批大小和训练长度。先用新布局复测两个检查点，再决定从哪个继续训练。模型选择看仿真成功率，成功次数相同时参考平均最终覆盖率。[最新训练记录](Push-T-训练过程与结果.md)
+最近一轮从 60k 续训到**累计 100k**，这一段使用 **batch size 32**。70k 在旧回归集中成功次数最多，60k 的平均最终覆盖率最高，100k 是最新权重。先在同一设备、同一推理设置下用新布局比较 60k、70k、100k。模型选择看仿真成功率，成功次数相同时参考平均最终覆盖率。[最新训练记录](Push-T-训练过程与结果.md)
 
 ### 接触前反复抖动
 
@@ -126,14 +126,15 @@ function Measure-PushT {
 }
 ```
 
-在保存权重的训练机上先比较 60k 和 70k。`--checkpoint` 接收 `pretrained_model` 目录。优先选新验证集成功数较高的候选，成功次数相同再比较平均最终覆盖率。选定后用 `1001–1010` 检查旧回归集表现。
+在保存权重的训练机上先比较 60k、70k 和 100k，三组都使用默认的硬切换。`--checkpoint` 接收 `pretrained_model` 目录。优先选新验证集成功数较高的候选，成功次数相同再比较平均最终覆盖率。选定后用 `1001–1010` 检查旧回归集表现。
 
 ```powershell
 $run60 = 'Push T/outputs/act_pusht_v3_60k_control'
-$run70 = 'Push T/outputs/act_pusht_v3_100k_b32_clean'
+$runV3Clean = 'Push T/outputs/act_pusht_v3_100k_b32_clean'
 $valSeeds = 2001..2020
 Measure-PushT (Join-Path $run60 'checkpoints/060000/pretrained_model') $valSeeds 'Push T/outputs/val_60k_2001_2020.csv'
-Measure-PushT (Join-Path $run70 'checkpoints/070000/pretrained_model') $valSeeds 'Push T/outputs/val_70k_2001_2020.csv'
+Measure-PushT (Join-Path $runV3Clean 'checkpoints/070000/pretrained_model') $valSeeds 'Push T/outputs/val_70k_2001_2020.csv'
+Measure-PushT (Join-Path $runV3Clean 'checkpoints/100000/pretrained_model') $valSeeds 'Push T/outputs/val_100k_2001_2020.csv'
 ```
 
 ### 同权重诊断接触前抖动
@@ -143,7 +144,7 @@ Measure-PushT (Join-Path $run70 'checkpoints/070000/pretrained_model') $valSeeds
 先复现 100k 的 `1008`，再抽查报告中受益的 `1004`。同一权重、种子和设备分别执行 `0` 和 `5`，查看两个 trace。当 CUDA 用于正式评估时，两种设置也都用 CUDA。
 
 ```powershell
-$ckpt100 = Join-Path $run70 'checkpoints/100000/pretrained_model'
+$ckpt100 = Join-Path $runV3Clean 'checkpoints/100000/pretrained_model'
 foreach ($blend in 0, 5) {
     $trace = 'Push T/outputs/act100k_seed1008_blend{0}.csv' -f $blend
     python "Push T/scripts/infer.py" --checkpoint $ckpt100 --device cpu --fps 50 --steps 2000 --seed 1008 --chunk-blend-steps $blend --trace $trace
@@ -189,32 +190,32 @@ python "Push T/scripts/data.py" --base-dataset $trainData --raw-dir 'Push T/data
 
 ### 训练机实验版续训
 
-A 组用共同基线，B 组在同一基线上加入纠偏示范。两组从**同一个模型和优化器 checkpoint**恢复，使用 **batch size 16、各追加 20,000 步、每 5,000 步保存一次**。保持动作块参数和其它设置一致。每组约采样 32 万个训练起始帧。如果还要区分纠偏内容与数据增量的效果，可加一组等帧数的普通再规划示范。
+A 组用共同基线，B 组在同一基线上加入纠偏示范。两组从**同一个模型和优化器 checkpoint**恢复，沿用训练机最近一轮已跑通的 **batch size 32**，各追加 **20,000 步**，每 **5,000 步**保存一次。两组保持动作块参数和其它设置一致。每组约采样 **64 万个训练起始帧**，相当于 526 条基线的约 **2.1 遍**。如果还要区分纠偏内容与数据增量的效果，可加一组等帧数的普通再规划示范。
 
 先在训练机运行 `python "Push T/scripts/train.py" --help`，确认实验版支持 `--resume`、`--save-freq` 和 `--fast-data`。GitHub 的实验记录只提交了 Markdown，公开脚本可用下一小节的从头训练命令。
 
 ```powershell
-$parentStep = 70000  # 60k 在新验证集上更好时用 60000
-$parentRun = if ($parentStep -eq 60000) { $run60 } else { $run70 }
+$parentStep = 100000  # 根据验证结果可选 70000 或 60000
+$parentRun = if ($parentStep -eq 60000) { $run60 } else { $runV3Clean }
 $parent = Join-Path $parentRun ('checkpoints/{0:D6}' -f $parentStep)
 $finalStep = $parentStep + 20000
-$runA = 'Push T/outputs/act_ab_{0}_base_b16' -f $parentStep
-$runB = 'Push T/outputs/act_ab_{0}_recovery_b16' -f $parentStep
+$runA = 'Push T/outputs/act_ab_{0}_base_b32' -f $parentStep
+$runB = 'Push T/outputs/act_ab_{0}_recovery_b32' -f $parentStep
 
-python "Push T/scripts/train.py" --resume $parent --dataset $trainData --output $runA --steps $finalStep --save-freq 5000 --device cuda --fast-data --batch-size 16
-python "Push T/scripts/train.py" --resume $parent --dataset $recoveryData --output $runB --steps $finalStep --save-freq 5000 --device cuda --fast-data --batch-size 16
+python "Push T/scripts/train.py" --resume $parent --dataset $trainData --output $runA --steps $finalStep --save-freq 5000 --device cuda --fast-data --batch-size 32
+python "Push T/scripts/train.py" --resume $parent --dataset $recoveryData --output $runB --steps $finalStep --save-freq 5000 --device cuda --fast-data --batch-size 32
 ```
 
-`--resume` 接收完整的 checkpoint 目录，`--steps` 是**累计步数**。从 70k 追加 20k 时填 90k。查看日志确认恢复步数、实际数据路径、训练帧数、batch 和动作配置。两组先用 `--chunk-blend-steps 0` 在 `2001–2020` 对比相同追加步数的模型。优先看接触前来回退让是否减少、首触是否提前，以及回合是否完成。然后在选中的同一权重上单独比较 `0` 和 `5`。
+`--resume` 接收完整的 checkpoint 目录，`--steps` 是**累计步数**。从 100k 追加到 **120k** 时填 `120000`。若新验证集选中 70k，则续到 90k，若选中 60k，则续到 80k。查看日志确认恢复步数、实际数据路径、训练帧数、batch 和动作配置。两组先用 `--chunk-blend-steps 0` 在 `2001–2020` 对比相同追加步数的模型。优先看接触前来回退让是否减少、首触是否提前，以及回合是否完成。然后在选中的同一权重上单独比较 `0` 和 `5`。
 
 ### 公开仓库的从头训练入口
 
-先做 200 步 GPU 短训，检查显存、有限损失和 checkpoint 保存。正式从头对照统一用 **batch size 16、100,000 步**，以 526 条版估算约 5.2 遍的数据量。正式训练使用预训练 ResNet-18，需要联网或已有缓存。
+从头训练时先做 200 步 GPU 短训，检查显存、有限损失和 checkpoint 保存。若使用公开版从头跑独立对照，两组统一用 **batch size 32、100,000 步**，以 526 条版估算约 10.3 遍的数据量。正式训练使用预训练 ResNet-18，需要联网或已有缓存。
 
 ```powershell
-python "Push T/scripts/train.py" --dataset $trainData --output "Push T/outputs/act_5090dv2_smoke_b16" --device cuda --steps 200 --batch-size 16 --chunk-size 100 --action-steps 25 --no-pretrained-backbone
+python "Push T/scripts/train.py" --dataset $trainData --output "Push T/outputs/act_5090dv2_smoke_b32" --device cuda --steps 200 --batch-size 32 --chunk-size 100 --action-steps 25 --no-pretrained-backbone
 
-python "Push T/scripts/train.py" --dataset $trainData --output "Push T/outputs/act_5090dv2_base_b16_s100k" --device cuda --steps 100000 --batch-size 16 --chunk-size 100 --action-steps 25
+python "Push T/scripts/train.py" --dataset $trainData --output "Push T/outputs/act_5090dv2_base_b32_s100k" --device cuda --steps 100000 --batch-size 32 --chunk-size 100 --action-steps 25
 ```
 
 短训权重应出现在 `checkpoints/000200/pretrained_model/`。正式版默认每 20,000 步和最后一步保存。B 组沿用正式命令，替换 `--dataset` 和 `--output`。从头训练和续训分别对照。
