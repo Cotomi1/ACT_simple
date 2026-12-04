@@ -8,8 +8,8 @@ import sys
 from pathlib import Path
 
 from data import DATASET_ID, DATASET_PATH, FEATURES, ROOT
-from environment import CHECKPOINT_METADATA, FPS, IMAGE_KEY, IMAGE_SIZE, STATE_KEY, controls_per_action
-from infer import checkpoint_fps
+from environment import CAMERA, FPS, IMAGE_KEY, IMAGE_SIZE, PUSHT_METADATA, STATE_KEY, controls_per_action
+from infer import checkpoint_metadata
 
 
 def main():
@@ -50,8 +50,13 @@ def main():
         or info["features"][name]["dtype"] != feature["dtype"]
         for name, feature in FEATURES.items()
     ):
-        parser.error("Expected a LeRobot v2.1 Push-T dataset with overhead RGB and 2D state/action")
+        parser.error("Expected a LeRobot v2.1 Push-T dataset with RGB and 2D state/action")
     fps = info["fps"]
+    metadata_path = dataset / "meta" / PUSHT_METADATA
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.is_file() else {"fps": fps}
+    if metadata["fps"] != fps:
+        parser.error(f"Dataset frequency differs between {info_path} and {metadata_path}")
+    camera = metadata.get("camera", CAMERA)
     try:
         controls_per_action(FPS, fps)
     except ValueError as exc:
@@ -77,7 +82,7 @@ def main():
             if not (weights_dir / name).is_file():
                 parser.error(f"Checkpoint is missing {weights_dir / name}")
         try:
-            saved_fps = checkpoint_fps(weights_dir, args.checkpoint_fps)
+            saved_fps = checkpoint_metadata(weights_dir, args.checkpoint_fps)["fps"]
         except ValueError as exc:
             parser.error(f"{exc} Use --checkpoint-fps when continuing training.")
         if saved_fps != fps:
@@ -134,7 +139,8 @@ def main():
     config = replace(saved_config, **settings, resume=True) if saved_config else TrainPipelineConfig(**settings)
     config.wandb.enable = False
     init_logging()
-    logging.info("Push-T at %s Hz, predicting %s targets and executing %s", fps, policy.chunk_size, policy.n_action_steps)
+    logging.info("Push-T at %s Hz, camera %s, predicting %s targets and executing %s",
+                 fps, camera, policy.chunk_size, policy.n_action_steps)
     if from_step is not None:
         logging.info("Resuming step %d to cumulative step %d (adding %d updates)", from_step, steps, steps - from_step)
     elif args.init_from:
@@ -143,8 +149,8 @@ def main():
     original_argv = sys.argv
 
     def update_checkpoint(checkpoint_dir):
-        metadata = checkpoint_dir / "pretrained_model" / CHECKPOINT_METADATA
-        metadata.write_text(json.dumps({"fps": fps}) + "\n", encoding="utf-8")
+        metadata_file = checkpoint_dir / "pretrained_model" / PUSHT_METADATA
+        metadata_file.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         if sys.platform == "win32":
             # Match Lift's workaround for the Windows checkpoint symlink.
             logging.info("Checkpoint: %s", checkpoint_dir)

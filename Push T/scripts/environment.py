@@ -11,7 +11,7 @@ PANDA_SOURCE = ROOT / "Panda-MuJoCo-PushT"
 PANDA_RECORDINGS = DATA_ROOT / "panda_mujoco"
 PANDA_EXAMPLE = PANDA_SOURCE / "examples" / "episode_000000.hdf5"
 FPS = 50
-CHECKPOINT_METADATA = "pusht.json"
+PUSHT_METADATA = "pusht.json"
 CAMERA = "overhead"
 IMAGE_SIZE = 96
 IMAGE_KEY = f"observation.images.{CAMERA}"
@@ -29,7 +29,7 @@ def use_source(root):
     sys.path.insert(0, str(root))
 
 
-def make_environment(episode):
+def make_environment(episode, *, camera=CAMERA, camera_config=None):
     import mujoco
     import yaml
 
@@ -40,7 +40,9 @@ def make_environment(episode):
     if saved_version != mujoco.__version__:
         raise ValueError(f"Recording needs MuJoCo {saved_version}; found {mujoco.__version__}. "
                          "Use the separate Push-T environment.")
-    cameras = {CAMERA: yaml.safe_load(episode["cameras_yaml"])["cameras"][CAMERA]}
+    if camera_config is None:
+        camera_config = yaml.safe_load(episode["cameras_yaml"])["cameras"][camera]
+    cameras = {camera: camera_config}
     env = PushTEnv(
         scene_cfg=yaml.safe_load(episode["scene_yaml"]),
         collect_cfg=yaml.safe_load(episode["collect_yaml"]),
@@ -53,11 +55,11 @@ def make_environment(episode):
     return env, CameraRenderer(env.model, cameras)
 
 
-def policy_observation(env, renderer, tip_xy):
+def policy_observation(env, renderer, tip_xy, *, camera=CAMERA):
     import numpy as np
 
     return {
-        IMAGE_KEY: renderer.render(env.data, CAMERA, (IMAGE_SIZE, IMAGE_SIZE)),
+        IMAGE_KEY: renderer.render(env.data, camera, (IMAGE_SIZE, IMAGE_SIZE)),
         STATE_KEY: np.asarray(tip_xy, dtype=np.float32),
     }
 

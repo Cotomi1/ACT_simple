@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from environment import (
-    CHECKPOINT_METADATA, FPS, IMAGE_KEY, IMAGE_SIZE, PANDA_EXAMPLE, PANDA_SOURCE, STATE_KEY, controls_per_action,
+    CAMERA, FPS, IMAGE_KEY, IMAGE_SIZE, PANDA_EXAMPLE, PANDA_SOURCE, PUSHT_METADATA, STATE_KEY, controls_per_action,
     interval_targets, make_environment, policy_observation, use_source,
 )
 
@@ -18,7 +18,7 @@ TRACE_COLUMNS = (
 )
 
 
-def load_policy(checkpoint, device):
+def load_policy(checkpoint, device, action_steps=None):
     import draccus
     import torch
     from lerobot.configs.policies import PreTrainedConfig
@@ -38,21 +38,27 @@ def load_policy(checkpoint, device):
         or {key: tuple(feature.shape) for key, feature in config.output_features.items()} != {"action": (2,)}
     ):
         raise ValueError(f"Expected a Push-T ACT checkpoint: {checkpoint}")
+    if action_steps is not None:
+        if not 1 <= action_steps <= config.chunk_size:
+            raise ValueError(f"--action-steps must be between 1 and {config.chunk_size}")
+        if config.temporal_ensemble_coeff is not None and action_steps != 1:
+            raise ValueError("ACT temporal ensembling requires --action-steps 1")
+        config.n_action_steps = action_steps
     config.device = device
     config.pretrained_backbone_weights = None
     return ACTPolicy.from_pretrained(checkpoint, config=config, strict=True)
 
 
-def checkpoint_fps(checkpoint, override):
-    metadata = checkpoint / CHECKPOINT_METADATA
+def checkpoint_metadata(checkpoint, override):
+    metadata = checkpoint / PUSHT_METADATA
     if not metadata.is_file():
         if override is None:
             raise ValueError("Checkpoint has no action frequency. Pass --fps used for training "
                              "(10 for older Push-T checkpoints).")
-        return override
-    saved = json.loads(metadata.read_text(encoding="utf-8"))["fps"]
-    if override is not None and saved != override:
-        raise ValueError(f"Checkpoint was trained at {saved} Hz, but --fps is {override}")
+        return {"fps": override}
+    saved = json.loads(metadata.read_text(encoding="utf-8"))
+    if override is not None and saved["fps"] != override:
+        raise ValueError(f"Checkpoint was trained at {saved['fps']} Hz, but --fps is {override}")
     return saved
 
 
@@ -79,7 +85,8 @@ def replay(env, episode, capture, *, fps=FPS, replay_actions=False):
     return obs, peak
 
 
-def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, trace_rows=None):
+def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, trace_rows=None,
+               record_video=False):
     import torch
 
     stride = controls_per_action(env.control_hz, fps)
@@ -96,14 +103,16 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, tra
         block_geoms = {env.model.geom(name).id for name in ("t_block_bar", "t_block_stem")}
     with torch.inference_mode():
         for step in range(steps):
-            frame = capture(obs["tip_xy"])
-            batch = {}
-            for key, value in frame.items():
-                tensor = torch.from_numpy(value)
-                if key == IMAGE_KEY:
-                    tensor = tensor.permute(2, 0, 1).float().div(255)
-                batch[key] = tensor.unsqueeze(0).to(policy.config.device)
             index = step % execute
+            if index == 0:
+                batch = {}
+                for key, value in capture(obs["tip_xy"]).items():
+                    tensor = torch.from_numpy(value)
+                    if key == IMAGE_KEY:
+                        tensor = tensor.permute(2, 0, 1).float().div(255)
+                    batch[key] = tensor.unsqueeze(0).to(policy.config.device)
+            elif record_video:
+                capture(obs["tip_xy"])
             weight = 1.0
             if blend_steps:
                 if index == 0:
@@ -132,10 +141,20 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, tra
                                        *raw, *target, *obs["cmd_xy"], *obs["tip_xy"], *obs["block_pose"],
                                        obs["coverage"], int(contact)))
                 if obs["success"]:
-                    capture(obs["tip_xy"])
+                    if record_video:
+                        capture(obs["tip_xy"])
                     return obs, peak
-        capture(obs["tip_xy"])
+        if record_video:
+            capture(obs["tip_xy"])
     return obs, peak
+
+
+def write_trace(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(TRACE_COLUMNS)
+        writer.writerows(rows)
 
 
 def main():
@@ -152,14 +171,17 @@ def main():
     parser.add_argument("--steps", type=int, help="Maximum policy steps (default: 40 s at the checkpoint frequency)")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--video", type=Path, help="Optional new MP4 path")
+    parser.add_argument("--action-steps", type=int, help="Override the number of targets executed before re-planning")
     parser.add_argument("--chunk-blend-steps", type=int, default=0,
                         help="Blend matching timesteps at each ACT chunk boundary")
     parser.add_argument("--trace", type=Path, help="Optional new per-control-step policy CSV path")
     args = parser.parse_args()
     if (args.steps is not None and args.steps < 1) or args.seed < 0:
         parser.error("--steps must be positive and --seed nonnegative")
-    if args.chunk_blend_steps < 0 or ((args.chunk_blend_steps or args.trace) and args.checkpoint is None):
-        parser.error("--chunk-blend-steps and --trace require --checkpoint, with a non-negative blend length")
+    if (args.action_steps is not None or args.chunk_blend_steps or args.trace) and args.checkpoint is None:
+        parser.error("--action-steps, --chunk-blend-steps and --trace require --checkpoint")
+    if args.chunk_blend_steps < 0:
+        parser.error("--chunk-blend-steps must be nonnegative")
     if args.trace and args.trace.exists():
         parser.error(f"Choose a new trace path: {args.trace}")
 
@@ -168,12 +190,13 @@ def main():
         from pusht.recorder import load_episode
 
         episode = load_episode(args.episode)
-        fps = checkpoint_fps(args.checkpoint, args.fps) if args.checkpoint else (
-            FPS if args.fps is None else args.fps
-        )
+        metadata = checkpoint_metadata(args.checkpoint, args.fps) if args.checkpoint else {
+            "fps": FPS if args.fps is None else args.fps,
+        }
+        fps, camera = metadata["fps"], metadata.get("camera", CAMERA)
         controls_per_action(episode["attrs"]["control_hz"], fps)
-        policy = load_policy(args.checkpoint, args.device) if args.checkpoint else None
-        env, renderer = make_environment(episode)
+        policy = load_policy(args.checkpoint, args.device, args.action_steps) if args.checkpoint else None
+        env, renderer = make_environment(episode, camera=camera, camera_config=metadata.get("camera_config"))
         writer = None
         trace_rows = [] if args.trace else None
         try:
@@ -190,7 +213,7 @@ def main():
                     raise ValueError(f"Cannot open MP4 writer: {args.video}")
 
             def capture(tip_xy):
-                frame = policy_observation(env, renderer, tip_xy)
+                frame = policy_observation(env, renderer, tip_xy, camera=camera)
                 if writer is not None:
                     writer.write(cv2.cvtColor(frame[IMAGE_KEY], cv2.COLOR_RGB2BGR))
                 return frame
@@ -202,17 +225,14 @@ def main():
                 )
             else:
                 obs, peak = run_policy(env, policy, args.seed, args.steps or 40 * fps, capture, fps=fps,
-                                       blend_steps=args.chunk_blend_steps, trace_rows=trace_rows)
+                                       blend_steps=args.chunk_blend_steps, trace_rows=trace_rows,
+                                       record_video=writer is not None)
         finally:
             if writer is not None:
                 writer.release()
             renderer.close()
         if args.trace:
-            args.trace.parent.mkdir(parents=True, exist_ok=True)
-            with args.trace.open("x", encoding="utf-8", newline="") as trace:
-                trace_writer = csv.writer(trace)
-                trace_writer.writerow(TRACE_COLUMNS)
-                trace_writer.writerows(trace_rows)
+            write_trace(args.trace, trace_rows)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     print(f"{fps} Hz | Success: {obs['success']} | peak coverage: {peak:.1%} | final coverage: {obs['coverage']:.1%}")
