@@ -4,6 +4,15 @@
 
 ## 最新结果与下一轮目标
 
+**主架构继续用 ACT。** 下一轮沿用当前的 RGB＋推杆 XY 输入、绝对 XY 输出以及 50 Hz 控制，先修接触前来回退让和接触后的恢复。优先用已训练的权重做小规模闭环对照，再按结果决定是否扩大训练。
+
+| 阶段 | 已核对的结果 | 对下一轮的意义 |
+| --- | --- | --- |
+| 接口短训 | 3 条、1k 步、预测／执行 20／5，仅测 `seed 42`，峰值覆盖率 0% | 验证训练和推理入口。 |
+| v2 ManiSkill 10k | 269 条、142,342 帧，batch 8，名义采样量 0.56 遍。10 个种子 0/10，平均峰值 20.8%、最终 4.4%。`1004`、`1008` 一度达到 81.2% 和 85.3%，随后失去对齐 | 需要分别看能否接触、能否纠偏，以及能否保持在目标处。 |
+| v3 多来源 10k、20k | 529 条。两轮均为 0/10，20k 的平均最终覆盖率升至 26.4% | 同一更新步数下加入更多帧，会改变每个样本的平均访问次数。训练长度和数据来源的效果需要对照。 |
+| v3 多来源 40k、60k | 成功从 3/10 升至 4/10，中间 45k、50k、55k 均为 2/10 | 保留中间权重，用相同闭环布局挑 checkpoint。 |
+
 | 检查点 | 旧回归集成功数 | 平均峰值覆盖率 | 平均最终覆盖率 | 训练损失 |
 | --- | ---: | ---: | ---: | ---: |
 | 60k | 4/10 | 56.0% | **54.0%** | 0.156 |
@@ -16,6 +25,8 @@
 ### 接触前反复抖动
 
 100k 的 `seed 1008` 在 CPU 回放时，块内相邻目标点位移 P95 为 **2.5 mm**，换块时为 **28.5 mm**。约 3.0、3.5、4.0 秒，推杆距块体约 5–7 mm 时收到反向目标并退开。整个 40 秒只出现一个接触控制步，峰值覆盖率 4.1%。在这个案例里，换块给出的新目标会让推杆在接触前改道。控制器会把实际下发的目标限制在约 **5 mm/步**，因此应同时观察策略目标、控制器命令和推杆的位置。[失败视频](media/act_100k_failure_seed1008.mp4) · [控制器配置](Panda-MuJoCo-PushT/configs/collect.yaml)
+
+逐条扫描筛选版全部 **526 条**，训练标签在相邻帧之间的位移 P95 为 **4.64 mm**，最大约 **5.00 mm**。失败案例的 28.5 mm 是换块处的策略原始目标跳变，明显超过示范中的单步动作尺度。同一数据中有 481 条由同一个 MuJoCo 规划器生成，占约 96.7% 的帧。优先验证跨块目标和接触前示范覆盖，保留不同来源提供的起点多样性。
 
 相同 CPU 复测中，5 步过渡让 100k 的平均边界目标跳变从 **25.13 降至 4.66 mm**，成功从 **2/10 到 4/10**，但 `1008` 仍超时且接触数降为零。70k 的跳变也从 **25.05 降至 4.27 mm**，成功却从 **5/10 降至 2/10**。因此，70k 默认用硬切换，100k 的 5 步过渡只作为同权重对照。历史表中的 100k 4/10 和这次 CPU 硬切换的 2/10 来自两次评估，各自比较同一设备和口径下的结果。[推理对照记录](Push-T-训练过程与结果.md#动作块切换抖动与推理对照)
 
@@ -152,7 +163,7 @@ foreach ($blend in 0, 5) {
 }
 ```
 
-每行记录一个控制步。`chunk_start` 标记换块，`policy_*` 是策略原目标，`setpoint_*` 是过渡后的目标，`command_*` 是控制器限幅后的目标，`tip_*` 是实际末端位置。`stick_t_contact=1` 表示该控制步结束时推杆与 T 块存在有效接触。比较**首个接触时间、接触控制步数、首触前的推杆二阶差分 P95、成功率**。全程未接触要计为未接触并保留在统计中。若过渡压低了跳变但仍迟迟无法接触，下一轮优先补接近与恢复示范。
+每行记录一个控制步。`chunk_start` 标记换块，`policy_*` 是策略原目标，`setpoint_*` 是过渡后的目标，`command_*` 是控制器限幅后的目标，`tip_*` 是实际末端位置。`stick_t_contact=1` 表示该控制步结束时推杆与 T 块存在有效接触。比较**首次接触、首次连续接触 3 步、接触控制步数、首触前实际推杆二阶差分 P95 和成功率**。连续 3 步是用于区分擦碰的诊断指标，任务成功依旧按覆盖率和保持时间判定。全程未接触的回合也要计入统计。若过渡压低了跳变但仍迟迟无法接触，下一轮优先补接近与恢复示范。
 
 ```powershell
 $approachMetrics = @'
@@ -164,10 +175,12 @@ for path in sys.argv[1:]:
     with open(path, encoding='utf-8', newline='') as stream:
         rows = list(csv.DictReader(stream))
     contacts = [i for i, row in enumerate(rows) if row['stick_t_contact'] == '1']
+    stable = next((i for i, k in zip(contacts, contacts[2:]) if k == i + 2), None)
     stop = contacts[0] if contacts else len(rows)
     tip = np.array([[float(r['tip_x_m']), float(r['tip_y_m'])] for r in rows[:stop]])
     p95 = np.percentile(np.linalg.norm(np.diff(tip, n=2, axis=0), axis=1), 95) * 1000 if stop >= 3 else None
     print(path, 'first_contact_s=', rows[stop]['time_s'] if contacts else 'none',
+          'first_sustained_contact_s=', rows[stable]['time_s'] if stable is not None else 'none',
           'contact_steps=', len(contacts), 'pre_contact_tip_d2_p95_mm=', p95)
 '@
 $approachMetrics | python - 'Push T/outputs/act100k_seed1008_blend0.csv' 'Push T/outputs/act100k_seed1008_blend5.csv'
@@ -188,11 +201,11 @@ $recoveryData = 'Push T/data/training/all_sources_yueduduo_recovery'
 python "Push T/scripts/data.py" --base-dataset $trainData --raw-dir 'Push T/data/recovery_raw' --output $recoveryData --fps 50
 ```
 
-### 训练机实验版续训
+### 从已有 checkpoint 继续训练
 
 A 组用共同基线，B 组在同一基线上加入纠偏示范。两组从**同一个模型和优化器 checkpoint**恢复，沿用训练机最近一轮已跑通的 **batch size 32**，各追加 **20,000 步**，每 **5,000 步**保存一次。两组保持动作块参数和其它设置一致。每组约采样 **64 万个训练起始帧**，相当于 526 条基线的约 **2.1 遍**。如果还要区分纠偏内容与数据增量的效果，可加一组等帧数的普通再规划示范。
 
-先在训练机运行 `python "Push T/scripts/train.py" --help`，确认实验版支持 `--resume`、`--save-freq` 和 `--fast-data`。GitHub 的实验记录只提交了 Markdown，公开脚本可用下一小节的从头训练命令。
+公开版 `train.py` 支持 `--resume` 和 `--save-freq`。`--resume` 指向类似 `checkpoints/100000/` 的目录，里面需要同时有 `pretrained_model/` 和 `training_state/`。这会恢复 ACT 权重和归一化缓冲区，以及原优化器、随机状态和累计步数。每组使用新输出目录。训练机的实验版若仍使用 `--fast-data`，两组用相同脚本和同样的取数设置。
 
 ```powershell
 $parentStep = 100000  # 根据验证结果可选 70000 或 60000
@@ -202,11 +215,21 @@ $finalStep = $parentStep + 20000
 $runA = 'Push T/outputs/act_ab_{0}_base_b32' -f $parentStep
 $runB = 'Push T/outputs/act_ab_{0}_recovery_b32' -f $parentStep
 
-python "Push T/scripts/train.py" --resume $parent --dataset $trainData --output $runA --steps $finalStep --save-freq 5000 --device cuda --fast-data --batch-size 32
-python "Push T/scripts/train.py" --resume $parent --dataset $recoveryData --output $runB --steps $finalStep --save-freq 5000 --device cuda --fast-data --batch-size 32
+python "Push T/scripts/train.py" --resume $parent --dataset $trainData --output $runA --steps $finalStep --save-freq 5000 --device cuda --batch-size 32
+python "Push T/scripts/train.py" --resume $parent --dataset $recoveryData --output $runB --steps $finalStep --save-freq 5000 --device cuda --batch-size 32
 ```
 
-`--resume` 接收完整的 checkpoint 目录，`--steps` 是**累计步数**。从 100k 追加到 **120k** 时填 `120000`。若新验证集选中 70k，则续到 90k，若选中 60k，则续到 80k。查看日志确认恢复步数、实际数据路径、训练帧数、batch 和动作配置。两组先用 `--chunk-blend-steps 0` 在 `2001–2020` 对比相同追加步数的模型。优先看接触前来回退让是否减少、首触是否提前，以及回合是否完成。然后在选中的同一权重上单独比较 `0` 和 `5`。
+`--steps` 是**累计步数**。100k 追加 20k 时填 `120000`，若新验证集选中 70k 或 60k，则分别填 `90000` 或 `80000`。确认日志中的起始步数、累计目标、数据路径和帧数，以及 `50 Hz`、预测 `100`、执行 `25` 的动作配置。旧权重若缺少 `pusht.json`，核对原实验的频率后显式传 `--checkpoint-fps 50`。
+
+先用 `--chunk-blend-steps 0` 在 `2001–2020` 对比两组等步数的 checkpoint。每追加 5,000 步评估一次，记录成功数、无接触数、首个稳定接触的时间和最终覆盖率。如果纠偏组更容易接触且闭环成功数改善，再用同一权重单独比较过渡 `0` 和 `5`。若两组到计划终点仍大部分回合无法接触，先抽查新示范是否真正覆盖了近块退让的状态，再决定是否加训。
+
+**只有 `pretrained_model/` 时**，可以通过 `--init-from` 保留已学到的 ACT 权重，以新优化器开始一个 20,000 步微调分支。该分支的计数从 0 开始。在 A/B 中使用同一加载方式，两组都从这个 `pretrained_model/` 起步。
+
+```powershell
+$weights = Join-Path $parent 'pretrained_model'
+python "Push T/scripts/train.py" --init-from $weights --dataset $trainData --output "Push T/outputs/act_warm_base_b32" --steps 20000 --save-freq 5000 --device cuda --batch-size 32
+python "Push T/scripts/train.py" --init-from $weights --dataset $recoveryData --output "Push T/outputs/act_warm_recovery_b32" --steps 20000 --save-freq 5000 --device cuda --batch-size 32
+```
 
 ### 公开仓库的从头训练入口
 
