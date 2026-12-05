@@ -1,0 +1,149 @@
+WARNING:root:'torchcodec' is not available in your platform, falling back to 'pyav' as a default decoder
+INFO 2026-12-05 02:00:38 ts\train.py:111 {'batch_size': 8,
+ 'dataset': {'episodes': None,
+             'image_transforms': {'enable': False,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'local/panda_lift',
+             'revision': None,
+             'root': 'D:\\mujoco\\ACT_simple\\Lift\\data\\panda_lift',
+             'use_imagenet_stats': True,
+             'video_backend': 'pyav'},
+ 'env': None,
+ 'eval': {'batch_size': 50, 'n_episodes': 50, 'use_async_envs': False},
+ 'eval_freq': 20000,
+ 'job_name': 'act',
+ 'log_freq': 200,
+ 'num_workers': 0,
+ 'optimizer': {'betas': [0.9, 0.999],
+               'eps': 1e-08,
+               'grad_clip_norm': 10.0,
+               'lr': 1e-05,
+               'type': 'adamw',
+               'weight_decay': 0.0001},
+ 'output_dir': 'D:\\mujoco\\ACT_simple\\Lift\\outputs\\act_lift_5200_fine',
+ 'policy': {'chunk_size': 100,
+            'device': 'cuda',
+            'dim_feedforward': 3200,
+            'dim_model': 512,
+            'dropout': 0.1,
+            'feedforward_activation': 'relu',
+            'input_features': {},
+            'kl_weight': 10.0,
+            'latent_dim': 32,
+            'license': None,
+            'n_action_steps': 100,
+            'n_decoder_layers': 1,
+            'n_encoder_layers': 4,
+            'n_heads': 8,
+            'n_obs_steps': 1,
+            'n_vae_encoder_layers': 4,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.MEAN_STD: 'MEAN_STD'>},
+            'optimizer_lr': 1e-05,
+            'optimizer_lr_backbone': 1e-05,
+            'optimizer_weight_decay': 0.0001,
+            'output_features': {},
+            'pre_norm': False,
+            'pretrained_backbone_weights': 'ResNet18_Weights.IMAGENET1K_V1',
+            'private': None,
+            'push_to_hub': False,
+            'replace_final_stride_with_dilation': False,
+            'repo_id': None,
+            'tags': None,
+            'temporal_ensemble_coeff': None,
+            'type': 'act',
+            'use_amp': False,
+            'use_vae': True,
+            'vision_backbone': 'resnet18'},
+ 'resume': False,
+ 'save_checkpoint': False,
+ 'save_freq': 100,
+ 'scheduler': None,
+ 'seed': 1000,
+ 'steps': 5200,
+ 'use_policy_training_preset': True,
+ 'wandb': {'disable_artifact': False,
+           'enable': False,
+           'entity': None,
+           'mode': None,
+           'notes': None,
+           'project': 'lerobot',
+           'run_id': None}}
+INFO 2026-12-05 02:00:38 ts\train.py:117 Logs will be saved locally.
+INFO 2026-12-05 02:00:38 ts\train.py:127 Creating dataset
+
+Downloading data:   0%|          | 0/200 [00:00<?, ?files/s]
+Downloading data: 100%|██████████| 200/200 [00:00<00:00, 13324.98files/s]
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 4102 examples [00:00, 40392.81 examples/s]
+Generating train split: 8456 examples [00:00, 41712.86 examples/s]
+Generating train split: 9666 examples [00:00, 41267.12 examples/s]
+INFO 2026-12-05 02:00:39 ts\train.py:138 Creating policy
+INFO 2026-12-05 02:00:39 ts\train.py:144 Creating optimizer and scheduler
+INFO 2026-12-05 02:00:39 ts\train.py:156 Output dir: D:\mujoco\ACT_simple\Lift\outputs\act_lift_5200_fine
+INFO 2026-12-05 02:00:39 ts\train.py:159 cfg.steps=5200 (5K)
+INFO 2026-12-05 02:00:39 ts\train.py:160 dataset.num_frames=9666 (10K)
+INFO 2026-12-05 02:00:39 ts\train.py:161 dataset.num_episodes=200
+INFO 2026-12-05 02:00:39 ts\train.py:162 num_learnable_params=51601287 (52M)
+INFO 2026-12-05 02:00:39 ts\train.py:163 num_total_params=51601345 (52M)
+INFO 2026-12-05 02:00:39 ts\train.py:202 Start offline training on a fixed dataset
+INFO 2026-12-05 02:00:53 ts\train.py:232 step:200 smpl:2K ep:33 epch:0.17 loss:5.755 grdn:144.706 lr:1.0e-05 updt_s:0.038 data_s:0.030
+INFO 2026-12-05 02:01:07 ts\train.py:232 step:400 smpl:3K ep:66 epch:0.33 loss:2.445 grdn:80.034 lr:1.0e-05 updt_s:0.035 data_s:0.030
+INFO 2026-12-05 02:01:19 ts\train.py:232 step:600 smpl:5K ep:99 epch:0.50 loss:2.062 grdn:71.178 lr:1.0e-05 updt_s:0.033 data_s:0.029
+INFO 2026-12-05 02:01:32 ts\train.py:232 step:800 smpl:6K ep:132 epch:0.66 loss:1.829 grdn:65.592 lr:1.0e-05 updt_s:0.035 data_s:0.031
+INFO 2026-12-05 02:01:45 ts\train.py:232 step:1K smpl:8K ep:166 epch:0.83 loss:1.628 grdn:61.839 lr:1.0e-05 updt_s:0.036 data_s:0.029
+INFO 2026-12-05 02:01:58 ts\train.py:232 step:1K smpl:10K ep:199 epch:0.99 loss:1.478 grdn:58.208 lr:1.0e-05 updt_s:0.034 data_s:0.029
+INFO 2026-12-05 02:02:12 ts\train.py:232 step:1K smpl:11K ep:232 epch:1.16 loss:1.339 grdn:55.719 lr:1.0e-05 updt_s:0.036 data_s:0.030
+INFO 2026-12-05 02:02:24 ts\train.py:232 step:2K smpl:13K ep:265 epch:1.32 loss:1.220 grdn:53.200 lr:1.0e-05 updt_s:0.034 data_s:0.029
+INFO 2026-12-05 02:02:37 ts\train.py:232 step:2K smpl:14K ep:298 epch:1.49 loss:1.105 grdn:50.081 lr:1.0e-05 updt_s:0.035 data_s:0.030
+INFO 2026-12-05 02:02:50 ts\train.py:232 step:2K smpl:16K ep:331 epch:1.66 loss:1.009 grdn:46.903 lr:1.0e-05 updt_s:0.035 data_s:0.029
+INFO 2026-12-05 02:03:04 ts\train.py:232 step:2K smpl:18K ep:364 epch:1.82 loss:0.912 grdn:45.160 lr:1.0e-05 updt_s:0.035 data_s:0.030
+INFO 2026-12-05 02:03:17 ts\train.py:232 step:2K smpl:19K ep:397 epch:1.99 loss:0.829 grdn:41.802 lr:1.0e-05 updt_s:0.036 data_s:0.030
+INFO 2026-12-05 02:03:30 ts\train.py:232 step:3K smpl:21K ep:430 epch:2.15 loss:0.746 grdn:40.127 lr:1.0e-05 updt_s:0.035 data_s:0.030
+INFO 2026-12-05 02:03:43 ts\train.py:232 step:3K smpl:22K ep:463 epch:2.32 loss:0.684 grdn:38.547 lr:1.0e-05 updt_s:0.036 data_s:0.030
+INFO 2026-12-05 02:03:57 ts\train.py:232 step:3K smpl:24K ep:497 epch:2.48 loss:0.618 grdn:35.550 lr:1.0e-05 updt_s:0.037 data_s:0.030
+INFO 2026-12-05 02:04:10 ts\train.py:232 step:3K smpl:26K ep:530 epch:2.65 loss:0.560 grdn:33.819 lr:1.0e-05 updt_s:0.035 data_s:0.030
+INFO 2026-12-05 02:04:23 ts\train.py:232 step:3K smpl:27K ep:563 epch:2.81 loss:0.510 grdn:32.241 lr:1.0e-05 updt_s:0.036 data_s:0.029
+INFO 2026-12-05 02:04:37 ts\train.py:232 step:4K smpl:29K ep:596 epch:2.98 loss:0.468 grdn:30.046 lr:1.0e-05 updt_s:0.038 data_s:0.031
+INFO 2026-12-05 02:04:50 ts\train.py:232 step:4K smpl:30K ep:629 epch:3.15 loss:0.431 grdn:29.026 lr:1.0e-05 updt_s:0.036 data_s:0.030
+INFO 2026-12-05 02:05:03 ts\train.py:232 step:4K smpl:32K ep:662 epch:3.31 loss:0.395 grdn:27.682 lr:1.0e-05 updt_s:0.035 data_s:0.030
+INFO 2026-12-05 02:05:16 ts\train.py:232 step:4K smpl:34K ep:695 epch:3.48 loss:0.369 grdn:26.365 lr:1.0e-05 updt_s:0.036 data_s:0.029
+INFO 2026-12-05 02:05:29 ts\train.py:232 step:4K smpl:35K ep:728 epch:3.64 loss:0.340 grdn:25.233 lr:1.0e-05 updt_s:0.033 data_s:0.030
+INFO 2026-12-05 02:05:42 ts\train.py:232 step:5K smpl:37K ep:761 epch:3.81 loss:0.323 grdn:24.335 lr:1.0e-05 updt_s:0.034 data_s:0.030
+INFO 2026-12-05 02:05:55 ts\train.py:232 step:5K smpl:38K ep:795 epch:3.97 loss:0.302 grdn:23.560 lr:1.0e-05 updt_s:0.033 data_s:0.030
+INFO 2026-12-05 02:05:55 ts\train.py:241 Checkpoint policy after step 4800
+INFO 2026-12-05 02:05:55 ft\train.py:149 Checkpoint: D:\mujoco\ACT_simple\Lift\outputs\act_lift_5200_fine\checkpoints\004800
+INFO 2026-12-05 02:06:02 ts\train.py:241 Checkpoint policy after step 4900
+INFO 2026-12-05 02:06:02 ft\train.py:149 Checkpoint: D:\mujoco\ACT_simple\Lift\outputs\act_lift_5200_fine\checkpoints\004900
+INFO 2026-12-05 02:06:09 ts\train.py:232 step:5K smpl:40K ep:828 epch:4.14 loss:0.280 grdn:22.696 lr:1.0e-05 updt_s:0.037 data_s:0.035
+INFO 2026-12-05 02:06:09 ts\train.py:241 Checkpoint policy after step 5000
+INFO 2026-12-05 02:06:10 ft\train.py:149 Checkpoint: D:\mujoco\ACT_simple\Lift\outputs\act_lift_5200_fine\checkpoints\005000
+INFO 2026-12-05 02:06:17 ts\train.py:241 Checkpoint policy after step 5100
+INFO 2026-12-05 02:06:17 ft\train.py:149 Checkpoint: D:\mujoco\ACT_simple\Lift\outputs\act_lift_5200_fine\checkpoints\005100
+INFO 2026-12-05 02:06:24 ts\train.py:232 step:5K smpl:42K ep:861 epch:4.30 loss:0.265 grdn:21.459 lr:1.0e-05 updt_s:0.036 data_s:0.034
+INFO 2026-12-05 02:06:24 ts\train.py:241 Checkpoint policy after step 5200
+INFO 2026-12-05 02:06:24 ft\train.py:149 Checkpoint: D:\mujoco\ACT_simple\Lift\outputs\act_lift_5200_fine\checkpoints\005200
+INFO 2026-12-05 02:06:24 ts\train.py:283 End of training

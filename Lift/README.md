@@ -2,6 +2,8 @@
 
 在 Windows 上用 robosuite 的默认 Panda Lift 场景验证 LeRobot ACT 的训练和推理。
 
+训练步数、随机种子复测及推理设置对照，见 [Lift 实验结果索引](experiments/README.md)。
+
 先按[仓库根目录 README](../README.md) 创建并激活 `act_simple` 环境。以下命令在 `Lift/` 目录执行。
 
 运行 `python environment.py` 打开 MuJoCo 原生 viewer，可用鼠标查看场景，关闭窗口即退出。项目没有键盘遥操作或人工采集。

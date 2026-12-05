@@ -1,0 +1,5 @@
+checkpoint_step,successes,failures,success_rate
+5000,47,3,0.94
+10000,40,10,0.8
+15000,43,7,0.86
+20000,44,6,0.88

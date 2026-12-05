@@ -12,7 +12,7 @@ STATE_NAMES = [f"joint_{i}" for i in range(1, 8)] + ["finger_1", "finger_2"]
 ACTION_NAMES = ["dx", "dy", "dz", "rx", "ry", "rz", "gripper"]
 
 
-def make_lift(*, viewer=False, images=False, seed=None):
+def make_lift(*, viewer=False, images=False, seed=None, control_freq=20):
     """Keep the default scene and controller; optionally seed the resets."""
     if images:
         macros.IMAGE_CONVENTION = "opencv"  # RGB with the top row first.
@@ -27,6 +27,7 @@ def make_lift(*, viewer=False, images=False, seed=None):
         camera_heights=IMAGE_SIZE,
         camera_widths=IMAGE_SIZE,
         seed=seed,
+        control_freq=control_freq,
     )
 
 
