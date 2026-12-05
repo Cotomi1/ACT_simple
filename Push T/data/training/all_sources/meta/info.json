@@ -1,15 +1,15 @@
 {
     "codebase_version": "v2.1",
     "robot_type": "panda_stick",
-    "total_episodes": 329,
-    "total_frames": 185326,
+    "total_episodes": 322,
+    "total_frames": 180159,
     "total_tasks": 1,
     "total_videos": 0,
     "total_chunks": 1,
     "chunks_size": 1000,
     "fps": 50,
     "splits": {
-        "train": "0:329"
+        "train": "0:322"
     },
     "data_path": "data/chunk-{episode_chunk:03d}/episode_{episode_index:06d}.parquet",
     "video_path": null,

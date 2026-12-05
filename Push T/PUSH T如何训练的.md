@@ -1,5 +1,29 @@
 # Push-T ACT 训练指南
 
+## 当前训练入口
+
+新训练默认读取 `Push T/data/training/all_sources_yueduduo`，共 **522 条、307,782 帧、50 Hz**。五套公开配方均排除了自采回合。旧 528／529 条结果用于复盘。第一份纯外部基线从头训练 ACT，RTX 5090、batch **32**、预测 **100 步**，以执行 **40 步**硬切换评估。训练到 **100,000 步**，每 **10,000 步**存一次。
+
+在训练机的干净仓库检出最新 `main`。仅下载主训练集和默认仿真场景。已在训练机留存的旧 checkpoint 可以复用作推理对照，训练机先核对权重和数据的版本。
+
+```powershell
+git lfs pull --include="Push T/data/training/all_sources_yueduduo/**,Push T/Panda-MuJoCo-PushT/examples/episode_000000.hdf5" --exclude=""
+conda activate act-pusht
+$data = 'Push T/data/training/all_sources_yueduduo'
+python -c "import json,sys; from pathlib import Path; p=Path(sys.argv[1]); m=json.loads((p/'meta/info.json').read_text()); s=json.loads((p/'meta/source_episodes.json').read_text()); assert (m['fps'],m['total_episodes'],m['total_frames'])==(50,522,307782); assert len(s)==522 and all('self_collected' not in x['raw_path'] for x in s); assert (p/'data/chunk-000/episode_000000.parquet').open('rb').read(4)==b'PAR1'; print('522 external episodes / 307782 frames / 50 Hz')" $data
+python "Push T/scripts/train.py" --dataset $data --output "Push T/outputs/act_external522_b32_100k" --steps 100000 --save-freq 10000 --batch-size 32 --chunk-size 100 --action-steps 40 --device cuda
+$root = 'Push T/outputs/act_external522_b32_100k'
+foreach ($step in '070000','080000','090000','100000') {
+    python "Push T/scripts/evaluate.py" --checkpoint "$root/checkpoints/$step/pretrained_model" --device cuda --fps 50 --action-steps 40 --seeds 3401 3460 --output "$root/eval_${step}_3401_3460"
+}
+```
+
+环境安装见本文历史命令中的训练机准备部分。阶段顺序、失败案例、控制频率和最终盲测见[下一轮实验方案](Push-T-失败复盘与实验方案.md)。开跑时记录代码提交、数据来源清单、权重、场景哈希和训练随机种子。首轮使用 LeRobot 0.3.3 默认种子 1000。旧的 75k 除了权重还包含旧数据的归一化等训练状态。如果要做短期迁移对照，单列一组并记录初始化来源。
+
+## 历史记录和旧命令
+
+以下步骤对应已完成的 528 条旧数据实验，并入此处为历史复现。当前新训练按上面的 522 条入口和下一轮实验方案执行。
+
 执行窗口、预测长度和接触后重采样对照已完成。接续实验 C、复用 60/80 步预测权重及选择下一批盲测种子，见 [下一轮训练指南](PUSH%20T下一轮训练指南.md)。以下保留此前的环境和实验命令供复现。
 
 ## 已完成的训练与下一轮目标

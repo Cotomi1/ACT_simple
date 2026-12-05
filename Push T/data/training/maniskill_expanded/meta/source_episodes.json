@@ -21,55 +21,6 @@
     "raw_path": "data/panda_mujoco/episode_000002.hdf5"
   },
   {
-    "raw_dir": "published",
-    "file": "episode_000000.hdf5",
-    "raw_steps": 759,
-    "frames": 759,
-    "raw_path": "data/self_collected/published/episode_000000.hdf5"
-  },
-  {
-    "raw_dir": "published",
-    "file": "episode_000001.hdf5",
-    "raw_steps": 712,
-    "frames": 712,
-    "raw_path": "data/self_collected/published/episode_000001.hdf5"
-  },
-  {
-    "raw_dir": "published",
-    "file": "episode_000003.hdf5",
-    "raw_steps": 945,
-    "frames": 945,
-    "raw_path": "data/self_collected/published/episode_000003.hdf5"
-  },
-  {
-    "raw_dir": "published",
-    "file": "episode_000004.hdf5",
-    "raw_steps": 705,
-    "frames": 705,
-    "raw_path": "data/self_collected/published/episode_000004.hdf5"
-  },
-  {
-    "raw_dir": "published",
-    "file": "episode_000005.hdf5",
-    "raw_steps": 654,
-    "frames": 654,
-    "raw_path": "data/self_collected/published/episode_000005.hdf5"
-  },
-  {
-    "raw_dir": "published",
-    "file": "episode_000006.hdf5",
-    "raw_steps": 707,
-    "frames": 707,
-    "raw_path": "data/self_collected/published/episode_000006.hdf5"
-  },
-  {
-    "raw_dir": "published",
-    "file": "episode_000007.hdf5",
-    "raw_steps": 685,
-    "frames": 685,
-    "raw_path": "data/self_collected/published/episode_000007.hdf5"
-  },
-  {
     "raw_dir": "part_0000",
     "file": "episode_000000.hdf5",
     "raw_steps": 188,

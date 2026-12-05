@@ -14,9 +14,7 @@ from infer import checkpoint_metadata
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    full_dataset = DATASET_PATH.with_name("all_sources")
-    default_dataset = full_dataset if (full_dataset / "meta" / "info.json").is_file() else DATASET_PATH
-    parser.add_argument("--dataset", type=Path, help=f"Training dataset (fresh-run default: {default_dataset})")
+    parser.add_argument("--dataset", type=Path, help=f"Training dataset (fresh-run default: {DATASET_PATH})")
     parser.add_argument("--output", type=Path, default=ROOT / "outputs" / "act_pusht")
     parser.add_argument("--steps", type=int, help="Total optimizer steps (fresh-run default: 10000)")
     parser.add_argument("--batch-size", type=int, help="Batch size (fresh-run default: 8; resume uses saved size)")
@@ -39,7 +37,7 @@ def main():
     if args.output.exists():
         parser.error(f"Choose a new output directory: {args.output}")
 
-    dataset = (args.dataset or default_dataset).resolve()
+    dataset = (args.dataset or DATASET_PATH).resolve()
     info_path = dataset / "meta" / "info.json"
     if not info_path.is_file():
         parser.error(f"Convert the dataset with data.py first: {info_path}")
@@ -51,6 +49,10 @@ def main():
         for name, feature in FEATURES.items()
     ):
         parser.error("Expected a LeRobot v2.1 Push-T dataset with RGB and 2D state/action")
+    try:
+        validate_training_sources(dataset, info["total_episodes"])
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     fps = info["fps"]
     metadata_path = dataset / "meta" / PUSHT_METADATA
     metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.is_file() else {"fps": fps}
@@ -166,6 +168,20 @@ def main():
     finally:
         sys.argv = original_argv
         trainer.update_last_checkpoint = original_update
+
+
+def validate_training_sources(dataset, expected_count):
+    manifest = dataset / "meta" / "source_episodes.json"
+    if not manifest.is_file():
+        raise ValueError(f"Training dataset needs a source manifest: {manifest}")
+    sources = json.loads(manifest.read_text(encoding="utf-8"))
+    if len(sources) != expected_count:
+        raise ValueError(f"Source manifest must contain {expected_count} episodes: {manifest}")
+    self_collected_dirs = {"self_collected", "published", "new_recordings", "raw_local"}
+    for source in sources:
+        raw_path = source.get("raw_path", "").replace("\\", "/")
+        if source.get("raw_dir") in self_collected_dirs or self_collected_dirs.intersection(raw_path.split("/")):
+            raise ValueError(f"Remove self-collected episodes before training: {manifest}")
 
 
 if __name__ == "__main__":

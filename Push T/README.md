@@ -1,6 +1,6 @@
 # Panda Push-T · LeRobot ACT
 
-Panda 用圆推杆将 T 形块推到目标位置和角度。ACT 每个控制步读取俯视 RGB 和推杆实测 XY，预测下一段绝对目标 XY。训练、数据转换和评估统一使用 **50 Hz**、米制坐标和 LeRobot v2.1。
+Panda 用圆推杆将 T 形块推到目标位置和角度。ACT 每次重新规划读取俯视 RGB 和推杆实测 XY，预测下一段绝对目标 XY。训练、数据转换和评估统一使用 **50 Hz**、米制坐标和 LeRobot v2.1。
 
 本项目为非商业课程作业，用于机器人仿真与模仿学习实验。
 
@@ -13,7 +13,7 @@ Panda 用圆推杆将 T 形块推到目标位置和角度。ACT 每个控制步�
 | `scripts/` | 数据转换、ACT 训练和推理、外部示范适配及 MuJoCo 再规划。 |
 | `Panda-MuJoCo-PushT/` | MuJoCo 场景、网格、控制器、渲染器、鼠标采集脚本和默认评估所用的 `examples/` 样例。 |
 | `data/new_recordings/` | 鼠标采集时自动创建，保存本机新录制的 HDF5。 |
-| `data/self_collected/` | 已共享的 7 条自采 HDF5。 |
+| `data/self_collected/` | 历史自采 HDF5 归档，仅供复核。当前训练预设排除这些回合。 |
 | `data/panda_mujoco/` | 3 条公开 Panda MuJoCo 测试示范，供重建训练集。 |
 | `data/maniskill_processed/`、`data/isaac_lab_processed/` | 按来源存放 `replay/` 适配回放、`replan/` 本地再规划 HDF5 和验收日志。 |
 | `data/yueduduo_isaac_original/` | 重新迁移 yueduduo 示范时按需下载的原始数据。ACT 训练直接读取 `data/training/` 下的 Parquet。 |
@@ -27,7 +27,7 @@ Panda 仿真运行文件来自上游固定提交，场景网格和许可随项�
 
 | 来源 | 原始数据 | 纳入训练的示范 |
 | --- | --- | --- |
-| 本项目鼠标遥操作 | 本项目成员在相同 MuJoCo 场景中采集的 HDF5 | 7 条，5,167 帧 |
+| 本项目鼠标遥操作 | 本项目成员在相同 MuJoCo 场景中采集的 HDF5 | 当前 0 条。旧版使用过 7 条、5,167 帧 |
 | HarunSMetin 的 Panda MuJoCo Push-T | 上游公开的 3 条测试示范 [原始数据](https://github.com/HarunSMetin/PushT-Franka-Panda-imitation-learning/tree/efad682df6e53497c9adfb32488ba8c4f3bc8367/data/raw_smoke) | 3 条，134 帧 |
 | ManiSkill 官方 PushT-v1 | 2,606 条，20 Hz，包含三种控制模式，Apache-2.0 [官方压缩包](https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/blob/main/demos/PushT-v1.zip) | 36 条轨迹适配，223 条基于源布局在本地再规划 |
 | Hemoritris 的 Isaac Lab Franka Panda Push-T | 204 条键盘遥操作轨迹，68,154 帧，60 Hz [固定版本](https://github.com/Hemoritris/PushT-with-Franka-Panda/blob/99b4ce4e0a55e46f12a2acac5780e7857235f419/demonstrations/push_t_demos.npz) | 2 条轨迹适配，58 条基于源布局在本地再规划 |
@@ -39,13 +39,15 @@ Isaac Lab 原始 NPZ 由上游发布，该固定版本未单独注明 NPZ 的再
 
 | `data/training/` 下的目录 | 示范 / 帧 | 用途 |
 | --- | ---: | --- |
-| `baseline/` | 10 / 5,301 | 自采和公开 Panda 对照组 |
-| `maniskill_replay/` | 46 / 11,894 | 加入 36 条 ManiSkill 适配回放，也供再规划排除已入库种子 |
-| `maniskill_expanded/` | 269 / 142,342 | ManiSkill 扩展对照组，含 223 条 ManiSkill 再规划示范 |
-| `all_sources/` | **329 / 185,326** | 在 269 条对照组后追加 60 条 Hemoritris Isaac Lab 派生示范 |
-| `all_sources_yueduduo/` | **529 / 312,949** | GitHub 扩展训练集，在 `all_sources/` 后追加 200 条 yueduduo 派生示范 |
+| `baseline/` | 3 / 134 | 公开 Panda 对照组 |
+| `maniskill_replay/` | 39 / 6,727 | 加入 36 条 ManiSkill 适配回放，也供再规划排除已入库种子 |
+| `maniskill_expanded/` | 262 / 137,175 | ManiSkill 扩展对照组，含 223 条 ManiSkill 再规划示范 |
+| `all_sources/` | **322 / 180,159** | 在 262 条对照组后追加 60 条 Hemoritris Isaac Lab 派生示范 |
+| `all_sources_yueduduo/` | **522 / 307,782** | 默认训练集，在 `all_sources/` 后追加 200 条 yueduduo 派生示范 |
 
 各训练集的 RGB 已嵌入 Parquet。`meta/source_episodes.json` 记录每条训练回合对应的 HDF5 路径、原始回合编号与适用的种子或版本。`generation_method: mujoco_push_replan` 标识本地再规划。
+
+五套配方均已删除自采 episode，并重建连续的 episode／全局帧索引与元信息。历史 528／529 条结果对应旧数据，522 条训练效果待新实验验证。[失败复盘与大规模对照](Push-T-失败复盘与实验方案.md)
 
 ## 处理与验收
 
@@ -60,7 +62,7 @@ Isaac Lab 原始 NPZ 由上游发布，该固定版本未单独注明 NPZ 的再
 
 ### 重建共享数据
 
-可用仓库的四组 HDF5 重建 329 条训练示范。`--preset shared` 可重建 269 条对照组。需要加录自采示范时，可以重复传入 `--raw-dir` 指定所需的 HDF5 目录。若本机签出省略了旧录制，先按采集指南末尾恢复。[恢复旧录制](如何采集数据.md#5-需要重新导出已有示范时)
+用公开 Panda、ManiSkill 和 Hemoritris 处理后的 HDF5 重建 322 条外部示范。`--preset shared` 可重建 262 条对照组。鼠标录制用于采集练习和单独复放。
 
 ```powershell
 python "Push T/scripts/data.py" --preset all --output "Push T/data/training/all_sources_reexport"
@@ -80,7 +82,7 @@ python "Push T/scripts/repair_demos.py" --dataset isaac_lab --workers 8 --output
 
 ### 重建含 yueduduo 的训练集
 
-仓库已提供通过复放的 HDF5 和扩展训练集。若只需从已有 HDF5 重新导出训练集，执行下面最后两条 PowerShell 命令即可。若要重新做源轨迹迁移，再运行前两条 Python 命令。下载固定版本 `5c8dd32f9841acc266121b6fb2d726940d0ebdf5` 约需 3.3 GB，脚本逐文件校验 SHA-256。导出沿用已有 329 条 Parquet，只渲染新加入的回合。重新运行时，给 `--output` 指定新目录。
+仓库已提供通过复放的 HDF5 和扩展训练集。若只需从已有 HDF5 重新导出训练集，执行下面最后两条 PowerShell 命令即可。若要重新做源轨迹迁移，再运行前两条 Python 命令。下载固定版本 `5c8dd32f9841acc266121b6fb2d726940d0ebdf5` 约需 3.3 GB，脚本逐文件校验 SHA-256。导出沿用已有 322 条 Parquet，只渲染新加入的回合。重新运行时，给 `--output` 指定新目录。
 
 ```powershell
 python "Push T/scripts/adapt_yueduduo.py" --download

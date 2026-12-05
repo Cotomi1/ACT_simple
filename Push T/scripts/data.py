@@ -16,7 +16,7 @@ from environment import (
 
 
 DATASET_ID = "local/panda_pusht"
-DATASET_PATH = DATA_ROOT / "training" / "maniskill_expanded"
+DATASET_PATH = DATA_ROOT / "training" / "all_sources_yueduduo"
 TASK = "Push the T-shaped block onto the target."
 FEATURES = {
     IMAGE_KEY: {
@@ -188,7 +188,7 @@ def stage_base_dataset(base, staging, fps):
 
 
 def preset_directories(preset):
-    directories = [PANDA_RECORDINGS, DATA_ROOT / "self_collected" / "published"]
+    directories = [PANDA_RECORDINGS]
     if preset == "baseline":
         return directories
     mani = DATA_ROOT / "maniskill_processed"
