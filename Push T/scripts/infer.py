@@ -3,6 +3,8 @@
 import argparse
 import csv
 import json
+import math
+from collections import deque
 from pathlib import Path
 
 from environment import (
@@ -18,7 +20,7 @@ TRACE_COLUMNS = (
 )
 
 
-def load_policy(checkpoint, device, action_steps=None):
+def load_policy(checkpoint, device, action_steps=None, *, temporal_ensemble_coeff=None):
     import draccus
     import torch
     from lerobot.configs.policies import PreTrainedConfig
@@ -38,6 +40,12 @@ def load_policy(checkpoint, device, action_steps=None):
         or {key: tuple(feature.shape) for key, feature in config.output_features.items()} != {"action": (2,)}
     ):
         raise ValueError(f"Expected a Push-T ACT checkpoint: {checkpoint}")
+    if temporal_ensemble_coeff is not None:
+        if not math.isfinite(temporal_ensemble_coeff):
+            raise ValueError("--temporal-ensemble-coeff must be finite")
+        config.temporal_ensemble_coeff = temporal_ensemble_coeff
+        if action_steps is None:
+            action_steps = 1
     if action_steps is not None:
         if not 1 <= action_steps <= config.chunk_size:
             raise ValueError(f"--action-steps must be between 1 and {config.chunk_size}")
@@ -85,19 +93,40 @@ def replay(env, episode, capture, *, fps=FPS, replay_actions=False):
     return obs, peak
 
 
-def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, trace_rows=None,
-               record_video=False):
+def chunk_blend_weights(config, steps, curve):
+    if steps and config.temporal_ensemble_coeff is not None:
+        raise ValueError("Use --chunk-blend-steps 0 with ACT temporal ensembling.")
+    limit = min(config.n_action_steps, config.chunk_size - config.n_action_steps)
+    if not 0 <= steps <= limit:
+        raise ValueError(f"--chunk-blend-steps must be between 0 and {limit} for "
+                         f"{config.chunk_size} predicted / {config.n_action_steps} executed steps")
+    weights = [(index + 1) / (steps + 1) for index in range(steps)]
+    if curve == "cosine":
+        return [(1 - math.cos(math.pi * weight)) / 2 for weight in weights]
+    return weights
+
+
+def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, blend_curve="linear",
+               chunk_ensemble_coeff=None, trace_rows=None, record_video=False):
+    import numpy as np
     import torch
 
     stride = controls_per_action(env.control_hz, fps)
     execute = policy.config.n_action_steps
-    if blend_steps and (policy.config.temporal_ensemble_coeff is not None or
-                        not 1 <= blend_steps <= min(execute, policy.config.chunk_size - execute)):
-        raise ValueError("Chunk blending requires an unensembled ACT queue and enough old predictions to overlap.")
+    temporal_ensemble = policy.config.temporal_ensemble_coeff is not None
+    if chunk_ensemble_coeff is not None:
+        if not math.isfinite(chunk_ensemble_coeff):
+            raise ValueError("--chunk-ensemble-coeff must be finite")
+        if temporal_ensemble or blend_steps:
+            raise ValueError("Use fixed-window ensembling with --chunk-blend-steps 0 and ordinary ACT execution.")
+        if not 1 < execute < policy.config.chunk_size:
+            raise ValueError("Fixed-window ensembling needs 1 < execution steps < prediction steps.")
+    blend_weights = chunk_blend_weights(policy.config, blend_steps, blend_curve)
     policy.reset()
     obs = env.reset(seed=seed)
     peak = obs["coverage"]
     previous_chunk = chunk = None
+    active_chunks = deque()
     if trace_rows is not None:
         stick_geoms = {env.model.geom(name).id for name in ("stick", "stick_tip")}
         block_geoms = {env.model.geom(name).id for name in ("t_block_bar", "t_block_stem")}
@@ -114,14 +143,33 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, tra
             elif record_video:
                 capture(obs["tip_xy"])
             weight = 1.0
-            if blend_steps:
+            if temporal_ensemble:
+                prediction = policy.predict_action_chunk(batch)
+                raw = prediction[0, 0].cpu().numpy()
+                target = policy.temporal_ensembler.update(prediction)[0].cpu().numpy()
+            elif chunk_ensemble_coeff is not None:
+                if index == 0:
+                    chunk = policy.predict_action_chunk(batch)[0].cpu().numpy()
+                    active_chunks.append((step, chunk))
+                while step - active_chunks[0][0] >= policy.config.chunk_size:
+                    active_chunks.popleft()
+                # A prediction made at start covers the current step at index step - start.
+                aligned = [prediction[step - start] for start, prediction in active_chunks]
+                ranks = np.arange(len(aligned))
+                if chunk_ensemble_coeff < 0:
+                    ranks -= ranks[-1]
+                weights = np.exp(-chunk_ensemble_coeff * ranks)
+                raw = aligned[-1]
+                target = np.average(aligned, axis=0, weights=weights).astype(raw.dtype, copy=False)
+                weight = weights[-1] / weights.sum()
+            elif blend_steps:
                 if index == 0:
                     previous_chunk = chunk
                     chunk = policy.predict_action_chunk(batch)[0].cpu().numpy()
                 raw = target = chunk[index]
                 if previous_chunk is not None and index < blend_steps:
                     # The old block's unexecuted suffix predicts the same absolute timesteps.
-                    weight = (index + 1) / (blend_steps + 1)
+                    weight = blend_weights[index]
                     target = (1 - weight) * previous_chunk[execute + index] + weight * raw
             else:
                 raw = target = policy.select_action(batch)[0].cpu().numpy()
@@ -157,6 +205,18 @@ def write_trace(path, rows):
         writer.writerows(rows)
 
 
+def add_chunk_arguments(parser):
+    parser.add_argument("--action-steps", type=int, help="Execute this many actions before predicting a new chunk")
+    parser.add_argument("--chunk-blend-steps", type=int, default=0,
+                        help="Blend this many matching timesteps at each chunk boundary (default: 0)")
+    parser.add_argument("--chunk-blend-curve", choices=("linear", "cosine"), default="linear",
+                        help="Ramp the new chunk's weight across the overlap (default: linear)")
+    parser.add_argument("--temporal-ensemble-coeff", type=float,
+                        help="Enable original ACT temporal ensembling, predicting at every policy step (e.g. 0.01)")
+    parser.add_argument("--chunk-ensemble-coeff", type=float,
+                        help="Exponentially ensemble overlapping ACT predictions at a fixed window (e.g. 0.01)")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=PANDA_SOURCE, help="Panda Push-T scene directory")
@@ -171,15 +231,16 @@ def main():
     parser.add_argument("--steps", type=int, help="Maximum policy steps (default: 40 s at the checkpoint frequency)")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--video", type=Path, help="Optional new MP4 path")
-    parser.add_argument("--action-steps", type=int, help="Override the number of targets executed before re-planning")
-    parser.add_argument("--chunk-blend-steps", type=int, default=0,
-                        help="Blend matching timesteps at each ACT chunk boundary")
+    add_chunk_arguments(parser)
     parser.add_argument("--trace", type=Path, help="Optional new per-control-step policy CSV path")
     args = parser.parse_args()
     if (args.steps is not None and args.steps < 1) or args.seed < 0:
         parser.error("--steps must be positive and --seed nonnegative")
-    if (args.action_steps is not None or args.chunk_blend_steps or args.trace) and args.checkpoint is None:
-        parser.error("--action-steps, --chunk-blend-steps and --trace require --checkpoint")
+    if args.checkpoint is None and (args.action_steps is not None or args.chunk_blend_steps
+                                    or args.chunk_blend_curve != "linear"
+                                    or args.temporal_ensemble_coeff is not None
+                                    or args.chunk_ensemble_coeff is not None or args.trace):
+        parser.error("ACT chunk arguments and --trace require --checkpoint")
     if args.chunk_blend_steps < 0:
         parser.error("--chunk-blend-steps must be nonnegative")
     if args.trace and args.trace.exists():
@@ -195,7 +256,8 @@ def main():
         }
         fps, camera = metadata["fps"], metadata.get("camera", CAMERA)
         controls_per_action(episode["attrs"]["control_hz"], fps)
-        policy = load_policy(args.checkpoint, args.device, args.action_steps) if args.checkpoint else None
+        policy = load_policy(args.checkpoint, args.device, args.action_steps,
+                             temporal_ensemble_coeff=args.temporal_ensemble_coeff) if args.checkpoint else None
         env, renderer = make_environment(episode, camera=camera, camera_config=metadata.get("camera_config"))
         writer = None
         trace_rows = [] if args.trace else None
@@ -225,7 +287,9 @@ def main():
                 )
             else:
                 obs, peak = run_policy(env, policy, args.seed, args.steps or 40 * fps, capture, fps=fps,
-                                       blend_steps=args.chunk_blend_steps, trace_rows=trace_rows,
+                                       blend_steps=args.chunk_blend_steps, blend_curve=args.chunk_blend_curve,
+                                       chunk_ensemble_coeff=args.chunk_ensemble_coeff,
+                                       trace_rows=trace_rows,
                                        record_video=writer is not None)
         finally:
             if writer is not None:
