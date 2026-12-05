@@ -1,0 +1,2 @@
+seed,success,peak_coverage,final_coverage,fps,prediction_steps,action_steps,chunk_blend_steps,chunk_blend_curve,temporal_ensemble_coeff,chunk_ensemble_coeff,first_contact_s,first_sustained_contact_s,contact_steps,pre_contact_within_chunk_p95_mm,pre_contact_boundary_p95_mm,pre_contact_setpoint_boundary_p95_mm,pre_contact_tip_d2_p95_mm,setpoint_boundary_p95_mm,longest_goal_hold_s
+2201,False,0.27699974701455227,0.18376763897535175,50,100,1,0,none,0.01,,1.38,1.38,635,,6.552855292735332,4.808106891054091,0.2769713703730611,2.636269886904656,0.0

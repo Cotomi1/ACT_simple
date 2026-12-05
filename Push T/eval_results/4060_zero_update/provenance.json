@@ -1,0 +1,15 @@
+{
+  "source_step": 75000,
+  "optimizer_updates": 0,
+  "models": {
+    "60": {
+      "sha256": "10f9aca1ca595e5d0def34a40d73f2d7c6c6423df3df959fa179485ef8d29b87",
+      "prediction_steps": 60
+    },
+    "80": {
+      "sha256": "d46077ba7ed9067bd9d2732198375dcbd1d004cce3f6f3678ce7559e283bc9cc",
+      "prediction_steps": 80
+    }
+  },
+  "source_sha256": "b39b2c89ed2ad1c35274bf94469f4956a2c7ab062f732558aeaafffd746e2afe"
+}
