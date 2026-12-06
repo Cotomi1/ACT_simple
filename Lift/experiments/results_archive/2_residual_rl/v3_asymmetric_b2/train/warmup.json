@@ -1,0 +1,7 @@
+{
+  "updates": 2000,
+  "actor_before_sha256": "4b961947a0acc54176b13f29af9c91255cd6baabca4bbc36dacf23001bdaea5b",
+  "actor_after_sha256": "4b961947a0acc54176b13f29af9c91255cd6baabca4bbc36dacf23001bdaea5b",
+  "holdout_return_mae_before": 4.974264144897461,
+  "holdout_return_mae_after": 0.8416274189949036
+}

@@ -1,0 +1,52 @@
+{
+  "selected_step": 24000,
+  "checkpoint": "train/actor_24000.pt",
+  "sha256": "f53355be4a60b770e26d5fcc1eadddda7d93535b42f05dc9be52ad0ec34382fd",
+  "common_success_count": 12,
+  "development_scores": {
+    "8000": {
+      "normal": {
+        "episodes": 20,
+        "hold_successes": 15
+      },
+      "wide": {
+        "episodes": 20,
+        "hold_successes": 9
+      },
+      "common_success_median_hold_step": 47.5
+    },
+    "16000": {
+      "normal": {
+        "episodes": 20,
+        "hold_successes": 15
+      },
+      "wide": {
+        "episodes": 20,
+        "hold_successes": 9
+      },
+      "common_success_median_hold_step": 48.5
+    },
+    "24000": {
+      "normal": {
+        "episodes": 20,
+        "hold_successes": 19
+      },
+      "wide": {
+        "episodes": 20,
+        "hold_successes": 14
+      },
+      "common_success_median_hold_step": 49.0
+    },
+    "32000": {
+      "normal": {
+        "episodes": 20,
+        "hold_successes": 10
+      },
+      "wide": {
+        "episodes": 20,
+        "hold_successes": 6
+      },
+      "common_success_median_hold_step": 52.5
+    }
+  }
+}

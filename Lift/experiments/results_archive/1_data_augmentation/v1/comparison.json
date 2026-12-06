@@ -1,0 +1,108 @@
+{
+  "normal": {
+    "arms": {
+      "shared": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 98,
+          "median_steps": 43.0
+        },
+        "hold_step": {
+          "successes": 98,
+          "median_steps": 52.0
+        }
+      },
+      "original": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 99,
+          "median_steps": 42
+        },
+        "hold_step": {
+          "successes": 99,
+          "median_steps": 51
+        }
+      },
+      "augmented": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 100,
+          "median_steps": 40.0
+        },
+        "hold_step": {
+          "successes": 99,
+          "median_steps": 49
+        }
+      }
+    },
+    "augmented_vs_original": {
+      "first_lift_step": {
+        "rescued": 1,
+        "lost": 0,
+        "paired_successes": 99,
+        "median_step_delta": -2,
+        "exact_mcnemar_p": 1.0
+      },
+      "hold_step": {
+        "rescued": 1,
+        "lost": 1,
+        "paired_successes": 98,
+        "median_step_delta": -2.0,
+        "exact_mcnemar_p": 1.0
+      }
+    }
+  },
+  "wide": {
+    "arms": {
+      "shared": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 80,
+          "median_steps": 48.0
+        },
+        "hold_step": {
+          "successes": 79,
+          "median_steps": 57
+        }
+      },
+      "original": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 82,
+          "median_steps": 46.5
+        },
+        "hold_step": {
+          "successes": 81,
+          "median_steps": 55
+        }
+      },
+      "augmented": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 80,
+          "median_steps": 43.5
+        },
+        "hold_step": {
+          "successes": 79,
+          "median_steps": 53
+        }
+      }
+    },
+    "augmented_vs_original": {
+      "first_lift_step": {
+        "rescued": 11,
+        "lost": 13,
+        "paired_successes": 69,
+        "median_step_delta": -2,
+        "exact_mcnemar_p": 0.8388197422027588
+      },
+      "hold_step": {
+        "rescued": 11,
+        "lost": 13,
+        "paired_successes": 68,
+        "median_step_delta": -2.0,
+        "exact_mcnemar_p": 0.8388197422027588
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "steps": 12000,
+  "elapsed_s": 470.458266862,
+  "frozen_act_state_sha256": "8672476b5e14439477f133e4f47bc32be6d28c1ef10c76fe9ea183359917b259",
+  "features": 1552,
+  "visual_update_period_steps": 4,
+  "alpha": 0.2,
+  "lambda": 0.05,
+  "gamma": 0.7,
+  "seed": 7100,
+  "sim_seed": 7101,
+  "batch_size": 128,
+  "train_freq": 4,
+  "gradient_steps": 4,
+  "learning_starts": 512,
+  "fixed_entropy_coefficient": 0.02
+}

@@ -1,0 +1,194 @@
+{
+  "selected": {
+    "original": {
+      "step": 10000,
+      "common_successes": 51,
+      "development_scores": {
+        "2500": {
+          "sustained_successes": 58,
+          "common_success_median_steps": 49
+        },
+        "5000": {
+          "sustained_successes": 55,
+          "common_success_median_steps": 50
+        },
+        "10000": {
+          "sustained_successes": 59,
+          "common_success_median_steps": 47
+        }
+      },
+      "checkpoint": "original/checkpoints/10000",
+      "sha256": "fd3ab80a5c50f191ab4af49e41b5b4ce891ce27daa89cfe8f896f5cb2a2d3635"
+    },
+    "gated": {
+      "step": 10000,
+      "common_successes": 47,
+      "development_scores": {
+        "2500": {
+          "sustained_successes": 55,
+          "common_success_median_steps": 49
+        },
+        "5000": {
+          "sustained_successes": 57,
+          "common_success_median_steps": 49
+        },
+        "10000": {
+          "sustained_successes": 60,
+          "common_success_median_steps": 49
+        }
+      },
+      "checkpoint": "gated/checkpoints/10000",
+      "sha256": "f864985a6a50ad2b1b7835c9a8bc15ada3ea5f992f53d898706446ec01b32e8a"
+    }
+  },
+  "development": {
+    "original": {
+      "2500": {
+        "normal": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 38,
+            "median_steps": 39.0
+          },
+          "hold_step": {
+            "successes": 38,
+            "median_steps": 48.0
+          }
+        },
+        "wide": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 20,
+            "median_steps": 40.5
+          },
+          "hold_step": {
+            "successes": 20,
+            "median_steps": 49.5
+          }
+        }
+      },
+      "5000": {
+        "normal": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 39,
+            "median_steps": 41
+          },
+          "hold_step": {
+            "successes": 39,
+            "median_steps": 50
+          }
+        },
+        "wide": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 23,
+            "median_steps": 46
+          },
+          "hold_step": {
+            "successes": 16,
+            "median_steps": 54.0
+          }
+        }
+      },
+      "10000": {
+        "normal": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 39,
+            "median_steps": 40
+          },
+          "hold_step": {
+            "successes": 39,
+            "median_steps": 49
+          }
+        },
+        "wide": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 21,
+            "median_steps": 38
+          },
+          "hold_step": {
+            "successes": 20,
+            "median_steps": 46.5
+          }
+        }
+      }
+    },
+    "gated": {
+      "2500": {
+        "normal": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 38,
+            "median_steps": 40.0
+          },
+          "hold_step": {
+            "successes": 38,
+            "median_steps": 49.0
+          }
+        },
+        "wide": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 18,
+            "median_steps": 40.0
+          },
+          "hold_step": {
+            "successes": 17,
+            "median_steps": 49
+          }
+        }
+      },
+      "5000": {
+        "normal": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 37,
+            "median_steps": 40
+          },
+          "hold_step": {
+            "successes": 36,
+            "median_steps": 49.0
+          }
+        },
+        "wide": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 22,
+            "median_steps": 40.5
+          },
+          "hold_step": {
+            "successes": 21,
+            "median_steps": 49
+          }
+        }
+      },
+      "10000": {
+        "normal": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 39,
+            "median_steps": 41
+          },
+          "hold_step": {
+            "successes": 38,
+            "median_steps": 50.0
+          }
+        },
+        "wide": {
+          "episodes": 40,
+          "first_lift_step": {
+            "successes": 22,
+            "median_steps": 40.0
+          },
+          "hold_step": {
+            "successes": 22,
+            "median_steps": 49.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "online_steps": 32000,
+  "critic_updates": 15880,
+  "actor_updates": 7940,
+  "elapsed_s": 731.5567138159998,
+  "workers": 8,
+  "actor_dim": 400,
+  "critic_dim": 61,
+  "gamma": 0.95,
+  "control_hz": 20,
+  "residual_caps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.05000000074505806,
+    0.05000000074505806,
+    0.05000000074505806
+  ],
+  "baseline_fraction": 0.25,
+  "frozen_act_state_sha256": "8672476b5e14439477f133e4f47bc32be6d28c1ef10c76fe9ea183359917b259",
+  "warmup": {
+    "updates": 2000,
+    "actor_before_sha256": "4b961947a0acc54176b13f29af9c91255cd6baabca4bbc36dacf23001bdaea5b",
+    "actor_after_sha256": "4b961947a0acc54176b13f29af9c91255cd6baabca4bbc36dacf23001bdaea5b",
+    "holdout_return_mae_before": 4.974264144897461,
+    "holdout_return_mae_after": 0.8416274189949036
+  }
+}
