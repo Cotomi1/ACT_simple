@@ -1,8 +1,215 @@
 # Push-T 下一轮训练指南
 
-当前入口是用 **522 条外部示范、307,782 帧**从头建立 ACT 基线。旧 75k、预测 100／执行 40、硬切换继续作为同场对照，最近一次独立评估在 `3201–3250` 成功 **28/50（56%）**。在阶段 1 及后续开发集选型完成前，保留该基线。[当前训练入口](PUSH%20T如何训练的.md#当前训练入口)
+## 当前优先项｜522 条外部示范 + 546 条人工示范
 
-## 最新完成情况
+本轮把纯外部数据 `all_sources_yueduduo` 与单人统一推法的 `human_only_verified_v2` 合并为 **1,068 条、586,916 帧、50 Hz**。两个数据源都使用 96×96 俯视 RGB、实测推头 XY 和米制绝对目标 XY。外部 **307,782 帧**，人工 **279,134 帧**。按训练起始帧均匀采样时，人工约占 **47.6%**。本轮只使用这两份指定数据。目标是检验外部示范能否补充边界与大角度场景，同时保留人工模型的接触与对齐表现。[522 条外部数据说明](README.md) · [546 条人工数据和 60k 权重](https://github.com/Cotomi1/ACT_simple/tree/8fa6256856bf24825478c0c9ba67569129d94309/Push%20T/human_only_546)
+
+| 组 | 数据 | 起点与预算 |
+| --- | --- | --- |
+| U · 同机基准 | 546 条人工数据训练的现成模型 | 纯人工 60k 冻结权重，直接评估 |
+| A · 同预算对照 | 同一份 546 条／279,134 帧人工示范 | 从纯人工 60k 初始化，新 AdamW，batch 32，追加 10,000 次更新 |
+| B · 本轮混合组 | 522 条外部 + 546 条人工，共 586,916 帧 | 同 A，唯一实验变量是训练数据 |
+
+A、B 均使用训练种子 **1001**、学习率与骨干学习率 **`3e-6`**、`KL=10`、`dropout=0.1`，维持原 ResNet-18、预测 **60 步**和保存默认执行 **35 步**。首轮保留示范里的停稳帧，关闭中途停顿过滤，先测试混合本身。每 **2,500 次更新**保存一次。`--init-from` 从旧权重建立新优化器，产物名 `002500–010000` 表示**本轮追加的更新数**。实际评估统一使用**执行 40 步 + 5 步余弦**。按此配置，队友报告原 60k 在开发集成功 **24/30**，在 `3501–3550` 成功 **38/50**。[纯人工最佳配置及评估参数](https://github.com/Cotomi1/ACT_simple/blob/8fa6256856bf24825478c0c9ba67569129d94309/Push%20T/human_only_546/README.md)
+
+### 1. 训练机准备
+
+从训练机的 `ACT_simple` 主仓库根目录运行 PowerShell。训练环境使用 **Python 3.10、MuJoCo 3.14.0、LeRobot 0.3.3**，完整依赖见 [requirements.txt](requirements.txt)。主仓库的转换和评估命令已对照 **`7142070`** 核验。人工分支提供 HDF5、已导出的人工训练集、60k 权重及快速训练器。先复用训练机已有的人工分支目录，并确认对应提交。需要获取时另用一个目录。按训练机实际盘符修改下面的 `$runRoot` 和 `$humanRepo`。[已核对的主仓库版本](https://github.com/Cotomi1/ACT_simple/tree/714207036da2576dc5ae0b3d138a823b2575cdd6)
+
+```powershell
+conda activate act-pusht
+$repo = (Get-Location).Path
+$runRoot = 'D:/pusht_runs/human546_external522_v1'
+$humanRepo = 'D:/ACT_simple_pusht_human546'
+$humanRef = '8fa6256856bf24825478c0c9ba67569129d94309'
+$humanRel = 'Push T/human_only_546'
+$ckptRel = "$humanRel/checkpoints/round1_c60_kl10_60k/checkpoints/060000/pretrained_model"
+$env:HF_DATASETS_CACHE = Join-Path $runRoot 'cache/huggingface_datasets'
+
+if (-not (Test-Path -LiteralPath "$humanRepo/.git")) {
+    $previousSmudge = $env:GIT_LFS_SKIP_SMUDGE
+    try {
+        $env:GIT_LFS_SKIP_SMUDGE = '1'
+        git clone --no-checkout --single-branch --branch pusht-human546 https://github.com/Cotomi1/ACT_simple.git $humanRepo
+        if ($LASTEXITCODE -ne 0) { throw '人工分支获取失败' }
+        git -C $humanRepo checkout --detach $humanRef
+        if ($LASTEXITCODE -ne 0) { throw '人工分支提交检出失败' }
+    } finally {
+        $env:GIT_LFS_SKIP_SMUDGE = $previousSmudge
+    }
+}
+if ((git -C $humanRepo rev-parse HEAD) -ne $humanRef) { throw '请把 $humanRepo 指向已核对的人工分支提交' }
+
+$external = Join-Path $repo 'Push T/data/training/all_sources_yueduduo'
+$human = Join-Path $humanRepo "$humanRel/data/human_only_verified_v2"
+$humanRaw = Join-Path $humanRepo "$humanRel/data/human_only_verified_hdf5"
+$init = Join-Path $humanRepo $ckptRel
+$trainer = Join-Path $humanRepo "$humanRel/scripts/train_human.py"
+$mixed = Join-Path $runRoot 'datasets/external522_human546'
+
+git -C $repo lfs pull --include='Push T/data/training/all_sources_yueduduo/**,Push T/Panda-MuJoCo-PushT/examples/episode_000000.hdf5' --exclude=''
+if ($LASTEXITCODE -ne 0) { throw '外部数据或仿真样例获取失败' }
+git -C $humanRepo lfs pull --include="$humanRel/data/human_only_verified_v2/**,$humanRel/data/human_only_verified_hdf5/**,$ckptRel/model.safetensors" --exclude=''
+if ($LASTEXITCODE -ne 0) { throw '人工数据或 60k 权重获取失败' }
+
+$expectedHash = 'fb0697391683d0aaa267a187bfdca3d6c99c532c2994a18b9eb38823b1d00483'
+if ((Get-FileHash -LiteralPath "$init/model.safetensors" -Algorithm SHA256).Hash -ne $expectedHash) {
+    throw '人工 60k 权重哈希不匹配'
+}
+```
+
+### 2. 合并并验收 1,068 条
+
+运行现有转换器 `data.py --base-dataset`。它先复用 522 条外部 Parquet，再用 546 条已清洗的人工 HDF5 重渲染俯视观测、追加动作及元数据。新目录的 episode 和全局帧索引由 LeRobot 连续生成，超过 1,000 条后自动写入 `chunk-001`。人工原始目录在远程分支叫 `human_only_verified_hdf5`，仅包含已通过物理复放的 546 条。原人工 Parquet 单独用于 A 组。
+
+```powershell
+@'
+import json
+import sys
+from pathlib import Path
+
+external, human, raw = (Path(arg) for arg in sys.argv[1:])
+for root, want in ((external, (522, 307782)), (human, (546, 279134))):
+    meta = root / "meta"
+    info = json.loads((meta / "info.json").read_text(encoding="utf-8"))
+    sources = json.loads((meta / "source_episodes.json").read_text(encoding="utf-8"))
+    assert (info["codebase_version"], info["fps"], info["total_videos"]) == ("v2.1", 50, 0), root
+    assert (info["total_episodes"], info["total_frames"]) == want, root
+    assert len(sources) == want[0] and sum(row["frames"] for row in sources) == want[1], root
+    files = sorted((root / "data").glob("chunk-*/episode_*.parquet"))
+    assert len(files) == want[0], root
+    for file in files:
+        with file.open("rb") as stream:
+            assert stream.read(4) == b"PAR1", f"Parquet 未下载完整: {file}"
+    assert tuple(info["features"]["observation.images.overhead"]["shape"]) == (96, 96, 3), root
+    assert info["features"]["observation.state"]["names"] == ["tip_x_m", "tip_y_m"], root
+    assert info["features"]["action"]["names"] == ["target_x_m", "target_y_m"], root
+files = sorted(raw.glob("episode_*.hdf5"))
+assert {file.name for file in files} == {row["file"] for row in sources} and len(files) == 546
+for file in files:
+    with file.open("rb") as stream:
+        assert stream.read(8) == b"\x89HDF\r\n\x1a\n", f"HDF5 未下载完整: {file}"
+print("Inputs OK: 522 external + 546 verified human episodes.")
+'@ | python -B - $external $human $humanRaw
+if ($LASTEXITCODE -ne 0) { throw '源数据未通过验收' }
+
+if (-not (Test-Path -LiteralPath $mixed)) {
+    python "Push T/scripts/data.py" --base-dataset $external --raw-dir $humanRaw --output $mixed --fps 50
+    if ($LASTEXITCODE -ne 0) { throw '混合数据导出失败' }
+}
+```
+
+确认输出的 **帧数是 586,916**，并抽查人工动作与已经发布的 Parquet 逐帧一致。以下包含跨分块边界的第 999、1000 个 episode。复用已有混合集时，也执行这一段。
+
+```powershell
+@'
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pyarrow.parquet as pq
+
+mixed, human, external = (Path(arg) for arg in sys.argv[1:])
+def meta(root, name):
+    return json.loads((root / "meta" / name).read_text(encoding="utf-8"))
+
+info = meta(mixed, "info.json")
+sources = meta(mixed, "source_episodes.json")
+human_sources = meta(human, "source_episodes.json")
+human_info = meta(human, "info.json")
+assert (info["total_episodes"], info["total_frames"], info["fps"], info["total_chunks"]) == (1068, 586916, 50, 2)
+assert len(sources) == 1068 and sources[:522] == meta(external, "source_episodes.json")
+assert sorted((row["file"], row["frames"]) for row in sources[522:]) == \
+       sorted((row["file"], row["frames"]) for row in human_sources)
+assert len(list((mixed / "data").glob("chunk-*/episode_*.parquet"))) == 1068
+
+human_index = {row["file"]: ep for ep, row in enumerate(human_sources)}
+columns = ["observation.state", "action"]
+for ep in (522, 999, 1000, 1067):
+    original_ep = human_index[sources[ep]["file"]]
+    new_path = mixed / info["data_path"].format(
+        episode_chunk=ep // info["chunks_size"], episode_index=ep)
+    old_path = human / human_info["data_path"].format(
+        episode_chunk=original_ep // human_info["chunks_size"], episode_index=original_ep)
+    new = pq.read_table(new_path, columns=columns + ["episode_index", "index", "frame_index"])
+    old = pq.read_table(old_path, columns=columns)
+    assert new.num_rows == old.num_rows == sources[ep]["frames"]
+    for key in columns:
+        assert np.array_equal(new[key].to_pylist(), old[key].to_pylist()), (ep, key)
+    first = sum(row["frames"] for row in sources[:ep])
+    assert new["episode_index"].to_pylist() == [ep] * new.num_rows
+    assert new["index"].to_pylist() == list(range(first, first + new.num_rows))
+    assert new["frame_index"].to_pylist() == list(range(new.num_rows))
+print("Mixed dataset OK: 1068 episodes, 586916 frames, 50 Hz, 2 chunks.")
+'@ | python -B - $mixed $human $external
+if ($LASTEXITCODE -ne 0) { throw '混合数据未通过验收' }
+```
+
+### 3. 在 5090 上训练
+
+两组统一使用人工分支的 `train_human.py`。它按 `info.json` 读取多分块数据，能处理这批已经验证过的人类示范。旧 `main` 的 `train.py` 对人工 Parquet 清单中的 `new_recordings` 有历史过滤规则，因此本轮直接使用队友的新训练入口。先让快速读取器和官方读取器核对**图像、状态、60 步动作及尾部 padding**。
+
+```powershell
+foreach ($dataset in @($human, $mixed)) {
+    python $trainer --repo-root $repo --dataset $dataset --output "$runRoot/check_read" --chunk-size 60 --verify-fast-data
+    if ($LASTEXITCODE -ne 0) { throw "训练读取器验收失败：$dataset" }
+}
+
+$settings = @('--repo-root', $repo, '--init-from', $init, '--device', 'cuda',
+    '--steps', '10000', '--save-freq', '2500', '--batch-size', '32', '--seed', '1001',
+    '--lr', '3e-6', '--lr-backbone', '3e-6', '--kl-weight', '10', '--dropout', '0.1', '--fast-data')
+
+python $trainer @settings --dataset $mixed --output "$runRoot/B_mixed1068"
+if ($LASTEXITCODE -ne 0) { throw '混合组训练失败' }
+python $trainer @settings --dataset $human --output "$runRoot/A_human546"
+if ($LASTEXITCODE -ne 0) { throw '人工对照组训练失败' }
+```
+
+训练日志里要能看到 B 组 **1,068 eps、586,916 frames**，A 组 **546 eps、279,134 frames**，两组都是 `chunk=60, bs=32, steps=10000`。若已有完整且配置一致的训练产物，直接进入评估。保存训练配置、日志和 `pretrained_model`。
+
+### 4. 同机配对评估
+
+开发集用队友已有的 `2201–2230`。先跑原始 60k，以及 A、B 的 **5,000 和 10,000 次更新**检查点。评估笔记中明确模型仍预测 60 步，实际执行 40 步并做 5 步余弦衔接。各组均以 **40 秒内覆盖率达到 90% 且持续 0.5 秒**计成功。
+
+```powershell
+$evalArgs = @('--device', 'cuda', '--fps', '50', '--steps', '2000', '--action-steps', '40',
+    '--chunk-blend-steps', '5', '--chunk-blend-curve', 'cosine')
+$dev = @('--seeds', '2201', '2230')
+python "Push T/scripts/evaluate.py" --checkpoint $init @evalArgs @dev --output "$runRoot/eval/dev_U_60k"
+if ($LASTEXITCODE -ne 0) { throw '60k 基准评估失败' }
+foreach ($group in @('A_human546', 'B_mixed1068')) {
+    foreach ($step in @('005000', '010000')) {
+        $ckpt = "$runRoot/$group/checkpoints/$step/pretrained_model"
+        python "Push T/scripts/evaluate.py" --checkpoint $ckpt @evalArgs @dev --output "$runRoot/eval/dev_$($group)_$step"
+        if ($LASTEXITCODE -ne 0) { throw "开发评估失败：$group/$step" }
+    }
+}
+```
+
+按**成功数优先，打平看平均最终覆盖率**选出各组检查点。B 是否有价值同时看它与 **原 60k** 和 **A 组等预算微调**的逐种子得失。希望 B 在大角度和工作区边缘救回部分回合，并保住原成功局。重点记录首次持续接触、接触后把 T 推远、85%–90% 提前停住、达标后推出，以及换块后前 6 步真实推头折返。成功数降低时，把失败归因和模型配置写进结果，保留纯人工 60k 作为候选。
+
+候选锁定后，核对已有记录，预留 **`3801–3900`** 作为一批尚未参与选型的 **100 局**。已使用过该段时，先另锁定一段新种子。`3501–3600` 已用于旧模型诊断，`3601–3650` 是队友拟用的后续盲测段。三组在同一台机器、同一批种子和同一配置下评估。下面的两个检查点路径由开发集结果填入。
+
+```powershell
+$bestA = "$runRoot/A_human546/checkpoints/005000/pretrained_model" # 改成 A 组开发集入选检查点
+$bestB = "$runRoot/B_mixed1068/checkpoints/005000/pretrained_model" # 改成 B 组开发集入选检查点
+$blind = @('--seeds', '3801', '3900')
+foreach ($group in @(@{name='U_60k'; path=$init}, @{name='A_human'; path=$bestA}, @{name='B_mixed'; path=$bestB})) {
+    python "Push T/scripts/evaluate.py" --checkpoint $group.path @evalArgs @blind --output "$runRoot/eval/blind_$($group.name)"
+    if ($LASTEXITCODE -ne 0) { throw "独立评估失败：$($group.name)" }
+}
+```
+
+训练机 Codex 回传**数据验收输出、实际命令、代码提交与模型哈希、各检查点 `results.csv`、逐种子救回和丢失**。各组报告成功数、Wilson 95% 区间和平均最终覆盖率。**70/100** 是项目目标，混合训练是否带来提升要看同一批种子上 B 对 U、B 对 A 的配对差异。保留代表局的 `traces/seed_*.csv`，用实际折返、接触和到位停稳解释差异。[原 60k 失败类型](https://github.com/Cotomi1/ACT_simple/blob/8fa6256856bf24825478c0c9ba67569129d94309/Push%20T/human_only_546/reports/trace_diagnostics/blind_3501_3550_round1_s60000_exec40_cosine5.md)
+
+## 历史方案｜522 条纯外部数据
+
+以下保留原命令供复现。本轮混合数据按上面的配置训练。
+
+原方案用 **522 条外部示范、307,782 帧**从头建立 ACT 基线。旧 75k、预测 100／执行 40、硬切换在 `3201–3250` 成功 **28/50（56%）**。[522 条基线命令](PUSH%20T如何训练的.md#当前训练入口)
+
+### 当时的完成情况
 
 | 已完成项目 | 结果 | 对下一轮的影响 |
 | --- | --- | --- |
@@ -11,7 +218,7 @@
 
 最新提交 `2ca0f94` 提供汇总、代表种子和训练机产物目录。实际逐局轨迹保存在训练机。公开提交中的 4060 零更新结果与 5090 D v2 微调结果使用不同设备和权重。它们的 60/35 指数组都曾是 5/30，成功布局完全不同，不能用相同的成功数判断微调的作用。[最新训练报告](Push-T-训练过程与结果.md)
 
-## 仍待完成
+### 当时的实验计划
 
 | 顺序 | 配置 | 验收与依赖 |
 | --- | --- | --- |
@@ -25,7 +232,7 @@
 
 全部闭环评估沿用 40 秒时限，覆盖率达到 90% 并保持 0.5 秒计成功。阶段 0 与旧实验 C 的结果不用于替代新 522 条模型上的对照。[阶段依据与案例](Push-T-失败复盘与实验方案.md)
 
-## 1. 启动 522 条基线
+### 1. 启动 522 条基线
 
 运行[基线训练与四个检查点评估命令](PUSH%20T如何训练的.md#当前训练入口)。确认训练使用 522 条、307,782 帧、50 Hz。阶段 1 使用 LeRobot 默认训练随机种子 1000。选出 100 步权重后，把下文 `$base` 设为它的 `pretrained_model` 目录。
 
@@ -36,7 +243,7 @@ $old = 'D:/实际路径/075000/pretrained_model'
 python "Push T/scripts/evaluate.py" --checkpoint $old --device cuda --fps 50 --action-steps 40 --seeds 3401 3460 --output "Push T/outputs/stage1_old75k_3401_3460"
 ```
 
-## 2A. 零微调筛选
+### 2A. 零微调筛选
 
 以下命令从仓库根目录执行。本段的变量供 2B 和 2C 使用。已有匹配的 checkpoint 或逐种子结果时，运行缺项即可。阶段 1 的新 100/40 可以取其 `3401–3430` 子集作对照。
 
@@ -59,7 +266,7 @@ foreach ($exec in $windows) {
 }
 ```
 
-## 2B. 各微调 2,500 步，再比较交接
+### 2B. 各微调 2,500 步，再比较交接
 
 三份训练均走 `--init-from`。一组的 2,500 是新优化器更新数，模型保存目录为 `checkpoints/002500/pretrained_model`。两个固定窗口方式均使用 50 Hz，同组只改变交接参数。
 
@@ -84,7 +291,7 @@ foreach ($pred in $lengths) {
 
 看固定执行窗口下不同预测长度的配对得失。比较硬切换与余弦时，固定同一权重、预测长度和重规划间隔。逐步组记录推理耗时 P50／P95。如果需要单独区分每步重预测与集成的影响，追加同一权重的 `--action-steps 1` 无融合参照。
 
-## 2C. 只试固定窗口系数 -1
+### 2C. 只试固定窗口系数 -1
 
 采用 2B 的 60 步模型和 35 步执行窗口。两块重叠时，`-1` 给新块约 73.1% 的权重，旧 `0.01` 给新块约 49.8%。观察更偏向新预测后，T 转向时纠偏是否改善。渐入渐出已在阶段 0 验证了边界平滑，这一轮只改变指数系数。
 
@@ -97,7 +304,7 @@ python "Push T/scripts/evaluate.py" @common --chunk-ensemble-coeff=0.01 --output
 
 硬切换复用 `2b_pred60_exec35_hard`。先看逐局成败和最终覆盖率，再对比换块与到期跳变、推头折返、稳定接触时间，以及接触后 T 块的位置和角度误差。以同批布局的成功数优先选择，最终覆盖率和失败阶段用于比较表现接近的组。
 
-## 训练机 Codex 交付要求
+### 当时的训练机 Codex 交付要求
 
 1. 先找训练机已有权重、日志和逐步轨迹。用 Git 提交、数据清单、场景、权重哈希、使用的 CUDA 设备、执行参数和种子核对能否复用。保留分组目录与原始结果，补跑缺失的组或种子。
 2. 阶段 1 交付训练日志、70k／80k／90k／100k 和旧 75k 的逐局结果。阶段 2 交付每组 `results.csv`、`traces/`、完整命令和配置表。迁移或新输入实验同时保存归一化统计和训练随机种子。
