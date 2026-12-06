@@ -390,3 +390,7 @@ python "Push T/scripts/evaluate.py" --checkpoint $weights --device cuda --fps 50
 相机训练日志、窗口配对结果与逐种子轨迹保存在本机 `ACT/outputs/pusht_github_7af07a5_test/`。其中 `train_overhead.log` 和 `train_corner_left.log` 保存续训过程，`dev_comparison.json`、`blind_comparison.json`、`exec35_comparison.json`、`exec50_comparison.json` 保存配对汇总。各评估子目录中的 `results.csv` 和 `traces/` 保存逐局、逐控制步结果。
 
 本地 `ACT/outputs/pusht_github_939b5c7_test/` 保存最新一轮实验。运行参数和目录约定见 [下一轮训练指南](PUSH%20T下一轮训练指南.md)。`checkout/Push T/scripts/` 保留本轮实际使用的评估、余弦过渡、初始化与批量取数脚本。训练和重采样分别留在 `prediction_train/`、`stage_train/`；`development_comparison.json`、`locked_blind_choice.json`、`blind_comparison.json` 分别保存开发集配对、盲测锁定配置和盲测汇总。逐局结果和轨迹随各实验目录保留。
+
+## 90k 权重的预测长度对照与 100 局位姿复盘
+
+本机固定执行 40 步和 50 Hz，完成 90k 派生预测长度与过渡方式对照。新种子 3501–3600 上，60／70／80／90 步硬切换分别为 **49／54／53／50 局成功**。70 与 80 步配对只差 1 局。两组共同失败的 34 个布局中，25 个布局在两组的覆盖率峰值都低于 10%。对 13 局短暂达标的失败，在首次达标时保持控制指令，定点复演有 12 局能达标满 0.5 秒。[完整记录、逐种子结果和位姿轨迹](eval_results/local_90k_horizons/README.md)

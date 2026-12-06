@@ -1,0 +1,47 @@
+{
+  "source_sha256": "943bc417519ba18beb1ba084462446500f8c2852ff71cbc8e98e157be95b497f",
+  "scene_sha256": "de5aa495cd7d487271011ac7a054ea1768bf82a8f2fa2c97093e2f0380fc42fa",
+  "prediction_lengths": [
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120
+  ],
+  "execution_steps": 40,
+  "fps": 50,
+  "seeds": [
+    3401,
+    3430
+  ],
+  "max_seconds": 40,
+  "success_coverage": 0.9,
+  "minimum_hold_seconds": 0.5,
+  "optimizer_updates": 0,
+  "extension": "Preserve all learned positions, repeat the final learned query for added positions",
+  "coefficients": [
+    "-1",
+    "-0.3",
+    "0.01",
+    "0.3"
+  ],
+  "selection": "Maximum success count, then mean final coverage, then original 100 steps on exact ties",
+  "training_episodes": 522,
+  "training_steps": 90000,
+  "new_seed_range": [
+    3501,
+    3600
+  ],
+  "new_seed_prediction_lengths": [
+    60,
+    70,
+    80,
+    90
+  ],
+  "device": "RTX 4060 Laptop GPU",
+  "mujoco": "3.14.0",
+  "torch": "2.7.1+cu128",
+  "lerobot": "0.3.3"
+}
