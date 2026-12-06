@@ -1,97 +1,106 @@
 # Push-T 下一轮训练指南
 
-> 当前新训练使用 **522 条外部示范、307,782 帧**。从 [失败复盘与新实验矩阵](Push-T-失败复盘与实验方案.md) 和 [当前训练入口](PUSH%20T如何训练的.md#当前训练入口) 开始。下文的实验 C 用于比较既有 B 组权重的推理行为，属于旧数据权重的历史对照。
+当前入口是用 **522 条外部示范、307,782 帧**从头建立 ACT 基线。旧 75k、预测 100／执行 40、硬切换继续作为同场对照，最近一次独立评估在 `3201–3250` 成功 **28/50（56%）**。在阶段 1 及后续开发集选型完成前，保留该基线。[当前训练入口](PUSH%20T如何训练的.md#当前训练入口)
 
-按训练机最新报告 `ab80be6` 接续。**A、B、接触后重采样和第一次新盲测均已完成。下一轮先补实验 C，直接用 B 组已训练的 60、80 步预测权重。** 保留 LeRobot ACT、原俯视输入、50 Hz 控制。每局最多 40 秒，覆盖率达到 90% 并连续保持 0.5 秒计成功。[最新训练报告](https://github.com/Cotomi1/ACT_simple/blob/ab80be6dc7d50c8ee4f8075d0baea85e08ac3185/Push%20T/Push-T-训练过程与结果.md#L145)
+## 最新完成情况
 
-## 已完成的设置
-
-| 实验 | 已报告结果 | 下一轮决策 |
+| 已完成项目 | 结果 | 对下一轮的影响 |
 | --- | --- | --- |
-| A · 原 75k，固定预测 100 步 | 执行 40、60、80 步，硬切换分别 **16/30、8/30、10/30**；5 步余弦分别 **13/30、10/30、6/30** | 保留原 75k、40 步硬切换为基线，复用 A 组的 30 局结果 |
-| B · 预测长度 | 40、60、80、100 步各微调 2,500 步，执行 35 步、5 步余弦，依次 **13/30、15/30、15/30、9/30** | 60、80 步权重是实验 C 的输入，复用 B 组各自的 35 步余弦结果 |
-| 接触后重采样 | 等权 **12/30**，接触后 1.5 倍权重 **11/30**，平均最终覆盖率从 **56.2% 降到 45.8%** | 保留已训权重和日志，先完成推理对照 |
-| 盲测 `3201–3250` | 原 75k、预测 100、执行 40、硬切换 **28/50（56%）**，平均最终覆盖率 **67.1%** | 记为已完成的独立结果。若选到新候选，下次用另一批未见种子 |
+| 实验 C，旧数据 B 组权重 | RTX 5090 D v2，六组固定窗口指数 `0.01` 共 180 局。执行 20／35／40 时，预测 60 为 **4／5／5 局成功**，预测 80 均为 **0/30**。同权重、执行 35 的 5 步余弦两组均为 **15/30**。 | 此实验已结项。旧逐步集成沿用历史记录，最新一轮重跑的是六组固定窗口。 |
+| 阶段 0，同一 60 步零更新权重 | 四组 120 局。硬切换 **12/30**，5 步余弦 **12/30**，指数 `0.01` **6/30**，指数加渐入渐出 **5/30**。渐变使到期目标位移 P95 **56.1 → 5.1 mm**，实际推头二阶差分 P95 **2.34 → 1.61 mm**。 | 到期跳变可压低，成功未随之增加。原指数和渐变指数各有 20 局在持续接触后仍未达到 90% 峰值覆盖。后续先比较硬切换与 5 步余弦，再验证转向和对齐所需的观测。 |
 
-A 组的 40 步设置加余弦后，换块首步目标位移 P95 从 **32.33 mm 降到 7.09 mm**，成功少了 3 局。新盲测的 22 局失败中，**20 局已经持续接触但峰值低于 90%**。本轮需要同时记录实际推头折返和接触后的推进，最终按闭环成功数选方案。[A/B 与盲测明细](https://github.com/Cotomi1/ACT_simple/blob/ab80be6dc7d50c8ee4f8075d0baea85e08ac3185/Push%20T/Push-T-训练过程与结果.md#L153)
+最新提交 `2ca0f94` 提供汇总、代表种子和训练机产物目录。实际逐局轨迹保存在训练机。公开提交中的 4060 零更新结果与 5090 D v2 微调结果使用不同设备和权重。它们的 60/35 指数组都曾是 5/30，成功布局完全不同，不能用相同的成功数判断微调的作用。[最新训练报告](Push-T-训练过程与结果.md)
 
-## 交给训练机 Codex 的执行要求
+## 仍待完成
 
-1. 先定位训练机报告中的 `ACT/outputs/pusht_github_939b5c7_test/`。在 `prediction_train/` 下查找**实验 B 的 `002500/pretrained_model`**，读 `config.json` 确认 `chunk_size` 分别为 **60、80**、默认执行窗口为 **35**。同时找到对应的 B 组余弦 `results.csv`、`traces/`，以及 A 组 `75k / 40 步硬切换` 的开发集结果。训练机的实际目录名以保存的产物为准。记录两份模型路径与 `model.safetensors` 的 SHA-256，方便以后核对。
-2. 同步到包含本指南的 GitHub 提交，在该版本的独立工作目录里运行。核对 `python "Push T/scripts/evaluate.py" --help` 同时出现 `--chunk-ensemble-coeff` 与 `--temporal-ensemble-coeff`。两种模式随仓库的推理和评估脚本一起提供，训练机已有实验脚本独立保留。[推理脚本](scripts/infer.py) · [批量评估脚本](scripts/evaluate.py)
-3. 先检查是否已有 C 的完整结果。用权重来源、预测长度、执行窗口、融合系数、相机场景和种子逐项核对。开发集每组应覆盖 **2201–2230**，每个种子一行，并有对应轨迹。复用匹配的结果，执行缺项。已有目录不完整时保留原产物，用新目录补跑缺失种子。缺 B 权重时先检查同次运行的保存目录或备份，并报告具体缺项。
-4. 用同一 CUDA 设备、相机场景和成功判据完成下面的对照。每组保存 `results.csv`、`traces/`、实际命令和耗时。先报运行中断或数据路径错误，再继续能独立执行的组。当前任务以评估为主，B 权重齐全时直接跳过训练。
+| 顺序 | 配置 | 验收与依赖 |
+| --- | --- | --- |
+| **1 · 新基线** | 522 条、50 Hz、预测 100、batch 32，从头训练 **100k**，每 **10k** 保存。70k／80k／90k／100k 用执行 40 硬切换评估。 | 用 `3401–3460` 与原 75k／100/40 硬切换配对，先按成功数选阶段 1 权重。 |
+| **2A · 零微调** | 从新基线初始化预测 **60／80／100**，各测执行 **10／20／35／40**，统一硬切换。 | `3401–3430` 上 **12 组 × 30 局**，先看执行 35／40。固定执行窗口比较预测长度，固定权重比较执行窗口。 |
+| **2B · 等预算微调** | 三种预测长度均用新优化器、同一 522 条、batch 32 各微调 **2,500 步**。各执行窗口对照硬切换与 **5 步余弦**。每种权重留一组原版逐步集成 `0.01`。 | 先跑 35／40 的固定窗口组。完整矩阵为 **24 个固定窗口组 + 3 个逐步组**。先用 `3401–3430`，选定要保留的对照后在 `3431–3460` 复核。 |
+| **2C · 单系数推理** | 用 2B 的 **60 步**权重、执行 **35**，比较 **固定窗口指数 `-1`**、原 `0.01`、硬切换。 | `3401–3430`。只新增 `-1` 一个系数，硬切换可复用 2B 的对应结果。 |
+| **3 · 观测消融** | 同样的 522 条、50 Hz，固定预测时长、规划间隔和交接方式。比较原俯视+XY、加推头速度、加仿真 T 位姿与速度。 | 先实现观测和标签接口。以持续接触后的平移误差、角度误差和成功数判断。新特征先看 60k，入选后以同预算 100k 复核。 |
+| **4 · 帧率消融** | 底层控制保持 50 Hz、MuJoCo 物理 500 Hz。ACT 动作帧率 **50／25 Hz**，预测都为 **2 秒**，重规划间隔都取 **0.4／0.8 秒**。 | 需要生成与训练 25 Hz 对应版本，同一批布局配对。50 Hz 的预测／执行为 100／20 或 40，25 Hz 为 50／10 或 20。 |
+| **5 · 独立盲测** | 锁定候选后，用 `3501–3600` 与原 75k／100/40 硬切换同设备配对，各 **100 局**。 | 验收线 **≥70/100**，记录 Wilson 95% 区间、逐种子救回和丢失，以及配对 McNemar 结果。 |
 
-历史训练的参数与复现命令保存在 [实验 A/B 原指南](https://github.com/Cotomi1/ACT_simple/blob/939b5c75ceda6c0f543f0021fa5138b1fddcf533/Push%20T/PUSH%20T%E4%B8%8B%E4%B8%80%E8%BD%AE%E8%AE%AD%E7%BB%83%E6%8C%87%E5%8D%97.md)。训练机实际代码与产物索引见 [报告末尾](https://github.com/Cotomi1/ACT_simple/blob/ab80be6dc7d50c8ee4f8075d0baea85e08ac3185/Push%20T/Push-T-训练过程与结果.md#L230)。
+全部闭环评估沿用 40 秒时限，覆盖率达到 90% 并保持 0.5 秒计成功。阶段 0 与旧实验 C 的结果不用于替代新 522 条模型上的对照。[阶段依据与案例](Push-T-失败复盘与实验方案.md)
 
-## 未完成的实验 C
+## 1. 启动 522 条基线
 
-| 顺序 | 预测步数 | 执行步数 | 融合 | 组数与比较对象 |
-| --- | --- | ---: | --- | --- |
-| 1 | 60、80 | **35** | 固定窗口指数集成 `0.01` | 2 组。各自与 B 中同一权重、执行 35 步、5 步余弦的结果配对 |
-| 2 | 60、80 | **20、40** | 固定窗口指数集成 `0.01` | 4 组。在同一权重和融合规则下比较执行窗口 |
-| 3 | 60、80 | **1** | 原版 ACT 逐步时序集成 `0.01` | 2 组。作为每步重新预测的参照 |
-| 按需补充 | 60、80 | **1** | 直接执行当次预测的第一个动作 | 2 组。用来分辨逐步组的收益来自频繁读图还是指数融合 |
+运行[基线训练与四个检查点评估命令](PUSH%20T如何训练的.md#当前训练入口)。确认训练使用 522 条、307,782 帧、50 Hz。阶段 1 使用 LeRobot 默认训练随机种子 1000。选出 100 步权重后，把下文 `$base` 设为它的 `pretrained_model` 目录。
 
-**固定窗口集成**每 20、35 或 40 步重新预测，每个控制步对齐历史块中覆盖当前时刻的 XY，以指数权重融合。执行 20 步每 0.4 秒更新一次，60/20、80/20 最多分别同时利用 3、4 个块。**原版 ACT** 每步重新预测、执行 1 步。比较原版与固定窗口时，差异也包含重新预测频率。对照 B 与固定窗口 35 步时，差异来自融合规则和使用历史预测的时段。[ACT 论文](https://arxiv.org/abs/2304.13705) · [LeRobot 0.3.3 实现](https://github.com/huggingface/lerobot/blob/v0.3.3/src/lerobot/policies/act/modeling_act.py#L180)
-
-### 固定窗口的六组命令
-
-在训练机 PowerShell 从用于评估的仓库根目录运行。先把路径替换为实际值。模型路径指向含 `config.json`、`model.safetensors` 的 **2,500 步权重目录**。
+旧 75k 对照可用以下命令在同一 CUDA 设备上补跑。把 `$old` 改成训练机上的实际旧权重目录。
 
 ```powershell
-$experimentRoot = "D:/实际路径/ACT/outputs/pusht_github_939b5c7_test"
-$models = @{
-    60 = "D:/实际路径/60步组/checkpoints/002500/pretrained_model"
-    80 = "D:/实际路径/80步组/checkpoints/002500/pretrained_model"
-}
-$outRoot = Join-Path $experimentRoot "ensemble_dev_2201_2230"
+$old = 'D:/实际路径/075000/pretrained_model'
+python "Push T/scripts/evaluate.py" --checkpoint $old --device cuda --fps 50 --action-steps 40 --seeds 3401 3460 --output "Push T/outputs/stage1_old75k_3401_3460"
+```
 
-foreach ($execute in 35, 20, 40) {
-    foreach ($predict in 60, 80) {
-        $model = $models[$predict]
-        $output = Join-Path $outRoot "pred${predict}_exec${execute}_exp001"
-        python "Push T/scripts/evaluate.py" --checkpoint "$model" --device cuda --fps 50 --action-steps $execute --chunk-ensemble-coeff 0.01 --seeds 2201 2230 --output "$output"
-        if ($LASTEXITCODE -ne 0) { throw "评估失败，检查 $model 和 $output" }
+## 2A. 零微调筛选
+
+以下命令从仓库根目录执行。本段的变量供 2B 和 2C 使用。已有匹配的 checkpoint 或逐种子结果时，运行缺项即可。阶段 1 的新 100/40 可以取其 `3401–3430` 子集作对照。
+
+```powershell
+$base = 'Push T/outputs/act_external522_b32_100k/checkpoints/实际入选步数/pretrained_model'
+$root = 'Push T/outputs/stage2_external522'
+$data = 'Push T/data/training/all_sources_yueduduo'
+$init = @{ 60 = "$root/init_pred60"; 80 = "$root/init_pred80"; 100 = $base }
+$lengths = @(60,80,100)
+$windows = @(35,40,10,20)
+
+foreach ($pred in @(60,80)) {
+    python "Push T/scripts/resize_act_chunk.py" --checkpoint $base --chunk-size $pred --action-steps 40 --output $init[$pred]
+}
+foreach ($exec in $windows) {
+    foreach ($pred in $lengths) {
+        if ($pred -eq 100 -and $exec -eq 40) { continue } # 复用阶段 1 的配对结果
+        python "Push T/scripts/evaluate.py" --checkpoint $init[$pred] --device cuda --fps 50 --action-steps $exec --seeds 3401 3430 --output "$root/2a_pred${pred}_exec${exec}_hard"
     }
 }
 ```
 
-上面的循环展示完整矩阵。调度前按已有结果裁掉已完成项，补跑时换新输出目录并用 `--seeds FIRST LAST` 选择缺失的连续区间。场景样例沿用 A、B 的 HDF5。若旧评估指定了 `--episode` 或 `--source`，给全部新组传入相同参数。每组结果核对 `prediction_steps`、`action_steps`、`chunk_ensemble_coeff=0.01`，确认逐局种子齐全。
+## 2B. 各微调 2,500 步，再比较交接
 
-### 原版逐步集成的两组命令
-
-使用同一组模型和种子。每步执行一次模型前向，计算量明显大于 35 步窗口。可先在独立目录跑 3 个种子估算耗时，再补齐 30 个种子。每行 `action_steps` 应为 **1**、`temporal_ensemble_coeff` 应为 **0.01**。
+三份训练均走 `--init-from`。一组的 2,500 是新优化器更新数，模型保存目录为 `checkpoints/002500/pretrained_model`。两个固定窗口方式均使用 50 Hz，同组只改变交接参数。
 
 ```powershell
-foreach ($predict in 60, 80) {
-    $model = $models[$predict]
-    $output = Join-Path $outRoot "pred${predict}_exec1_original001"
-    python "Push T/scripts/evaluate.py" --checkpoint "$model" --device cuda --fps 50 --temporal-ensemble-coeff 0.01 --seeds 2201 2230 --output "$output"
-    if ($LASTEXITCODE -ne 0) { throw "原版集成评估失败，检查 $model 和 $output" }
+$trained = @{}
+foreach ($pred in $lengths) {
+    $run = "$root/2b_train_pred$pred"
+    python "Push T/scripts/train.py" --dataset $data --init-from $init[$pred] --output $run --steps 2500 --save-freq 2500 --batch-size 32 --device cuda
+    $trained[$pred] = "$run/checkpoints/002500/pretrained_model"
+}
+foreach ($exec in $windows) {
+    foreach ($pred in $lengths) {
+        $common = @('--checkpoint', $trained[$pred], '--device', 'cuda', '--fps', '50', '--action-steps', $exec, '--seeds', '3401', '3430')
+        python "Push T/scripts/evaluate.py" @common --output "$root/2b_pred${pred}_exec${exec}_hard"
+        python "Push T/scripts/evaluate.py" @common --chunk-blend-steps 5 --chunk-blend-curve cosine --output "$root/2b_pred${pred}_exec${exec}_cos5"
+    }
+}
+foreach ($pred in $lengths) {
+    python "Push T/scripts/evaluate.py" --checkpoint $trained[$pred] --device cuda --fps 50 --action-steps 1 --temporal-ensemble-coeff 0.01 --seeds 3401 3430 --output "$root/2b_pred${pred}_stepwise001"
 }
 ```
 
-如果需要单独说明逐步指数融合的收益，对同一权重与种子，另跑 `--action-steps 1` 的直接执行组，使用独立输出目录。
+看固定执行窗口下不同预测长度的配对得失。比较硬切换与余弦时，固定同一权重、预测长度和重规划间隔。逐步组记录推理耗时 P50／P95。如果需要单独区分每步重预测与集成的影响，追加同一权重的 `--action-steps 1` 无融合参照。
 
-## 算结果、选方案
+## 2C. 只试固定窗口系数 -1
 
-每组记录成功数、平均最终覆盖率、首次持续接触时间、**持续接触后峰值仍低于 90% 的局数**，以及实际推头指标 `pre_contact_tip_d2_p95_mm`。缺少某种事件的回合按对应的失败阶段统计。统一按种子配对，报告 **新救回几局、丢掉几局**。逐步集成每步都有 `chunk_start`，与固定窗口比较时使用同口径的实际推头指标和闭环结果。
+采用 2B 的 60 步模型和 35 步执行窗口。两块重叠时，`-1` 给新块约 73.1% 的权重，旧 `0.01` 给新块约 49.8%。观察更偏向新预测后，T 转向时纠偏是否改善。渐入渐出已在阶段 0 验证了边界平滑，这一轮只改变指数系数。
 
-- 第一轮比较 **C 60/35 与 B 60/35、C 80/35 与 B 80/35**。然后比较同一权重的 C 组 20、35、40 步。保留 A 的 **16/30** 原 75k 基线作最终开发集参照。
-- 当成功数持平时，结合平均最终覆盖率、接触后失败数和真实推头轨迹判断。若新方案只压低模型或命令的换块跳变，仍以原 75k、40 步硬切换为基线。
-- 若 C 组仍以接触后推不到位为主，选高覆盖率卡住和早期推偏的代表种子。用 `stick_t_contact`、`coverage`、`block_yaw_rad`、`tip_*` 和 `setpoint_*` 对比成功与失败轨迹，确认问题最早从哪次推行开始。1.5 倍的接触后广泛加权已经测过，下一轮数据实验应基于查到的具体失败阶段。
+```powershell
+$common = @('--checkpoint', $trained[60], '--device', 'cuda', '--fps', '50',
+    '--action-steps', '35', '--seeds', '3401', '3430')
+python "Push T/scripts/evaluate.py" @common --chunk-ensemble-coeff=-1 --output "$root/2c_pred60_exec35_exp_neg1"
+python "Push T/scripts/evaluate.py" @common --chunk-ensemble-coeff=0.01 --output "$root/2c_pred60_exec35_exp_001"
+```
 
-训练机 Codex 最终给出一张表，逐组列出 **checkpoint、预测、执行、融合、成功数/30、平均最终覆盖率、接触后未达标数、真实推头抖动指标**。保存与 B 和 A 的逐种子得失表、结果目录、模型哈希及完整命令。回传 `results.csv`、配对汇总和有代表性的 `traces/seed_*.csv`。
+硬切换复用 `2b_pred60_exec35_hard`。先看逐局成败和最终覆盖率，再对比换块与到期跳变、推头折返、稳定接触时间，以及接触后 T 块的位置和角度误差。以同批布局的成功数优先选择，最终覆盖率和失败阶段用于比较表现接近的组。
 
-### B 组 100/35 成功率下降，归因待验证
+## 训练机 Codex 交付要求
 
-同为预测 100 步、执行 35 步，原 75k 硬切换在 `2101–2130` 成功 **16/30**、在 `3101–3150` 成功 **29/50**。B 组从原 75k 用新优化器微调 2,500 步，使用 5 步余弦融合，在 `2201–2230` 成功 **9/30**。两轮同时改变了模型权重、融合设置和种子，归因留待同种子对照。[训练报告](https://github.com/Cotomi1/ACT_simple/blob/ab80be6dc7d50c8ee4f8075d0baea85e08ac3185/Push%20T/Push-T-训练过程与结果.md#L165)
+1. 先找训练机已有权重、日志和逐步轨迹。用 Git 提交、数据清单、场景、权重哈希、使用的 CUDA 设备、执行参数和种子核对能否复用。保留分组目录与原始结果，补跑缺失的组或种子。
+2. 阶段 1 交付训练日志、70k／80k／90k／100k 和旧 75k 的逐局结果。阶段 2 交付每组 `results.csv`、`traces/`、完整命令和配置表。迁移或新输入实验同时保存归一化统计和训练随机种子。
+3. 按成功数选方案，并报告最终覆盖率、接触后失败、换块／到期跳变和实际推头折返。每个重要对照给出救回和丢失的种子。若进入观测消融，优先查看已持续接触但角度没有收敛的案例。
+4. 阶段 3 和 4 的输入与数据转换先实现并验证，再做正式对照。阶段 5 的种子只在候选锁定后使用，最终回传逐局结果和分析。
 
-需要查明原因时，在 `2201–2230` 上固定预测 100、执行 35，比较原 75k 与 B 组预测 100 步权重在硬切换、5 步余弦下的结果。复用 B 组余弦的 9/30，补另外三组推理即可。
-
-## 有新候选时再做独立盲测
-
-锁定候选权重、预测长度、执行窗口和融合规则后，用 **3301–3350** 上的同一批种子配对测试新候选与原 **75k / 100 预测 / 40 执行 / 硬切换**。若日志显示这批种子已用于选型，先另选一段尚未用过的连续 50 个种子。沿用 40 秒、90%、保持 0.5 秒和 **35/50（70%）** 验收线。
-
-如果本轮仍选原 75k，沿用已完成的 **28/50（56%）** 作为最新独立结果。`3101–3150` 的历史 **29/50（58%）** 与 `3201–3250` 的 **28/50** 分开报告。正式答复标明已完成与缺失的组，给出实际测到的结果和产物路径。
