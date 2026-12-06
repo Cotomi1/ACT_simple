@@ -1,0 +1,40 @@
+{
+  "dataset": "external522",
+  "prediction_steps": 100,
+  "execution_windows": [
+    20,
+    40,
+    60,
+    80,
+    100
+  ],
+  "fps": 50,
+  "seeds": [
+    3401,
+    3460
+  ],
+  "handover": "hard_switch",
+  "scene_sha256": "de5aa495cd7d487271011ac7a054ea1768bf82a8f2fa2c97093e2f0380fc42fa",
+  "script_sha256": "6cf4c03ef74ecb1f36630ce2dd3139833cb6a298c5746b08ced04a7d56d261c2",
+  "model_hashes": {
+    "010000": "f8b850468e156e087583447c1c299aec23dbf4094d4019e5197d8fbe5d8ab632",
+    "020000": "43192b74e294d04b4bc96149a17516517acec407b15705993ebe93590fcf1261",
+    "030000": "f20f141d0ec4bc51d4e7bbcc877e39c8ee155dffba3e2e41c80dc3b9dd176504",
+    "040000": "aa9348ef278eaef78c35f569f12711b13c07b6a76eb18488d8e3cca2ba1c712c",
+    "050000": "c9f168ec7c557c24975de78414177d577478df73f285f82002d4beded7bb8937",
+    "060000": "5c35329acee16787a21da790b439ea33d3827c8bf7533c8ed5965b07d31cdde9",
+    "070000": "070da264d57b233e7fdaaba96aba8791a321a7a9198bb73ecc20065921b12d0e",
+    "080000": "24c81c7711fd6198f011bbd0d7ed3e4dc9add7d8cdf923df30c88f35440cfd93",
+    "090000": "943bc417519ba18beb1ba084462446500f8c2852ff71cbc8e98e157be95b497f",
+    "100000": "327c031fd4e0d0bdd893f4efb58f777c51c995762c1e9c8880d9004e0105e934"
+  },
+  "workers": 6,
+  "split": "development",
+  "max_episode_seconds": 40,
+  "success_coverage": 0.9,
+  "success_hold_seconds": 0.5,
+  "groups": 50,
+  "episodes_per_group": 60,
+  "total_episodes": 3000,
+  "reused_groups": 4
+}
