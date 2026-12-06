@@ -107,13 +107,17 @@ def chunk_blend_weights(config, steps, curve):
 
 
 def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, blend_curve="linear",
-               chunk_ensemble_coeff=None, trace_rows=None, record_video=False):
+               chunk_ensemble_coeff=None, anchor_steps=0, trace_rows=None, record_video=False):
     import numpy as np
     import torch
 
     stride = controls_per_action(env.control_hz, fps)
     execute = policy.config.n_action_steps
     temporal_ensemble = policy.config.temporal_ensemble_coeff is not None
+    if not 0 <= anchor_steps < execute:
+        raise ValueError("--chunk-anchor-steps must be nonnegative and shorter than the execution window.")
+    if anchor_steps and (blend_steps or temporal_ensemble or chunk_ensemble_coeff is not None):
+        raise ValueError("Use command anchoring with ordinary ACT execution and no chunk blending.")
     if chunk_ensemble_coeff is not None:
         if not math.isfinite(chunk_ensemble_coeff):
             raise ValueError("--chunk-ensemble-coeff must be finite")
@@ -126,6 +130,7 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, ble
     obs = env.reset(seed=seed)
     peak = obs["coverage"]
     previous_chunk = chunk = None
+    previous_command = None
     active_chunks = deque()
     if trace_rows is not None:
         stick_geoms = {env.model.geom(name).id for name in ("stick", "stick_tip")}
@@ -171,9 +176,25 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, ble
                     # The old block's unexecuted suffix predicts the same absolute timesteps.
                     weight = blend_weights[index]
                     target = (1 - weight) * previous_chunk[execute + index] + weight * raw
+            elif anchor_steps:
+                if index == 0:
+                    chunk = policy.predict_action_chunk(batch)[0].cpu().numpy()
+                    if step:
+                        anchor_position = obs["cmd_xy"]
+                        anchor_delta = stride * (anchor_position - previous_command)
+                raw = target = chunk[index]
+                if step >= execute and index < anchor_steps:
+                    # The first setpoint continues the last dispatched velocity; the correction
+                    # vanishes at index anchor_steps with a zero slope in the blend weight.
+                    fraction = index / anchor_steps
+                    weight = fraction**2 * (3 - 2 * fraction)
+                    continuation = anchor_position + (index + 1) * anchor_delta
+                    target = (1 - weight) * continuation + weight * raw
             else:
                 raw = target = policy.select_action(batch)[0].cpu().numpy()
             for substep in range(stride):
+                if anchor_steps:
+                    previous_command = obs["cmd_xy"]
                 obs = env.step(target)
                 peak = max(peak, obs["coverage"])
                 if trace_rows is not None:
@@ -211,6 +232,8 @@ def add_chunk_arguments(parser):
                         help="Blend this many matching timesteps at each chunk boundary (default: 0)")
     parser.add_argument("--chunk-blend-curve", choices=("linear", "cosine"), default="linear",
                         help="Ramp the new chunk's weight across the overlap (default: linear)")
+    parser.add_argument("--chunk-anchor-steps", type=int, default=0,
+                        help="Blend the first steps from the last dispatched command and velocity (default: 0)")
     parser.add_argument("--temporal-ensemble-coeff", type=float,
                         help="Enable original ACT temporal ensembling, predicting at every policy step (e.g. 0.01)")
     parser.add_argument("--chunk-ensemble-coeff", type=float,
@@ -239,7 +262,7 @@ def main():
     if args.checkpoint is None and (args.action_steps is not None or args.chunk_blend_steps
                                     or args.chunk_blend_curve != "linear"
                                     or args.temporal_ensemble_coeff is not None
-                                    or args.chunk_ensemble_coeff is not None or args.trace):
+                                    or args.chunk_ensemble_coeff is not None or args.chunk_anchor_steps or args.trace):
         parser.error("ACT chunk arguments and --trace require --checkpoint")
     if args.chunk_blend_steps < 0:
         parser.error("--chunk-blend-steps must be nonnegative")
@@ -288,7 +311,7 @@ def main():
             else:
                 obs, peak = run_policy(env, policy, args.seed, args.steps or 40 * fps, capture, fps=fps,
                                        blend_steps=args.chunk_blend_steps, blend_curve=args.chunk_blend_curve,
-                                       chunk_ensemble_coeff=args.chunk_ensemble_coeff,
+                                       chunk_ensemble_coeff=args.chunk_ensemble_coeff, anchor_steps=args.chunk_anchor_steps,
                                        trace_rows=trace_rows,
                                        record_video=writer is not None)
         finally:

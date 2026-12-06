@@ -48,6 +48,7 @@ def main():
         "chunk_blend_curve": args.chunk_blend_curve if args.chunk_blend_steps else "none",
         "temporal_ensemble_coeff": policy.config.temporal_ensemble_coeff,
         "chunk_ensemble_coeff": args.chunk_ensemble_coeff,
+        "chunk_anchor_steps": args.chunk_anchor_steps,
     }
     results = []
     try:
@@ -55,7 +56,7 @@ def main():
             trace = []
             obs, peak = run_policy(env, policy, seed, args.steps or 40 * fps, capture, fps=fps,
                                    blend_steps=args.chunk_blend_steps, blend_curve=args.chunk_blend_curve,
-                                   chunk_ensemble_coeff=args.chunk_ensemble_coeff,
+                                   chunk_ensemble_coeff=args.chunk_ensemble_coeff, anchor_steps=args.chunk_anchor_steps,
                                    trace_rows=trace)
             write_trace(args.output / "traces" / f"seed_{seed}.csv", trace)
             results.append({"seed": seed, "success": obs["success"], "peak_coverage": peak,

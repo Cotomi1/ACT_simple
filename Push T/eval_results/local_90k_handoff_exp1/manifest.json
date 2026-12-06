@@ -1,0 +1,44 @@
+{
+  "checkpoint_sha256": "943bc417519ba18beb1ba084462446500f8c2852ff71cbc8e98e157be95b497f",
+  "scene_sha256": "de5aa495cd7d487271011ac7a054ea1768bf82a8f2fa2c97093e2f0380fc42fa",
+  "prediction_steps": 80,
+  "execution_steps": 40,
+  "fps": 50,
+  "settings": {
+    "hard": [
+      0,
+      0
+    ],
+    "cosine5": [
+      5,
+      0
+    ],
+    "anchor3": [
+      0,
+      3
+    ],
+    "anchor5": [
+      0,
+      5
+    ]
+  },
+  "seed_ranges": [
+    [
+      3501,
+      3534
+    ],
+    [
+      3535,
+      3567
+    ],
+    [
+      3568,
+      3600
+    ]
+  ],
+  "reused_hard": true,
+  "optimizer_updates": 0,
+  "max_episode_seconds": 40,
+  "goal_coverage": 0.9,
+  "goal_hold_seconds": 0.5
+}
