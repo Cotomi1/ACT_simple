@@ -1,0 +1,4370 @@
+[
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000000.hdf5",
+    "raw_steps": 603,
+    "frames": 603,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000000.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000001.hdf5",
+    "raw_steps": 753,
+    "frames": 753,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000001.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000002.hdf5",
+    "raw_steps": 607,
+    "frames": 607,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000002.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000003.hdf5",
+    "raw_steps": 508,
+    "frames": 508,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000003.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000004.hdf5",
+    "raw_steps": 792,
+    "frames": 792,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000004.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000005.hdf5",
+    "raw_steps": 1181,
+    "frames": 1181,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000005.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000006.hdf5",
+    "raw_steps": 1030,
+    "frames": 1030,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000006.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000007.hdf5",
+    "raw_steps": 770,
+    "frames": 770,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000007.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000008.hdf5",
+    "raw_steps": 336,
+    "frames": 336,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000008.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000009.hdf5",
+    "raw_steps": 348,
+    "frames": 348,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000009.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000010.hdf5",
+    "raw_steps": 489,
+    "frames": 489,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000010.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000012.hdf5",
+    "raw_steps": 508,
+    "frames": 508,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000012.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000014.hdf5",
+    "raw_steps": 629,
+    "frames": 629,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000014.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000018.hdf5",
+    "raw_steps": 449,
+    "frames": 449,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000018.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000019.hdf5",
+    "raw_steps": 476,
+    "frames": 476,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000019.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000020.hdf5",
+    "raw_steps": 708,
+    "frames": 708,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000020.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000021.hdf5",
+    "raw_steps": 352,
+    "frames": 352,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000021.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000023.hdf5",
+    "raw_steps": 744,
+    "frames": 744,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000023.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000024.hdf5",
+    "raw_steps": 575,
+    "frames": 575,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000024.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000026.hdf5",
+    "raw_steps": 751,
+    "frames": 751,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000026.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000027.hdf5",
+    "raw_steps": 528,
+    "frames": 528,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000027.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000030.hdf5",
+    "raw_steps": 408,
+    "frames": 408,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000030.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000031.hdf5",
+    "raw_steps": 603,
+    "frames": 603,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000031.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000032.hdf5",
+    "raw_steps": 443,
+    "frames": 443,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000032.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000033.hdf5",
+    "raw_steps": 851,
+    "frames": 851,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000033.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000035.hdf5",
+    "raw_steps": 584,
+    "frames": 584,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000035.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000037.hdf5",
+    "raw_steps": 750,
+    "frames": 750,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000037.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000038.hdf5",
+    "raw_steps": 354,
+    "frames": 354,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000038.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000040.hdf5",
+    "raw_steps": 924,
+    "frames": 924,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000040.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000041.hdf5",
+    "raw_steps": 736,
+    "frames": 736,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000041.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000042.hdf5",
+    "raw_steps": 364,
+    "frames": 364,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000042.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000043.hdf5",
+    "raw_steps": 696,
+    "frames": 696,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000043.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000045.hdf5",
+    "raw_steps": 470,
+    "frames": 470,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000045.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000046.hdf5",
+    "raw_steps": 677,
+    "frames": 677,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000046.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000047.hdf5",
+    "raw_steps": 870,
+    "frames": 870,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000047.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000048.hdf5",
+    "raw_steps": 446,
+    "frames": 446,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000048.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000049.hdf5",
+    "raw_steps": 474,
+    "frames": 474,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000049.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000050.hdf5",
+    "raw_steps": 773,
+    "frames": 773,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000050.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000052.hdf5",
+    "raw_steps": 659,
+    "frames": 659,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000052.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000053.hdf5",
+    "raw_steps": 506,
+    "frames": 506,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000053.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000057.hdf5",
+    "raw_steps": 413,
+    "frames": 413,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000057.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000058.hdf5",
+    "raw_steps": 474,
+    "frames": 474,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000058.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000060.hdf5",
+    "raw_steps": 562,
+    "frames": 562,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000060.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000061.hdf5",
+    "raw_steps": 651,
+    "frames": 651,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000061.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000065.hdf5",
+    "raw_steps": 465,
+    "frames": 465,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000065.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000067.hdf5",
+    "raw_steps": 398,
+    "frames": 398,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000067.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000072.hdf5",
+    "raw_steps": 300,
+    "frames": 300,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000072.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000073.hdf5",
+    "raw_steps": 534,
+    "frames": 534,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000073.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000075.hdf5",
+    "raw_steps": 388,
+    "frames": 388,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000075.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000076.hdf5",
+    "raw_steps": 337,
+    "frames": 337,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000076.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000078.hdf5",
+    "raw_steps": 580,
+    "frames": 580,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000078.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000079.hdf5",
+    "raw_steps": 819,
+    "frames": 819,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000079.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000080.hdf5",
+    "raw_steps": 374,
+    "frames": 374,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000080.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000081.hdf5",
+    "raw_steps": 541,
+    "frames": 541,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000081.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000083.hdf5",
+    "raw_steps": 679,
+    "frames": 679,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000083.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000087.hdf5",
+    "raw_steps": 528,
+    "frames": 528,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000087.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000088.hdf5",
+    "raw_steps": 381,
+    "frames": 381,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000088.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000089.hdf5",
+    "raw_steps": 376,
+    "frames": 376,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000089.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000090.hdf5",
+    "raw_steps": 424,
+    "frames": 424,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000090.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000091.hdf5",
+    "raw_steps": 586,
+    "frames": 586,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000091.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000092.hdf5",
+    "raw_steps": 729,
+    "frames": 729,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000092.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000093.hdf5",
+    "raw_steps": 804,
+    "frames": 804,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000093.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000094.hdf5",
+    "raw_steps": 579,
+    "frames": 579,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000094.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000098.hdf5",
+    "raw_steps": 236,
+    "frames": 236,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000098.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000100.hdf5",
+    "raw_steps": 466,
+    "frames": 466,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000100.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000101.hdf5",
+    "raw_steps": 343,
+    "frames": 343,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000101.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000102.hdf5",
+    "raw_steps": 277,
+    "frames": 277,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000102.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000103.hdf5",
+    "raw_steps": 533,
+    "frames": 533,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000103.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000104.hdf5",
+    "raw_steps": 484,
+    "frames": 484,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000104.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000105.hdf5",
+    "raw_steps": 454,
+    "frames": 454,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000105.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000106.hdf5",
+    "raw_steps": 528,
+    "frames": 528,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000106.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000107.hdf5",
+    "raw_steps": 415,
+    "frames": 415,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000107.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000108.hdf5",
+    "raw_steps": 482,
+    "frames": 482,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000108.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000109.hdf5",
+    "raw_steps": 557,
+    "frames": 557,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000109.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000110.hdf5",
+    "raw_steps": 320,
+    "frames": 320,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000110.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000113.hdf5",
+    "raw_steps": 912,
+    "frames": 912,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000113.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000114.hdf5",
+    "raw_steps": 459,
+    "frames": 459,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000114.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000115.hdf5",
+    "raw_steps": 362,
+    "frames": 362,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000115.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000120.hdf5",
+    "raw_steps": 513,
+    "frames": 513,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000120.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000122.hdf5",
+    "raw_steps": 495,
+    "frames": 495,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000122.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000126.hdf5",
+    "raw_steps": 350,
+    "frames": 350,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000126.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000127.hdf5",
+    "raw_steps": 739,
+    "frames": 739,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000127.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000128.hdf5",
+    "raw_steps": 542,
+    "frames": 542,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000128.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000130.hdf5",
+    "raw_steps": 452,
+    "frames": 452,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000130.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000132.hdf5",
+    "raw_steps": 702,
+    "frames": 702,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000132.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000134.hdf5",
+    "raw_steps": 582,
+    "frames": 582,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000134.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000135.hdf5",
+    "raw_steps": 602,
+    "frames": 602,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000135.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000136.hdf5",
+    "raw_steps": 686,
+    "frames": 686,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000136.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000137.hdf5",
+    "raw_steps": 452,
+    "frames": 452,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000137.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000138.hdf5",
+    "raw_steps": 499,
+    "frames": 499,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000138.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000139.hdf5",
+    "raw_steps": 468,
+    "frames": 468,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000139.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000140.hdf5",
+    "raw_steps": 695,
+    "frames": 695,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000140.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000142.hdf5",
+    "raw_steps": 627,
+    "frames": 627,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000142.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000144.hdf5",
+    "raw_steps": 475,
+    "frames": 475,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000144.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000146.hdf5",
+    "raw_steps": 524,
+    "frames": 524,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000146.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000148.hdf5",
+    "raw_steps": 673,
+    "frames": 673,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000148.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000150.hdf5",
+    "raw_steps": 461,
+    "frames": 461,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000150.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000151.hdf5",
+    "raw_steps": 882,
+    "frames": 882,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000151.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000152.hdf5",
+    "raw_steps": 834,
+    "frames": 834,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000152.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000153.hdf5",
+    "raw_steps": 398,
+    "frames": 398,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000153.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000154.hdf5",
+    "raw_steps": 668,
+    "frames": 668,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000154.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000155.hdf5",
+    "raw_steps": 351,
+    "frames": 351,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000155.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000157.hdf5",
+    "raw_steps": 457,
+    "frames": 457,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000157.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000158.hdf5",
+    "raw_steps": 548,
+    "frames": 548,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000158.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000159.hdf5",
+    "raw_steps": 404,
+    "frames": 404,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000159.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000160.hdf5",
+    "raw_steps": 359,
+    "frames": 359,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000160.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000161.hdf5",
+    "raw_steps": 342,
+    "frames": 342,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000161.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000162.hdf5",
+    "raw_steps": 724,
+    "frames": 724,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000162.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000163.hdf5",
+    "raw_steps": 550,
+    "frames": 550,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000163.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000164.hdf5",
+    "raw_steps": 776,
+    "frames": 776,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000164.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000165.hdf5",
+    "raw_steps": 422,
+    "frames": 422,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000165.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000168.hdf5",
+    "raw_steps": 557,
+    "frames": 557,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000168.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000169.hdf5",
+    "raw_steps": 492,
+    "frames": 492,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000169.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000171.hdf5",
+    "raw_steps": 516,
+    "frames": 516,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000171.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000173.hdf5",
+    "raw_steps": 681,
+    "frames": 681,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000173.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000174.hdf5",
+    "raw_steps": 571,
+    "frames": 571,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000174.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000175.hdf5",
+    "raw_steps": 379,
+    "frames": 379,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000175.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000176.hdf5",
+    "raw_steps": 422,
+    "frames": 422,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000176.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000177.hdf5",
+    "raw_steps": 530,
+    "frames": 530,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000177.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000180.hdf5",
+    "raw_steps": 701,
+    "frames": 701,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000180.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000181.hdf5",
+    "raw_steps": 625,
+    "frames": 625,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000181.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000182.hdf5",
+    "raw_steps": 628,
+    "frames": 628,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000182.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000184.hdf5",
+    "raw_steps": 749,
+    "frames": 749,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000184.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000185.hdf5",
+    "raw_steps": 518,
+    "frames": 518,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000185.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000188.hdf5",
+    "raw_steps": 819,
+    "frames": 819,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000188.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000189.hdf5",
+    "raw_steps": 473,
+    "frames": 473,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000189.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000190.hdf5",
+    "raw_steps": 424,
+    "frames": 424,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000190.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000193.hdf5",
+    "raw_steps": 427,
+    "frames": 427,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000193.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000194.hdf5",
+    "raw_steps": 396,
+    "frames": 396,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000194.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000195.hdf5",
+    "raw_steps": 455,
+    "frames": 455,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000195.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000196.hdf5",
+    "raw_steps": 825,
+    "frames": 825,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000196.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000197.hdf5",
+    "raw_steps": 396,
+    "frames": 396,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000197.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000201.hdf5",
+    "raw_steps": 493,
+    "frames": 493,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000201.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000202.hdf5",
+    "raw_steps": 527,
+    "frames": 527,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000202.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000203.hdf5",
+    "raw_steps": 531,
+    "frames": 531,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000203.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000204.hdf5",
+    "raw_steps": 601,
+    "frames": 601,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000204.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000205.hdf5",
+    "raw_steps": 490,
+    "frames": 490,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000205.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000206.hdf5",
+    "raw_steps": 460,
+    "frames": 460,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000206.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000208.hdf5",
+    "raw_steps": 254,
+    "frames": 254,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000208.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000210.hdf5",
+    "raw_steps": 348,
+    "frames": 348,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000210.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000213.hdf5",
+    "raw_steps": 478,
+    "frames": 478,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000213.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000214.hdf5",
+    "raw_steps": 559,
+    "frames": 559,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000214.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000215.hdf5",
+    "raw_steps": 736,
+    "frames": 736,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000215.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000217.hdf5",
+    "raw_steps": 497,
+    "frames": 497,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000217.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000218.hdf5",
+    "raw_steps": 478,
+    "frames": 478,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000218.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000219.hdf5",
+    "raw_steps": 529,
+    "frames": 529,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000219.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000222.hdf5",
+    "raw_steps": 515,
+    "frames": 515,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000222.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000223.hdf5",
+    "raw_steps": 225,
+    "frames": 225,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000223.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000225.hdf5",
+    "raw_steps": 767,
+    "frames": 767,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000225.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000229.hdf5",
+    "raw_steps": 610,
+    "frames": 610,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000229.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000230.hdf5",
+    "raw_steps": 463,
+    "frames": 463,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000230.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000231.hdf5",
+    "raw_steps": 575,
+    "frames": 575,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000231.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000232.hdf5",
+    "raw_steps": 428,
+    "frames": 428,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000232.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000233.hdf5",
+    "raw_steps": 1109,
+    "frames": 1109,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000233.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000234.hdf5",
+    "raw_steps": 579,
+    "frames": 579,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000234.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000237.hdf5",
+    "raw_steps": 307,
+    "frames": 307,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000237.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000239.hdf5",
+    "raw_steps": 372,
+    "frames": 372,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000239.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000240.hdf5",
+    "raw_steps": 411,
+    "frames": 411,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000240.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000241.hdf5",
+    "raw_steps": 523,
+    "frames": 523,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000241.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000243.hdf5",
+    "raw_steps": 535,
+    "frames": 535,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000243.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000247.hdf5",
+    "raw_steps": 573,
+    "frames": 573,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000247.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000249.hdf5",
+    "raw_steps": 630,
+    "frames": 630,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000249.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000250.hdf5",
+    "raw_steps": 743,
+    "frames": 743,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000250.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000252.hdf5",
+    "raw_steps": 648,
+    "frames": 648,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000252.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000253.hdf5",
+    "raw_steps": 442,
+    "frames": 442,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000253.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000254.hdf5",
+    "raw_steps": 391,
+    "frames": 391,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000254.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000256.hdf5",
+    "raw_steps": 562,
+    "frames": 562,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000256.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000257.hdf5",
+    "raw_steps": 926,
+    "frames": 926,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000257.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000258.hdf5",
+    "raw_steps": 687,
+    "frames": 687,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000258.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000259.hdf5",
+    "raw_steps": 589,
+    "frames": 589,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000259.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000260.hdf5",
+    "raw_steps": 546,
+    "frames": 546,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000260.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000261.hdf5",
+    "raw_steps": 542,
+    "frames": 542,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000261.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000262.hdf5",
+    "raw_steps": 456,
+    "frames": 456,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000262.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000263.hdf5",
+    "raw_steps": 545,
+    "frames": 545,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000263.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000264.hdf5",
+    "raw_steps": 572,
+    "frames": 572,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000264.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000265.hdf5",
+    "raw_steps": 546,
+    "frames": 546,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000265.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000266.hdf5",
+    "raw_steps": 271,
+    "frames": 271,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000266.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000267.hdf5",
+    "raw_steps": 438,
+    "frames": 438,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000267.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000270.hdf5",
+    "raw_steps": 573,
+    "frames": 573,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000270.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000271.hdf5",
+    "raw_steps": 460,
+    "frames": 460,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000271.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000272.hdf5",
+    "raw_steps": 599,
+    "frames": 599,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000272.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000273.hdf5",
+    "raw_steps": 455,
+    "frames": 455,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000273.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000274.hdf5",
+    "raw_steps": 633,
+    "frames": 633,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000274.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000275.hdf5",
+    "raw_steps": 826,
+    "frames": 826,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000275.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000277.hdf5",
+    "raw_steps": 449,
+    "frames": 449,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000277.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000279.hdf5",
+    "raw_steps": 646,
+    "frames": 646,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000279.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000280.hdf5",
+    "raw_steps": 287,
+    "frames": 287,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000280.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000281.hdf5",
+    "raw_steps": 467,
+    "frames": 467,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000281.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000282.hdf5",
+    "raw_steps": 762,
+    "frames": 762,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000282.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000283.hdf5",
+    "raw_steps": 488,
+    "frames": 488,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000283.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000284.hdf5",
+    "raw_steps": 367,
+    "frames": 367,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000284.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000285.hdf5",
+    "raw_steps": 743,
+    "frames": 743,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000285.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000286.hdf5",
+    "raw_steps": 654,
+    "frames": 654,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000286.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000287.hdf5",
+    "raw_steps": 477,
+    "frames": 477,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000287.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000289.hdf5",
+    "raw_steps": 560,
+    "frames": 560,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000289.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000290.hdf5",
+    "raw_steps": 710,
+    "frames": 710,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000290.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000291.hdf5",
+    "raw_steps": 448,
+    "frames": 448,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000291.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000292.hdf5",
+    "raw_steps": 430,
+    "frames": 430,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000292.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000293.hdf5",
+    "raw_steps": 379,
+    "frames": 379,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000293.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000294.hdf5",
+    "raw_steps": 594,
+    "frames": 594,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000294.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000295.hdf5",
+    "raw_steps": 536,
+    "frames": 536,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000295.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000296.hdf5",
+    "raw_steps": 322,
+    "frames": 322,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000296.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000297.hdf5",
+    "raw_steps": 334,
+    "frames": 334,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000297.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000298.hdf5",
+    "raw_steps": 483,
+    "frames": 483,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000298.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000299.hdf5",
+    "raw_steps": 349,
+    "frames": 349,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000299.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000300.hdf5",
+    "raw_steps": 543,
+    "frames": 543,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000300.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000301.hdf5",
+    "raw_steps": 348,
+    "frames": 348,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000301.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000302.hdf5",
+    "raw_steps": 418,
+    "frames": 418,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000302.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000303.hdf5",
+    "raw_steps": 456,
+    "frames": 456,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000303.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000306.hdf5",
+    "raw_steps": 418,
+    "frames": 418,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000306.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000307.hdf5",
+    "raw_steps": 468,
+    "frames": 468,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000307.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000308.hdf5",
+    "raw_steps": 588,
+    "frames": 588,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000308.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000309.hdf5",
+    "raw_steps": 559,
+    "frames": 559,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000309.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000311.hdf5",
+    "raw_steps": 546,
+    "frames": 546,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000311.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000312.hdf5",
+    "raw_steps": 580,
+    "frames": 580,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000312.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000313.hdf5",
+    "raw_steps": 637,
+    "frames": 637,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000313.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000314.hdf5",
+    "raw_steps": 960,
+    "frames": 960,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000314.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000316.hdf5",
+    "raw_steps": 652,
+    "frames": 652,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000316.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000317.hdf5",
+    "raw_steps": 881,
+    "frames": 881,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000317.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000318.hdf5",
+    "raw_steps": 694,
+    "frames": 694,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000318.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000319.hdf5",
+    "raw_steps": 633,
+    "frames": 633,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000319.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000320.hdf5",
+    "raw_steps": 1142,
+    "frames": 1142,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000320.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000321.hdf5",
+    "raw_steps": 455,
+    "frames": 455,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000321.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000322.hdf5",
+    "raw_steps": 688,
+    "frames": 688,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000322.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000324.hdf5",
+    "raw_steps": 321,
+    "frames": 321,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000324.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000325.hdf5",
+    "raw_steps": 432,
+    "frames": 432,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000325.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000326.hdf5",
+    "raw_steps": 472,
+    "frames": 472,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000326.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000327.hdf5",
+    "raw_steps": 509,
+    "frames": 509,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000327.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000328.hdf5",
+    "raw_steps": 588,
+    "frames": 588,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000328.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000329.hdf5",
+    "raw_steps": 515,
+    "frames": 515,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000329.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000330.hdf5",
+    "raw_steps": 354,
+    "frames": 354,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000330.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000331.hdf5",
+    "raw_steps": 416,
+    "frames": 416,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000331.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000332.hdf5",
+    "raw_steps": 510,
+    "frames": 510,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000332.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000333.hdf5",
+    "raw_steps": 353,
+    "frames": 353,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000333.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000335.hdf5",
+    "raw_steps": 495,
+    "frames": 495,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000335.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000336.hdf5",
+    "raw_steps": 521,
+    "frames": 521,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000336.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000337.hdf5",
+    "raw_steps": 562,
+    "frames": 562,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000337.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000338.hdf5",
+    "raw_steps": 528,
+    "frames": 528,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000338.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000339.hdf5",
+    "raw_steps": 436,
+    "frames": 436,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000339.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000340.hdf5",
+    "raw_steps": 491,
+    "frames": 491,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000340.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000341.hdf5",
+    "raw_steps": 446,
+    "frames": 446,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000341.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000342.hdf5",
+    "raw_steps": 750,
+    "frames": 750,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000342.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000343.hdf5",
+    "raw_steps": 280,
+    "frames": 280,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000343.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000344.hdf5",
+    "raw_steps": 429,
+    "frames": 429,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000344.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000345.hdf5",
+    "raw_steps": 661,
+    "frames": 661,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000345.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000346.hdf5",
+    "raw_steps": 663,
+    "frames": 663,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000346.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000347.hdf5",
+    "raw_steps": 545,
+    "frames": 545,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000347.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000348.hdf5",
+    "raw_steps": 639,
+    "frames": 639,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000348.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000350.hdf5",
+    "raw_steps": 771,
+    "frames": 771,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000350.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000351.hdf5",
+    "raw_steps": 392,
+    "frames": 392,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000351.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000352.hdf5",
+    "raw_steps": 464,
+    "frames": 464,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000352.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000353.hdf5",
+    "raw_steps": 403,
+    "frames": 403,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000353.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000355.hdf5",
+    "raw_steps": 477,
+    "frames": 477,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000355.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000357.hdf5",
+    "raw_steps": 510,
+    "frames": 510,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000357.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000358.hdf5",
+    "raw_steps": 541,
+    "frames": 541,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000358.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000359.hdf5",
+    "raw_steps": 317,
+    "frames": 317,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000359.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000360.hdf5",
+    "raw_steps": 429,
+    "frames": 429,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000360.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000361.hdf5",
+    "raw_steps": 513,
+    "frames": 513,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000361.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000362.hdf5",
+    "raw_steps": 385,
+    "frames": 385,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000362.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000363.hdf5",
+    "raw_steps": 395,
+    "frames": 395,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000363.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000364.hdf5",
+    "raw_steps": 709,
+    "frames": 709,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000364.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000365.hdf5",
+    "raw_steps": 665,
+    "frames": 665,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000365.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000366.hdf5",
+    "raw_steps": 462,
+    "frames": 462,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000366.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000367.hdf5",
+    "raw_steps": 714,
+    "frames": 714,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000367.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000369.hdf5",
+    "raw_steps": 666,
+    "frames": 666,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000369.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000370.hdf5",
+    "raw_steps": 463,
+    "frames": 463,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000370.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000371.hdf5",
+    "raw_steps": 408,
+    "frames": 408,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000371.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000372.hdf5",
+    "raw_steps": 616,
+    "frames": 616,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000372.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000374.hdf5",
+    "raw_steps": 529,
+    "frames": 529,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000374.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000375.hdf5",
+    "raw_steps": 716,
+    "frames": 716,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000375.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000376.hdf5",
+    "raw_steps": 331,
+    "frames": 331,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000376.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000377.hdf5",
+    "raw_steps": 508,
+    "frames": 508,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000377.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000378.hdf5",
+    "raw_steps": 456,
+    "frames": 456,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000378.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000379.hdf5",
+    "raw_steps": 619,
+    "frames": 619,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000379.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000380.hdf5",
+    "raw_steps": 381,
+    "frames": 381,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000380.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000382.hdf5",
+    "raw_steps": 501,
+    "frames": 501,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000382.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000383.hdf5",
+    "raw_steps": 447,
+    "frames": 447,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000383.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000384.hdf5",
+    "raw_steps": 706,
+    "frames": 706,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000384.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000385.hdf5",
+    "raw_steps": 563,
+    "frames": 563,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000385.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000387.hdf5",
+    "raw_steps": 453,
+    "frames": 453,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000387.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000388.hdf5",
+    "raw_steps": 374,
+    "frames": 374,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000388.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000389.hdf5",
+    "raw_steps": 592,
+    "frames": 592,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000389.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000390.hdf5",
+    "raw_steps": 505,
+    "frames": 505,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000390.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000391.hdf5",
+    "raw_steps": 337,
+    "frames": 337,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000391.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000392.hdf5",
+    "raw_steps": 352,
+    "frames": 352,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000392.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000393.hdf5",
+    "raw_steps": 298,
+    "frames": 298,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000393.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000395.hdf5",
+    "raw_steps": 579,
+    "frames": 579,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000395.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000396.hdf5",
+    "raw_steps": 624,
+    "frames": 624,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000396.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000398.hdf5",
+    "raw_steps": 384,
+    "frames": 384,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000398.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000399.hdf5",
+    "raw_steps": 321,
+    "frames": 321,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000399.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000400.hdf5",
+    "raw_steps": 423,
+    "frames": 423,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000400.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000401.hdf5",
+    "raw_steps": 562,
+    "frames": 562,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000401.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000402.hdf5",
+    "raw_steps": 451,
+    "frames": 451,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000402.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000403.hdf5",
+    "raw_steps": 617,
+    "frames": 617,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000403.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000404.hdf5",
+    "raw_steps": 476,
+    "frames": 476,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000404.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000405.hdf5",
+    "raw_steps": 369,
+    "frames": 369,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000405.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000406.hdf5",
+    "raw_steps": 393,
+    "frames": 393,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000406.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000407.hdf5",
+    "raw_steps": 368,
+    "frames": 368,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000407.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000408.hdf5",
+    "raw_steps": 681,
+    "frames": 681,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000408.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000410.hdf5",
+    "raw_steps": 541,
+    "frames": 541,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000410.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000411.hdf5",
+    "raw_steps": 437,
+    "frames": 437,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000411.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000412.hdf5",
+    "raw_steps": 421,
+    "frames": 421,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000412.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000414.hdf5",
+    "raw_steps": 443,
+    "frames": 443,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000414.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000415.hdf5",
+    "raw_steps": 562,
+    "frames": 562,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000415.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000416.hdf5",
+    "raw_steps": 507,
+    "frames": 507,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000416.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000417.hdf5",
+    "raw_steps": 635,
+    "frames": 635,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000417.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000418.hdf5",
+    "raw_steps": 610,
+    "frames": 610,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000418.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000419.hdf5",
+    "raw_steps": 290,
+    "frames": 290,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000419.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000420.hdf5",
+    "raw_steps": 487,
+    "frames": 487,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000420.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000423.hdf5",
+    "raw_steps": 1349,
+    "frames": 1349,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000423.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000425.hdf5",
+    "raw_steps": 647,
+    "frames": 647,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000425.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000426.hdf5",
+    "raw_steps": 430,
+    "frames": 430,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000426.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000427.hdf5",
+    "raw_steps": 222,
+    "frames": 222,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000427.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000428.hdf5",
+    "raw_steps": 504,
+    "frames": 504,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000428.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000430.hdf5",
+    "raw_steps": 657,
+    "frames": 657,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000430.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000431.hdf5",
+    "raw_steps": 465,
+    "frames": 465,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000431.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000433.hdf5",
+    "raw_steps": 442,
+    "frames": 442,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000433.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000434.hdf5",
+    "raw_steps": 675,
+    "frames": 675,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000434.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000435.hdf5",
+    "raw_steps": 521,
+    "frames": 521,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000435.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000436.hdf5",
+    "raw_steps": 491,
+    "frames": 491,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000436.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000437.hdf5",
+    "raw_steps": 440,
+    "frames": 440,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000437.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000438.hdf5",
+    "raw_steps": 470,
+    "frames": 470,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000438.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000439.hdf5",
+    "raw_steps": 370,
+    "frames": 370,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000439.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000440.hdf5",
+    "raw_steps": 473,
+    "frames": 473,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000440.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000441.hdf5",
+    "raw_steps": 367,
+    "frames": 367,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000441.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000442.hdf5",
+    "raw_steps": 590,
+    "frames": 590,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000442.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000446.hdf5",
+    "raw_steps": 490,
+    "frames": 490,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000446.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000447.hdf5",
+    "raw_steps": 465,
+    "frames": 465,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000447.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000448.hdf5",
+    "raw_steps": 483,
+    "frames": 483,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000448.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000449.hdf5",
+    "raw_steps": 384,
+    "frames": 384,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000449.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000450.hdf5",
+    "raw_steps": 682,
+    "frames": 682,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000450.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000451.hdf5",
+    "raw_steps": 500,
+    "frames": 500,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000451.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000452.hdf5",
+    "raw_steps": 591,
+    "frames": 591,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000452.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000453.hdf5",
+    "raw_steps": 629,
+    "frames": 629,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000453.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000454.hdf5",
+    "raw_steps": 657,
+    "frames": 657,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000454.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000455.hdf5",
+    "raw_steps": 501,
+    "frames": 501,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000455.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000456.hdf5",
+    "raw_steps": 429,
+    "frames": 429,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000456.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000458.hdf5",
+    "raw_steps": 516,
+    "frames": 516,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000458.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000459.hdf5",
+    "raw_steps": 352,
+    "frames": 352,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000459.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000460.hdf5",
+    "raw_steps": 786,
+    "frames": 786,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000460.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000461.hdf5",
+    "raw_steps": 593,
+    "frames": 593,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000461.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000462.hdf5",
+    "raw_steps": 499,
+    "frames": 499,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000462.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000463.hdf5",
+    "raw_steps": 580,
+    "frames": 580,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000463.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000464.hdf5",
+    "raw_steps": 472,
+    "frames": 472,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000464.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000465.hdf5",
+    "raw_steps": 510,
+    "frames": 510,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000465.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000466.hdf5",
+    "raw_steps": 1058,
+    "frames": 1058,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000466.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000467.hdf5",
+    "raw_steps": 611,
+    "frames": 611,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000467.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000468.hdf5",
+    "raw_steps": 616,
+    "frames": 616,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000468.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000469.hdf5",
+    "raw_steps": 390,
+    "frames": 390,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000469.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000470.hdf5",
+    "raw_steps": 328,
+    "frames": 328,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000470.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000471.hdf5",
+    "raw_steps": 331,
+    "frames": 331,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000471.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000473.hdf5",
+    "raw_steps": 458,
+    "frames": 458,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000473.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000475.hdf5",
+    "raw_steps": 678,
+    "frames": 678,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000475.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000477.hdf5",
+    "raw_steps": 428,
+    "frames": 428,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000477.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000478.hdf5",
+    "raw_steps": 477,
+    "frames": 477,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000478.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000479.hdf5",
+    "raw_steps": 601,
+    "frames": 601,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000479.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000480.hdf5",
+    "raw_steps": 376,
+    "frames": 376,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000480.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000482.hdf5",
+    "raw_steps": 584,
+    "frames": 584,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000482.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000483.hdf5",
+    "raw_steps": 286,
+    "frames": 286,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000483.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000484.hdf5",
+    "raw_steps": 416,
+    "frames": 416,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000484.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000486.hdf5",
+    "raw_steps": 550,
+    "frames": 550,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000486.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000487.hdf5",
+    "raw_steps": 584,
+    "frames": 584,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000487.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000488.hdf5",
+    "raw_steps": 451,
+    "frames": 451,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000488.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000489.hdf5",
+    "raw_steps": 428,
+    "frames": 428,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000489.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000490.hdf5",
+    "raw_steps": 408,
+    "frames": 408,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000490.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000492.hdf5",
+    "raw_steps": 416,
+    "frames": 416,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000492.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000493.hdf5",
+    "raw_steps": 345,
+    "frames": 345,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000493.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000494.hdf5",
+    "raw_steps": 327,
+    "frames": 327,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000494.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000495.hdf5",
+    "raw_steps": 531,
+    "frames": 531,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000495.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000496.hdf5",
+    "raw_steps": 377,
+    "frames": 377,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000496.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000497.hdf5",
+    "raw_steps": 590,
+    "frames": 590,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000497.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000498.hdf5",
+    "raw_steps": 265,
+    "frames": 265,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000498.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000499.hdf5",
+    "raw_steps": 433,
+    "frames": 433,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000499.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000500.hdf5",
+    "raw_steps": 387,
+    "frames": 387,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000500.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000501.hdf5",
+    "raw_steps": 456,
+    "frames": 456,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000501.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000502.hdf5",
+    "raw_steps": 460,
+    "frames": 460,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000502.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000503.hdf5",
+    "raw_steps": 497,
+    "frames": 497,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000503.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000504.hdf5",
+    "raw_steps": 377,
+    "frames": 377,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000504.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000505.hdf5",
+    "raw_steps": 320,
+    "frames": 320,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000505.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000506.hdf5",
+    "raw_steps": 335,
+    "frames": 335,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000506.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000507.hdf5",
+    "raw_steps": 458,
+    "frames": 458,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000507.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000508.hdf5",
+    "raw_steps": 364,
+    "frames": 364,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000508.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000509.hdf5",
+    "raw_steps": 449,
+    "frames": 449,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000509.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000510.hdf5",
+    "raw_steps": 316,
+    "frames": 316,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000510.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000511.hdf5",
+    "raw_steps": 553,
+    "frames": 553,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000511.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000512.hdf5",
+    "raw_steps": 425,
+    "frames": 425,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000512.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000513.hdf5",
+    "raw_steps": 424,
+    "frames": 424,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000513.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000514.hdf5",
+    "raw_steps": 315,
+    "frames": 315,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000514.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000515.hdf5",
+    "raw_steps": 415,
+    "frames": 415,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000515.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000516.hdf5",
+    "raw_steps": 487,
+    "frames": 487,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000516.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000517.hdf5",
+    "raw_steps": 225,
+    "frames": 225,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000517.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000519.hdf5",
+    "raw_steps": 426,
+    "frames": 426,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000519.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000521.hdf5",
+    "raw_steps": 585,
+    "frames": 585,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000521.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000522.hdf5",
+    "raw_steps": 239,
+    "frames": 239,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000522.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000523.hdf5",
+    "raw_steps": 425,
+    "frames": 425,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000523.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000524.hdf5",
+    "raw_steps": 349,
+    "frames": 349,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000524.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000526.hdf5",
+    "raw_steps": 494,
+    "frames": 494,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000526.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000527.hdf5",
+    "raw_steps": 339,
+    "frames": 339,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000527.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000528.hdf5",
+    "raw_steps": 523,
+    "frames": 523,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000528.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000529.hdf5",
+    "raw_steps": 501,
+    "frames": 501,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000529.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000530.hdf5",
+    "raw_steps": 516,
+    "frames": 516,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000530.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000534.hdf5",
+    "raw_steps": 457,
+    "frames": 457,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000534.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000535.hdf5",
+    "raw_steps": 530,
+    "frames": 530,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000535.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000536.hdf5",
+    "raw_steps": 305,
+    "frames": 305,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000536.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000537.hdf5",
+    "raw_steps": 327,
+    "frames": 327,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000537.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000538.hdf5",
+    "raw_steps": 283,
+    "frames": 283,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000538.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000540.hdf5",
+    "raw_steps": 561,
+    "frames": 561,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000540.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000541.hdf5",
+    "raw_steps": 363,
+    "frames": 363,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000541.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000542.hdf5",
+    "raw_steps": 520,
+    "frames": 520,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000542.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000544.hdf5",
+    "raw_steps": 412,
+    "frames": 412,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000544.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000545.hdf5",
+    "raw_steps": 514,
+    "frames": 514,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000545.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000546.hdf5",
+    "raw_steps": 518,
+    "frames": 518,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000546.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000548.hdf5",
+    "raw_steps": 484,
+    "frames": 484,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000548.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000549.hdf5",
+    "raw_steps": 402,
+    "frames": 402,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000549.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000550.hdf5",
+    "raw_steps": 260,
+    "frames": 260,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000550.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000551.hdf5",
+    "raw_steps": 519,
+    "frames": 519,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000551.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000552.hdf5",
+    "raw_steps": 324,
+    "frames": 324,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000552.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000554.hdf5",
+    "raw_steps": 440,
+    "frames": 440,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000554.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000555.hdf5",
+    "raw_steps": 329,
+    "frames": 329,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000555.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000556.hdf5",
+    "raw_steps": 386,
+    "frames": 386,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000556.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000557.hdf5",
+    "raw_steps": 346,
+    "frames": 346,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000557.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000558.hdf5",
+    "raw_steps": 392,
+    "frames": 392,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000558.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000559.hdf5",
+    "raw_steps": 398,
+    "frames": 398,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000559.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000560.hdf5",
+    "raw_steps": 349,
+    "frames": 349,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000560.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000561.hdf5",
+    "raw_steps": 602,
+    "frames": 602,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000561.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000562.hdf5",
+    "raw_steps": 339,
+    "frames": 339,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000562.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000563.hdf5",
+    "raw_steps": 560,
+    "frames": 560,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000563.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000565.hdf5",
+    "raw_steps": 456,
+    "frames": 456,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000565.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000566.hdf5",
+    "raw_steps": 493,
+    "frames": 493,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000566.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000567.hdf5",
+    "raw_steps": 587,
+    "frames": 587,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000567.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000569.hdf5",
+    "raw_steps": 716,
+    "frames": 716,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000569.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000570.hdf5",
+    "raw_steps": 758,
+    "frames": 758,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000570.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000571.hdf5",
+    "raw_steps": 631,
+    "frames": 631,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000571.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000572.hdf5",
+    "raw_steps": 602,
+    "frames": 602,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000572.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000573.hdf5",
+    "raw_steps": 733,
+    "frames": 733,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000573.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000574.hdf5",
+    "raw_steps": 454,
+    "frames": 454,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000574.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000575.hdf5",
+    "raw_steps": 409,
+    "frames": 409,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000575.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000576.hdf5",
+    "raw_steps": 510,
+    "frames": 510,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000576.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000577.hdf5",
+    "raw_steps": 558,
+    "frames": 558,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000577.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000579.hdf5",
+    "raw_steps": 608,
+    "frames": 608,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000579.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000580.hdf5",
+    "raw_steps": 394,
+    "frames": 394,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000580.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000581.hdf5",
+    "raw_steps": 529,
+    "frames": 529,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000581.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000582.hdf5",
+    "raw_steps": 426,
+    "frames": 426,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000582.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000583.hdf5",
+    "raw_steps": 763,
+    "frames": 763,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000583.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000584.hdf5",
+    "raw_steps": 463,
+    "frames": 463,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000584.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000585.hdf5",
+    "raw_steps": 392,
+    "frames": 392,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000585.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000586.hdf5",
+    "raw_steps": 847,
+    "frames": 847,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000586.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000587.hdf5",
+    "raw_steps": 513,
+    "frames": 513,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000587.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000588.hdf5",
+    "raw_steps": 618,
+    "frames": 618,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000588.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000589.hdf5",
+    "raw_steps": 544,
+    "frames": 544,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000589.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000590.hdf5",
+    "raw_steps": 961,
+    "frames": 961,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000590.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000591.hdf5",
+    "raw_steps": 406,
+    "frames": 406,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000591.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000592.hdf5",
+    "raw_steps": 418,
+    "frames": 418,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000592.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000593.hdf5",
+    "raw_steps": 489,
+    "frames": 489,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000593.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000594.hdf5",
+    "raw_steps": 536,
+    "frames": 536,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000594.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000596.hdf5",
+    "raw_steps": 590,
+    "frames": 590,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000596.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000597.hdf5",
+    "raw_steps": 517,
+    "frames": 517,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000597.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000598.hdf5",
+    "raw_steps": 485,
+    "frames": 485,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000598.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000600.hdf5",
+    "raw_steps": 492,
+    "frames": 492,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000600.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000601.hdf5",
+    "raw_steps": 498,
+    "frames": 498,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000601.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000602.hdf5",
+    "raw_steps": 738,
+    "frames": 738,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000602.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000603.hdf5",
+    "raw_steps": 404,
+    "frames": 404,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000603.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000604.hdf5",
+    "raw_steps": 353,
+    "frames": 353,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000604.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000605.hdf5",
+    "raw_steps": 405,
+    "frames": 405,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000605.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000606.hdf5",
+    "raw_steps": 436,
+    "frames": 436,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000606.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000607.hdf5",
+    "raw_steps": 732,
+    "frames": 732,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000607.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000608.hdf5",
+    "raw_steps": 486,
+    "frames": 486,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000608.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000609.hdf5",
+    "raw_steps": 497,
+    "frames": 497,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000609.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000610.hdf5",
+    "raw_steps": 390,
+    "frames": 390,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000610.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000611.hdf5",
+    "raw_steps": 621,
+    "frames": 621,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000611.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000612.hdf5",
+    "raw_steps": 466,
+    "frames": 466,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000612.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000613.hdf5",
+    "raw_steps": 486,
+    "frames": 486,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000613.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000614.hdf5",
+    "raw_steps": 516,
+    "frames": 516,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000614.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000615.hdf5",
+    "raw_steps": 625,
+    "frames": 625,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000615.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000616.hdf5",
+    "raw_steps": 490,
+    "frames": 490,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000616.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000617.hdf5",
+    "raw_steps": 392,
+    "frames": 392,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000617.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000618.hdf5",
+    "raw_steps": 576,
+    "frames": 576,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000618.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000619.hdf5",
+    "raw_steps": 419,
+    "frames": 419,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000619.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000620.hdf5",
+    "raw_steps": 367,
+    "frames": 367,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000620.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000621.hdf5",
+    "raw_steps": 571,
+    "frames": 571,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000621.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000622.hdf5",
+    "raw_steps": 283,
+    "frames": 283,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000622.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000623.hdf5",
+    "raw_steps": 365,
+    "frames": 365,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000623.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000624.hdf5",
+    "raw_steps": 486,
+    "frames": 486,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000624.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000625.hdf5",
+    "raw_steps": 345,
+    "frames": 345,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000625.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000626.hdf5",
+    "raw_steps": 377,
+    "frames": 377,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000626.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000628.hdf5",
+    "raw_steps": 683,
+    "frames": 683,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000628.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000629.hdf5",
+    "raw_steps": 446,
+    "frames": 446,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000629.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000630.hdf5",
+    "raw_steps": 992,
+    "frames": 992,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000630.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000632.hdf5",
+    "raw_steps": 364,
+    "frames": 364,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000632.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000633.hdf5",
+    "raw_steps": 338,
+    "frames": 338,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000633.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000634.hdf5",
+    "raw_steps": 304,
+    "frames": 304,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000634.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000635.hdf5",
+    "raw_steps": 484,
+    "frames": 484,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000635.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000636.hdf5",
+    "raw_steps": 781,
+    "frames": 781,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000636.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000638.hdf5",
+    "raw_steps": 458,
+    "frames": 458,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000638.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000639.hdf5",
+    "raw_steps": 478,
+    "frames": 478,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000639.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000640.hdf5",
+    "raw_steps": 649,
+    "frames": 649,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000640.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000641.hdf5",
+    "raw_steps": 298,
+    "frames": 298,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000641.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000643.hdf5",
+    "raw_steps": 396,
+    "frames": 396,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000643.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000644.hdf5",
+    "raw_steps": 541,
+    "frames": 541,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000644.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000645.hdf5",
+    "raw_steps": 387,
+    "frames": 387,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000645.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000647.hdf5",
+    "raw_steps": 308,
+    "frames": 308,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000647.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000648.hdf5",
+    "raw_steps": 347,
+    "frames": 347,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000648.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000650.hdf5",
+    "raw_steps": 275,
+    "frames": 275,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000650.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000652.hdf5",
+    "raw_steps": 329,
+    "frames": 329,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000652.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000653.hdf5",
+    "raw_steps": 474,
+    "frames": 474,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000653.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000655.hdf5",
+    "raw_steps": 806,
+    "frames": 806,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000655.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000656.hdf5",
+    "raw_steps": 548,
+    "frames": 548,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000656.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000657.hdf5",
+    "raw_steps": 405,
+    "frames": 405,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000657.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000658.hdf5",
+    "raw_steps": 410,
+    "frames": 410,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000658.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000659.hdf5",
+    "raw_steps": 528,
+    "frames": 528,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000659.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000660.hdf5",
+    "raw_steps": 329,
+    "frames": 329,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000660.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000661.hdf5",
+    "raw_steps": 401,
+    "frames": 401,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000661.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000662.hdf5",
+    "raw_steps": 417,
+    "frames": 417,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000662.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000663.hdf5",
+    "raw_steps": 412,
+    "frames": 412,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000663.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000664.hdf5",
+    "raw_steps": 347,
+    "frames": 347,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000664.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000665.hdf5",
+    "raw_steps": 262,
+    "frames": 262,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000665.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000666.hdf5",
+    "raw_steps": 451,
+    "frames": 451,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000666.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000667.hdf5",
+    "raw_steps": 719,
+    "frames": 719,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000667.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000668.hdf5",
+    "raw_steps": 385,
+    "frames": 385,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000668.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000669.hdf5",
+    "raw_steps": 494,
+    "frames": 494,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000669.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000670.hdf5",
+    "raw_steps": 459,
+    "frames": 459,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000670.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000671.hdf5",
+    "raw_steps": 491,
+    "frames": 491,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000671.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000672.hdf5",
+    "raw_steps": 744,
+    "frames": 744,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000672.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000673.hdf5",
+    "raw_steps": 424,
+    "frames": 424,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000673.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000674.hdf5",
+    "raw_steps": 566,
+    "frames": 566,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000674.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000675.hdf5",
+    "raw_steps": 657,
+    "frames": 657,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000675.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000676.hdf5",
+    "raw_steps": 341,
+    "frames": 341,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000676.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000677.hdf5",
+    "raw_steps": 449,
+    "frames": 449,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000677.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000678.hdf5",
+    "raw_steps": 469,
+    "frames": 469,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000678.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000680.hdf5",
+    "raw_steps": 475,
+    "frames": 475,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000680.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000681.hdf5",
+    "raw_steps": 470,
+    "frames": 470,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000681.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000682.hdf5",
+    "raw_steps": 350,
+    "frames": 350,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000682.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000683.hdf5",
+    "raw_steps": 441,
+    "frames": 441,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000683.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000684.hdf5",
+    "raw_steps": 293,
+    "frames": 293,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000684.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000686.hdf5",
+    "raw_steps": 393,
+    "frames": 393,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000686.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000688.hdf5",
+    "raw_steps": 415,
+    "frames": 415,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000688.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000689.hdf5",
+    "raw_steps": 529,
+    "frames": 529,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000689.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000690.hdf5",
+    "raw_steps": 521,
+    "frames": 521,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000690.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000691.hdf5",
+    "raw_steps": 415,
+    "frames": 415,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000691.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000692.hdf5",
+    "raw_steps": 562,
+    "frames": 562,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000692.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000695.hdf5",
+    "raw_steps": 409,
+    "frames": 409,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000695.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000696.hdf5",
+    "raw_steps": 404,
+    "frames": 404,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000696.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000697.hdf5",
+    "raw_steps": 447,
+    "frames": 447,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000697.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000698.hdf5",
+    "raw_steps": 358,
+    "frames": 358,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000698.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000699.hdf5",
+    "raw_steps": 327,
+    "frames": 327,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000699.hdf5"
+  },
+  {
+    "raw_dir": "new_recordings",
+    "file": "episode_000700.hdf5",
+    "raw_steps": 522,
+    "frames": 522,
+    "generation_method": "human_teleop_verified",
+    "raw_path": "data/new_recordings/episode_000700.hdf5"
+  }
+]

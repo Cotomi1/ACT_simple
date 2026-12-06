@@ -4,3 +4,6 @@
 "/Push T/data/**/*.parquet" filter=lfs diff=lfs merge=lfs -text
 "/Push T/data/**/*.hdf5" filter=lfs diff=lfs merge=lfs -text
 "/Push T/Panda-MuJoCo-PushT/examples/episode_000000.hdf5" filter=lfs diff=lfs merge=lfs -text
+"/Push T/human_only_546/**/*.parquet" filter=lfs diff=lfs merge=lfs -text
+"/Push T/human_only_546/**/*.hdf5" filter=lfs diff=lfs merge=lfs -text
+"/Push T/human_only_546/**/*.safetensors" filter=lfs diff=lfs merge=lfs -text

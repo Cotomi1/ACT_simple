@@ -1,0 +1,1 @@
+fb0697391683d0aaa267a187bfdca3d6c99c532c2994a18b9eb38823b1d00483  checkpoints/round1_c60_kl10_60k/checkpoints/060000/pretrained_model/model.safetensors

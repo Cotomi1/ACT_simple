@@ -1,0 +1,125 @@
+{
+  "all": {
+    "episodes": 546,
+    "frames": 279134,
+    "mean_ep_frames": 511.2,
+    "median_ep_frames": 486.5,
+    "p10_ep_frames": 344.0,
+    "p90_ep_frames": 715.0,
+    "mean_ep_seconds": 10.22,
+    "lead_pause_frames": 1060,
+    "lead_pause_pct": 0.38,
+    "lead_ge_1s_eps": 0,
+    "max_lead_s": 0.04,
+    "trail_hold_frames": 10802,
+    "trail_hold_pct": 3.87,
+    "mid_pause_ge_0.10s_runs_frames_pct": [
+      2621,
+      28040,
+      10.05
+    ],
+    "mid_pause_ge_0.20s_runs_frames_pct": [
+      1201,
+      18578,
+      6.66
+    ],
+    "mid_pause_ge_0.30s_runs_frames_pct": [
+      483,
+      10187,
+      3.65
+    ],
+    "mid_pause_ge_0.50s_runs_frames_pct": [
+      93,
+      3131,
+      1.12
+    ],
+    "mid_pause_ge_1.00s_runs_frames_pct": [
+      5,
+      293,
+      0.1
+    ],
+    "median_step_action_delta_mm": 2.423
+  },
+  "prev_291": {
+    "episodes": 291,
+    "frames": 156730,
+    "mean_ep_frames": 538.6,
+    "median_ep_frames": 515.0,
+    "p10_ep_frames": 352.0,
+    "p90_ep_frames": 749.0,
+    "mean_ep_seconds": 10.77,
+    "lead_pause_frames": 567,
+    "lead_pause_pct": 0.36,
+    "lead_ge_1s_eps": 0,
+    "max_lead_s": 0.04,
+    "trail_hold_frames": 5633,
+    "trail_hold_pct": 3.59,
+    "mid_pause_ge_0.10s_runs_frames_pct": [
+      1508,
+      15847,
+      10.11
+    ],
+    "mid_pause_ge_0.20s_runs_frames_pct": [
+      659,
+      10213,
+      6.52
+    ],
+    "mid_pause_ge_0.30s_runs_frames_pct": [
+      263,
+      5593,
+      3.57
+    ],
+    "mid_pause_ge_0.50s_runs_frames_pct": [
+      51,
+      1745,
+      1.11
+    ],
+    "mid_pause_ge_1.00s_runs_frames_pct": [
+      2,
+      101,
+      0.06
+    ],
+    "median_step_action_delta_mm": 2.284
+  },
+  "new_batch4": {
+    "episodes": 255,
+    "frames": 122404,
+    "mean_ep_frames": 480.0,
+    "median_ep_frames": 460.0,
+    "p10_ep_frames": 329.0,
+    "p90_ep_frames": 642.2,
+    "mean_ep_seconds": 9.6,
+    "lead_pause_frames": 493,
+    "lead_pause_pct": 0.4,
+    "lead_ge_1s_eps": 0,
+    "max_lead_s": 0.04,
+    "trail_hold_frames": 5169,
+    "trail_hold_pct": 4.22,
+    "mid_pause_ge_0.10s_runs_frames_pct": [
+      1113,
+      12193,
+      9.96
+    ],
+    "mid_pause_ge_0.20s_runs_frames_pct": [
+      542,
+      8365,
+      6.83
+    ],
+    "mid_pause_ge_0.30s_runs_frames_pct": [
+      220,
+      4594,
+      3.75
+    ],
+    "mid_pause_ge_0.50s_runs_frames_pct": [
+      42,
+      1386,
+      1.13
+    ],
+    "mid_pause_ge_1.00s_runs_frames_pct": [
+      3,
+      192,
+      0.16
+    ],
+    "median_step_action_delta_mm": 2.423
+  }
+}
