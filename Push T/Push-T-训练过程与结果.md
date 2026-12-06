@@ -354,6 +354,26 @@ python "Push T/scripts/evaluate.py" @common --action-steps 35 --chunk-ensemble-c
 
 [组合汇总](eval_results/external522_execution_window_sweep_3401_3460/summary.csv) · [逐种子结果](eval_results/external522_execution_window_sweep_3401_3460/results_by_seed.csv) · [配置和哈希](eval_results/external522_execution_window_sweep_3401_3460/manifest.json)
 
+## 人工与外部混合数据 B 组 · 累计 60k 至 100k
+
+B 组复用 522 条外部示范与 546 条已通过物理复放验收的人工示范，共 1,068 条、586,916 帧。合并沿用两套发布版 Parquet 的 RGB、状态和动作，重排回合和全局帧索引。起点是原纯人工 60k，先用新 AdamW 进行 10,000 步混合训练，再从保存的优化器和 RNG 状态续训 30,000 步。累计 80k／90k／100k 分别对应混合更新 20k／30k／40k。保持 batch 32、训练种子 1001、学习率 3e-6、KL 10 和 dropout 0.1。
+
+RTX 5090 D v2 上，首轮 10k 命令用时 5.50 分钟，追加 30k 用时 16.21 分钟。续训的单步取数和模型更新耗时中位数分别为 7 ms 和 25 ms，采样期间整卡平均利用率约 50%。
+
+用同一批 50 个随机布局比较五份权重。固定 50 Hz、预测 60 步、执行 40 步、5 步余弦交接。每局最多 40 秒，覆盖率达到 90% 并保持 0.5 秒计成功。60k 为冻结的纯人工起点，60k 与 70k 结果沿用上一次同机测试。
+
+| 累计步数 | 混合更新 | 成功数 | 平均最终覆盖率 | 平均峰值覆盖率 | 相对原 60k 救回／丢失 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 60k | 0k | 40/50（80%） | 81.8% | 85.6% | 0／0 |
+| 70k | 10k | 41/50（82%） | 80.9% | 83.7% | 8／7 |
+| 80k | 20k | 41/50（82%） | 83.9% | 86.3% | 8／7 |
+| 90k | 30k | 44/50（88%） | 85.7% | 86.3% | 8／4 |
+| 100k | 40k | 42/50（84%） | 86.4% | 87.1% | 9／7 |
+
+这批布局上，混合组中成功数优先、平均最终覆盖率次之的配置是累计 90k。这批种子已用于检查点比较，后续选定模型后的独立验证应另用种子。本轮尚无同预算的纯人工 A 组结果。
+
+[评估汇总](eval_results/human546_external522_B_random50_20261207/summary.csv) · [250 局逐种子记录](eval_results/human546_external522_B_random50_20261207/results_by_seed.csv) · [训练计时和 loss](eval_results/human546_external522_B_random50_20261207/training_metrics.csv) · [配置及权重哈希](eval_results/human546_external522_B_random50_20261207/manifest.json)
+
 ## 复现与本机产物索引
 
 环境配置见 [训练说明](PUSH%20T如何训练的.md)。以下命令从仓库根目录运行，记录历史的 60k → 100k 续训。复跑需要本机 60k checkpoint、清洗集，以及支持 `--resume`、`--save-freq`、`--fast-data` 的实验版 `train.py`。公开版已支持续训和保存频率。本机版本的 `--fast-data` 提供了这两次续训使用的快速取数路径。
