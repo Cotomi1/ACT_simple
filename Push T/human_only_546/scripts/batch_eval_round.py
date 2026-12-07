@@ -149,15 +149,28 @@ def main():
     all_recs = []
     screen_recs = []
     for step, ckpt_dir in sel_ckpts:
-        r = eval_one(args.round_name, run_dir, step, ckpt_dir, primary_exec, 0, "linear", args.batch_size, ds_info)
-        screen_recs.append(r)
-        all_recs.append(r)
+        r_hard = eval_one(args.round_name, run_dir, step, ckpt_dir, primary_exec, 0, "linear", args.batch_size, ds_info)
+        screen_recs.append(r_hard)
+        all_recs.append(r_hard)
+        if chunk_size >= primary_exec + 5:
+            r_cos = eval_one(args.round_name, run_dir, step, ckpt_dir, primary_exec, 5, "cosine", args.batch_size, ds_info)
+            screen_recs.append(r_cos)
+            all_recs.append(r_cos)
 
-    top2 = sorted(
+    # Pick top-2 distinct checkpoint steps
+    seen_steps: set[int] = set()
+    top2 = []
+    for rec in sorted(
         screen_recs,
         key=lambda r: (int(r["wins"]), float(r["mean_final_cov_pct"]), float(r["mean_peak_cov_pct"])),
         reverse=True,
-    )[:2]
+    ):
+        st = int(rec["checkpoint_step"])
+        if st not in seen_steps:
+            seen_steps.add(st)
+            top2.append(rec)
+        if len(top2) == 2:
+            break
 
     # Standard required comparisons on top-2 checkpoints: exec35_hard & exec35_cosine5 ( plus exec40_hard if primary != 40 )
     for idx, top in enumerate(top2):
@@ -192,10 +205,10 @@ def main():
                 all_recs.append(
                     eval_one(args.round_name, run_dir, best_step, best_ckpt, a_step, 0, "linear", args.batch_size, ds_info)
                 )
-        # Also test cosine5 blend on exec40 if chunk_size >= 45
-        if chunk_size >= 45:
+        # Also test cosine5 blend on exec50 if chunk_size >= 55
+        if chunk_size >= 55:
             all_recs.append(
-                eval_one(args.round_name, run_dir, best_step, best_ckpt, 40, 5, "cosine", args.batch_size, ds_info)
+                eval_one(args.round_name, run_dir, best_step, best_ckpt, 50, 5, "cosine", args.batch_size, ds_info)
             )
 
     overall_best = max(
