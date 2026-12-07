@@ -1,0 +1,33 @@
+{
+  "sha256": {
+    "recommended": "b59fbf3f170f036900e9df715467c82a061f5c602482cbd650ebba50152bab6a",
+    "shared": "2ae5b521b0b686c333e79788a8d70c7d244f2479373778d08589c7d11e4bb445",
+    "act_config": "d8f5f3d5fc54aa8ee79e34c25e619ca4c86e4ac9a2f087989a70267c5d66e93a"
+  },
+  "recommended_weights": "/mnt/d/\u673a\u5668\u5b66\u4e60/Final_PJ_Lift/model.safetensors",
+  "control_hz": 20,
+  "network_chunk": 100,
+  "kept_steps": 20,
+  "overlap_stride": 10,
+  "ensemble_coeff": 0.01,
+  "oldest_weight_first": true,
+  "episode_limit": 200,
+  "hold_steps": 10,
+  "episodes_per_seed": 25,
+  "seed_splits": {
+    "normal": [
+      9001,
+      9002,
+      9003,
+      9004
+    ],
+    "wide": [
+      9101,
+      9102,
+      9103,
+      9104
+    ]
+  },
+  "historical_results": "/mnt/d/\u673a\u5668\u5b66\u4e60/Final_PJ_Lift/residual_asymmetric_v2_results",
+  "workers": 5
+}

@@ -33,6 +33,16 @@ python infer.py --device cpu
 
 要推理自己的模型，给 `infer.py` 传入对应的 `pretrained_model/` 目录。
 
+### 推理最终推荐权重
+
+`infer.py` 也可以直接加载单个 `model.safetensors`。如果权重旁没有 `config.json`，默认用共享 10k ACT 的配置模板做严格加载。权重自带归一化统计。可以用 `--config` 指定随模型提供的配置文件。
+
+```powershell
+python infer.py "D:/机器学习/Final_PJ_Lift/model.safetensors" --device cuda --overlap-ensemble
+```
+
+`--overlap-ensemble` 沿用 Lift 的时序集成实验。控制频率为 20 Hz，每次保留网络输出的前 20 个动作，每 10 步采集新观测。重叠区按同一执行步对齐，使用指数系数 0.01 加权，旧预测权重约为 50.25%，新预测约为 49.75%。
+
 ### 续训本地 checkpoint
 
 完整续训需要保留同一编号目录下的 `pretrained_model/` 和 `training_state/`。`--resume` 恢复权重、优化器、随机数状态和已完成步数；有学习率调度器时也会恢复它的状态。以下命令从第 10,000 步继续到第 15,000 步，实际再更新 5,000 次：

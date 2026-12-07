@@ -14,6 +14,7 @@ sys.path.insert(0, str(LIFT))
 
 from environment import CAMERAS, IMAGE_SIZE, controller_action, make_lift, policy_observation
 from infer import DEFAULT_CHECKPOINT, load_policy
+from temporal_ensemble import observation_due
 
 
 HOLD_STEPS = 10  # 0.5 seconds at 20 Hz.
@@ -124,7 +125,7 @@ def run_policy(env, policy, obs, observe=None):
     with torch.inference_mode():
         for step in range(1, EPISODE_LIMIT + 1):
             batch = {}
-            if not policy._action_queue:
+            if observation_due(policy):
                 for key, value in capture(env, obs).items():
                     value = torch.from_numpy(value)
                     if key.startswith("observation.images."):

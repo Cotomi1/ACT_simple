@@ -63,9 +63,28 @@
 
 ---
 
+### 4. 队友最终推荐权重接入与 20/10 指数融合 2×2 对照
+- 详细报告：[4_teammate_final_recommended/README.md](results_archive/4_teammate_final_recommended/README.md)
+- 归档数据：[comparison.json](results_archive/4_teammate_final_recommended/comparison.json) · [protocol.json](results_archive/4_teammate_final_recommended/protocol.json) · [integration_check.log](results_archive/4_teammate_final_recommended/integration_check.log)
+- 推理入口已整合：`Lift/temporal_ensemble.py` 与 `Lift/infer.py --overlap-ensemble`（20 Hz、网络输出 100 步截留前 20 步、每 10 步重观测、指数衰减系数 0.01 重叠融合）。
+- 复用 B2 的普通、扩大摆位各 100 个锁定初态（逐局核对初态哈希），表中每格依次为**首次抬起 / 持续抬起 0.5 秒 / 持续抬起用时中位数**：
+
+| 模型与执行方式 | 普通摆位 (100 局) | 扩大摆位 (100 局) |
+|---|---:|---:|
+| **队友推荐权重 + 20/10 指数融合** | **100 / 100 / 50 步** | **89 / 89 / 54 步** |
+| 队友推荐权重 + 20 步直执行 | 99 / 99 / 50 步 | 84 / 81 / 54 步 |
+| 共享 10k + 20/10 指数融合 | 100 / 100 / 54 步 | 91 / 89 / 57 步 |
+| 共享 10k + 20 步直执行 | 99 / 99 / 53 步 | 89 / 88 / 57 步 |
+| B2 纯视觉残差（20 步直执行） | 98 / 98 / 52 步 | **93 / 91 / 56 步** |
+
+> 关键发现：① 同一队友权重下，20/10 指数融合将扩大摆位持续抬起从 **81% 提升至 89%（+8%，救 10 丢 2）** 且零降速代价；② 同样套用 20/10 指数融合时，队友权重与共享 10k 成功率持平（100% / 89%），但队友权重整体快 **4 步（0.20 秒）**；③ 未叠加指数融合的 B2 残差方案在同一外圈测试集上达 **91/100（首次抬起 93/100）**，体现推理融合与训练/残差改进的互补性。
+
+---
+
 ## 三、目录与脚本索引
 
 - **数据增强相关**：`correction.py`、`diagnose_correction.py`、`render_correction_cases.py`、`calibrate_correction.py`、`correction_v2.py`、`augment_data.py`、`summarize_correction.py`、`summarize_collection_v2.py`
 - **残差强化学习相关**：`residual_lift.py`、`asymmetric_residual_lift.py`、`asymmetric_residual_b2.py`、`evaluate_asymmetric_b2.py`、`select_residual.py`
 - **双视角动态门控相关**：`dynamic_view_act.py`、`evaluate_dynamic_view_act.py`、`run_dynamic_view_study.py`、`report_dynamic_view_study.py`
+- **队友推荐权重与指数融合接入**：`Lift/temporal_ensemble.py`、`Lift/infer.py`（`--overlap-ensemble`）、`evaluate_final_lift.py`
 - **协议快照**：`*_protocol.json`
