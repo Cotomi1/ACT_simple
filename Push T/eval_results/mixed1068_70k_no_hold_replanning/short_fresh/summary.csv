@@ -1,0 +1,4 @@
+mode,successes,episodes,baseline_successes,rescued,lost,exact_mcnemar_p,within_40s,mean_final_coverage,mean_peak_coverage,videos_seeds,goal_holds,drop_replans,reached_90,jitter_replans,affected_episodes,outcome_changes_without_trigger
+hard,89,100,89,,,1.0,88,0.8928399602392728,0.9016210445374074,,0,0,89,0,0,
+jitter90_exec10,89,100,89,3426144 3567777 3607767,3024491 3053763 3609241,1.0,85,0.8975493107536346,0.9012529471720963,,0,0,90,204,42,
+jitter60_exec10,89,100,89,3426144 3516358 3567777,3053763 3132808 3609241,1.0,84,0.8885189949787429,0.8988993363576071,,0,0,90,187,43,

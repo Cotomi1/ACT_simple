@@ -1,0 +1,34 @@
+[
+  {
+    "seed": 1528022,
+    "mode": "stock90x40",
+    "success": true,
+    "peak": 0.9132112019211875,
+    "final": 0.9132112019211875,
+    "end_seconds": 38.94
+  },
+  {
+    "seed": 1528022,
+    "mode": "adaptive_trigger_disabled",
+    "success": false,
+    "peak": 0.5273199994742116,
+    "final": 0.0,
+    "end_seconds": 80.0
+  },
+  {
+    "seed": 1590580,
+    "mode": "stock90x40",
+    "success": false,
+    "peak": 0.8543412256168393,
+    "final": 0.8351840496429171,
+    "end_seconds": 80.0
+  },
+  {
+    "seed": 1590580,
+    "mode": "adaptive_trigger_disabled",
+    "success": false,
+    "peak": 0.8543412256168393,
+    "final": 0.8351840496429171,
+    "end_seconds": 80.0
+  }
+]

@@ -1,0 +1,2 @@
+mode,successes,episodes,baseline_successes,rescued,lost,exact_mcnemar_p,within_40s,mean_final_coverage,mean_peak_coverage,videos_seeds,goal_holds,drop_replans,reached_90,jitter_replans,affected_episodes,outcome_changes_without_trigger
+jitter60_exec10,89,100,89,1087317 1491429,1853982 1898190,1.0,87,0.86647220284894,0.8840133113197829,1528022:False 1966358:False,0,0,90,197,41,
