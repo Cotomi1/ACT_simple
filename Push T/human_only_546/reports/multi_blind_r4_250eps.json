@@ -1,0 +1,120 @@
+{
+  "model": "round4_c90_kl2_nopause_70k @ 070000 (exec60_hard)",
+  "n_blocks": 5,
+  "total_episodes": 250,
+  "total_wins": 209,
+  "pooled_success_rate_pct": 83.6,
+  "pooled_wilson_95_ci_pct": [
+    78.51,
+    87.67
+  ],
+  "block_rate_mean_pct": 83.6,
+  "block_rate_std_pct": 7.92,
+  "block_rate_min_max_pct": [
+    76.0,
+    96.0
+  ],
+  "pooled_mean_peak_cov_pct": 87.11,
+  "pooled_mean_final_cov_pct": 83.9,
+  "init_yaw_ge_90deg": "98/117 (83.8%)",
+  "init_yaw_lt_90deg": "111/133 (83.5%)",
+  "pooled_failure_sub_modes": {
+    "policy_stalled_hesitation": 8,
+    "pushed_away_after_partial_align": 8,
+    "failed_outer_yaw_alignment": 7,
+    "mid_push_stalled_far_from_goal": 5,
+    "near_goal_coupled_pose_residual": 5,
+    "overshoot_pushed_off_goal": 3,
+    "goal_reached_insufficient_hold_time": 2,
+    "near_goal_yaw_misaligned": 2,
+    "near_goal_translation_shortfall": 1
+  },
+  "blocks": [
+    {
+      "seeds": "3801-3850",
+      "wins": 48,
+      "total": 50,
+      "rate_pct": 96.0,
+      "wilson_lo_pct": 86.5,
+      "wilson_hi_pct": 98.9,
+      "mean_peak_cov_pct": 92.17,
+      "mean_final_cov_pct": 91.14,
+      "failure_sub_modes": {
+        "near_goal_translation_shortfall": 1,
+        "policy_stalled_hesitation": 1
+      }
+    },
+    {
+      "seeds": "3901-3950",
+      "wins": 43,
+      "total": 50,
+      "rate_pct": 86.0,
+      "wilson_lo_pct": 73.8,
+      "wilson_hi_pct": 93.0,
+      "mean_peak_cov_pct": 88.61,
+      "mean_final_cov_pct": 86.24,
+      "failure_sub_modes": {
+        "policy_stalled_hesitation": 2,
+        "goal_reached_insufficient_hold_time": 1,
+        "overshoot_pushed_off_goal": 1,
+        "failed_outer_yaw_alignment": 1,
+        "pushed_away_after_partial_align": 1,
+        "mid_push_stalled_far_from_goal": 1
+      }
+    },
+    {
+      "seeds": "4001-4050",
+      "wins": 39,
+      "total": 50,
+      "rate_pct": 78.0,
+      "wilson_lo_pct": 64.8,
+      "wilson_hi_pct": 87.2,
+      "mean_peak_cov_pct": 86.59,
+      "mean_final_cov_pct": 82.73,
+      "failure_sub_modes": {
+        "pushed_away_after_partial_align": 3,
+        "policy_stalled_hesitation": 2,
+        "near_goal_yaw_misaligned": 2,
+        "near_goal_coupled_pose_residual": 1,
+        "overshoot_pushed_off_goal": 1,
+        "mid_push_stalled_far_from_goal": 1,
+        "failed_outer_yaw_alignment": 1
+      }
+    },
+    {
+      "seeds": "4101-4150",
+      "wins": 41,
+      "total": 50,
+      "rate_pct": 82.0,
+      "wilson_lo_pct": 69.2,
+      "wilson_hi_pct": 90.2,
+      "mean_peak_cov_pct": 83.41,
+      "mean_final_cov_pct": 78.24,
+      "failure_sub_modes": {
+        "pushed_away_after_partial_align": 4,
+        "failed_outer_yaw_alignment": 2,
+        "mid_push_stalled_far_from_goal": 1,
+        "near_goal_coupled_pose_residual": 1,
+        "policy_stalled_hesitation": 1
+      }
+    },
+    {
+      "seeds": "4201-4250",
+      "wins": 38,
+      "total": 50,
+      "rate_pct": 76.0,
+      "wilson_lo_pct": 62.6,
+      "wilson_hi_pct": 85.7,
+      "mean_peak_cov_pct": 84.77,
+      "mean_final_cov_pct": 81.17,
+      "failure_sub_modes": {
+        "near_goal_coupled_pose_residual": 3,
+        "failed_outer_yaw_alignment": 3,
+        "mid_push_stalled_far_from_goal": 2,
+        "policy_stalled_hesitation": 2,
+        "overshoot_pushed_off_goal": 1,
+        "goal_reached_insufficient_hold_time": 1
+      }
+    }
+  ]
+}
