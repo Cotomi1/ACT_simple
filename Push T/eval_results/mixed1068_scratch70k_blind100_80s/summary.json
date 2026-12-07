@@ -1,0 +1,17 @@
+{
+  "wins_40s": 87,
+  "wins_80s": 89,
+  "episodes": 100,
+  "success_rate": 0.89,
+  "wilson_95": [
+    0.8136853697209698,
+    0.9374586804477487
+  ],
+  "mean_final_coverage": 0.867951044600636,
+  "mean_peak_coverage": 0.8822914165223581,
+  "late_success_seeds": [
+    1273644,
+    1853982
+  ],
+  "elapsed_seconds": 139.8
+}

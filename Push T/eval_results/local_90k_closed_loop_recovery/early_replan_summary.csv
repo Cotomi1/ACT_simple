@@ -1,0 +1,3 @@
+mode,successes,episodes,gained_vs_hard,lost_vs_hard,paired_mcnemar_exact,mean_final_coverage,mean_first8s_stall_s,mean_first8s_approach_stall_s,mean_first8s_contact_stall_s,median_total_stall_s,mean_planning_hz,triggered_episodes,early_replans,exact_prefix_episodes,exact_prefix_successes
+hard,53,100,0,0,,0.5719234307532,0.7108,0.18280000000000002,0.528,1.44,1.2582577263453447,0,0,98,51
+early,53,100,12,12,1.0,0.6208204116876102,0.9774,0.46699999999999997,0.5104,1.7,2.096138428647782,99,1771,98,52

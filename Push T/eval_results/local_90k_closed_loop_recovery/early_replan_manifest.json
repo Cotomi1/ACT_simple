@@ -1,0 +1,43 @@
+{
+  "checkpoint_sha256": "943bc417519ba18beb1ba084462446500f8c2852ff71cbc8e98e157be95b497f",
+  "scene_sha256": "de5aa495cd7d487271011ac7a054ea1768bf82a8f2fa2c97093e2f0380fc42fa",
+  "prediction_steps": 80,
+  "execution_steps": 40,
+  "fps": 50,
+  "seed_ranges": [
+    [
+      3501,
+      3534
+    ],
+    [
+      3535,
+      3567
+    ],
+    [
+      3568,
+      3600
+    ]
+  ],
+  "reused_hard": true,
+  "optimizer_updates": 0,
+  "max_episode_seconds": 40,
+  "goal_coverage": 0.9,
+  "goal_hold_seconds": 0.5,
+  "tested": {
+    "stall_window_s": 0.4,
+    "near_tip_to_outline_m": 0.035,
+    "near_frames_required": 16,
+    "minimum_tip_travel_m": 0.008,
+    "approach_minimum_gap_gain_m": 0.003,
+    "contact_goal_xy_gain_m": 0.0025,
+    "contact_goal_yaw_gain_rad": 0.04363323129985824,
+    "contact_coverage_gain": 0.01,
+    "recovery_steps": 10,
+    "baseline_execution_steps": 40,
+    "contact_frames_required": 3,
+    "use_simulator_ground_truth": true,
+    "minimum_steps_between_triggers": 21,
+    "future_comparison_s": 0.8
+  },
+  "baseline": "../local_90k_handoff_exp1/summary.csv"
+}

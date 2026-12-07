@@ -1,0 +1,4 @@
+mode,budget_mm_per_control_step_squared,successes,episodes,gains_vs_hard,losses_vs_hard,group_final_mean,first6_reversal_count,first6_frame_count,first12_reversal_count,first12_frame_count,first6_tip_d2_p95_median_mm,first12_tip_d2_p95_median_mm,first80ms_before_contact_reversals,first80ms_before_contact_steps,intervened_episodes,modified_steps,mean_ticks_per_intervention
+hard,,23,30,0,0,0.8187066224838545,231,6030,248,12045,2.4649428632519688,2.1961998519964707,2,124,0,0,0.0
+delta1p5,1.5,20,30,3,6,0.7068499436480847,133,6378,189,12744,1.6732829412201116,1.6883214907000952,0,127,30,3166,4.900928792569659
+delta2p5,2.5,23,30,4,4,0.7662386919514348,194,5874,231,11730,2.1431748728109037,2.0213144170382202,0,127,30,1449,2.3560975609756096

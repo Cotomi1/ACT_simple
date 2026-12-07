@@ -1,0 +1,126 @@
+{
+  "dataset_episodes": 1068,
+  "dataset_frames": 586916,
+  "checkpoint_step": 70000,
+  "source_model_sha256": "bf8a817e0e54579828ed70d66a9fc8f444cafd234b00070c6f59fc740d2eeb97",
+  "scene_sha256": "de5aa495cd7d487271011ac7a054ea1768bf82a8f2fa2c97093e2f0380fc42fa",
+  "scene": "Push T/Panda-MuJoCo-PushT/examples/episode_000000.hdf5",
+  "device": "RTX 4060 Laptop CUDA",
+  "mujoco": "3.14.0",
+  "fps": 50,
+  "max_control_steps": 4000,
+  "max_seconds": 80.0,
+  "seeds": [
+    2201,
+    2202,
+    2203,
+    2204,
+    2205,
+    2206,
+    2207,
+    2208,
+    2209,
+    2210,
+    2211,
+    2212,
+    2213,
+    2214,
+    2215,
+    2216,
+    2217,
+    2218,
+    2219,
+    2220,
+    2221,
+    2222,
+    2223,
+    2224,
+    2225,
+    2226,
+    2227,
+    2228,
+    2229,
+    2230
+  ],
+  "success_coverage": 0.9,
+  "minimum_hold_seconds": 0.5,
+  "handoff": "hard_switch",
+  "optimizer_updates": 0,
+  "prediction_resize": "Keep learned query prefix or repeat query 90 for positions 91 through 100",
+  "combinations": [
+    [
+      60,
+      40
+    ],
+    [
+      60,
+      50
+    ],
+    [
+      60,
+      60
+    ],
+    [
+      70,
+      40
+    ],
+    [
+      70,
+      50
+    ],
+    [
+      70,
+      60
+    ],
+    [
+      80,
+      40
+    ],
+    [
+      80,
+      50
+    ],
+    [
+      80,
+      60
+    ],
+    [
+      90,
+      35
+    ],
+    [
+      90,
+      40
+    ],
+    [
+      90,
+      50
+    ],
+    [
+      90,
+      60
+    ],
+    [
+      90,
+      70
+    ],
+    [
+      100,
+      40
+    ],
+    [
+      100,
+      50
+    ],
+    [
+      100,
+      60
+    ]
+  ],
+  "workers": 3,
+  "code_sha256": {
+    "evaluate.py": "16ed9f3ab76a8647c3d70793b50d0e4e3aff5826e6d13afb4cb211a49c4fb43a",
+    "infer.py": "41d8311b48319ea38e9f5424b2bbb359353d00d989446effe8de3ab8a76efa72",
+    "environment.py": "abfd84381134b087712dcb79bc1a2460609e2faaefb08c3e2de7a8df5e31f1d8"
+  }
+}
