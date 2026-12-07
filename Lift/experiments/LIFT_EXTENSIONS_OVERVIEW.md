@@ -1,14 +1,48 @@
 # Lift 扩展实验总览：数据增强、残差强化学习与双视角动态门控
 
-本分支（`lift-aug-rl-gate`）在主分支 `main` 的 Lift 基线与共享 10k 权重基础上，完成了三项独立且互补的改进实验，并统一升级了闭环评估口径：在沿用“首次抬起（> 4 cm）”的基础上，补齐了**持续抬起 0.5 秒（连续 10 个 20 Hz 控制步）**、**达到持续抬起所用步数中位数**、**普通摆位 + 扩大摆位（外圈压力测试）双分布配对评测**，以及初态 SHA-256 哈希核验。
+本分支（`lift-aug-rl-gate`）完成了 Lift 方向的三项独立扩展实验，并在最终确认团队统一基线（**队友最终推荐权重 + 20 Hz + 网络输出 100 步保留前 20 步 + 每 10 步重观测 + 指数融合 0.01**）后，将三项改进全部对齐到该新基线上完成了同初态配对盲测。所有评测均统一补齐了**持续抬起 0.5 秒（连续 10 步）**、**持续抬起用时中位数**、**普通摆位 + 扩大摆位（外圈压力测试）双分布配对**以及初态 SHA-256 哈希核验。
 
-> **文件体积说明**：本分支仅归档实验代码、协议配置、逐局 CSV/JSON 统计、图表 PNG、精选诊断对比视频及 279 KB 纯视觉残差 Actor 权重（总计约 9 MB）。超过 200 MB 的 `.safetensors` 模型权重与增强 `.parquet` 数据集未纳入 Git，所有文件哈希与复现命令均记录在对应实验文档中；如需大权重可按需通过网盘或 Release 同步。
+> **文件体积说明**：本分支仅归档实验代码、协议配置、逐局 CSV/JSON 统计、图表 PNG、精选诊断对比视频及 279 KB 纯视觉残差 Actor 权重（总计约 10 MB）。超过 200 MB 的 `.safetensors` 模型权重与增强 `.parquet` 数据集未纳入 Git，所有文件哈希与复现命令均记录在对应实验文档中；如需大权重可按需通过网盘或 Release 同步。
 
 ---
 
-## 一、三项实验核心结论速览
+## 一、最终统一基线对齐总览（推荐直接用于最终报告与答辩）
 
-| 实验主线 | 起点与设置 | 核心演进与发现 | 最终盲测结果（持续抬起 0.5 秒） |
+以下全部结果均在最终统一推理策略（**20 Hz、保留 20 步、每 10 步重观测、指数融合 0.01**）下测得。归档目录：[results_archive/5_aligned_final_baseline](results_archive/5_aligned_final_baseline)。
+
+### 1. 第 1 项（纠错数据增强）与第 2 项（B2 纯视觉残差 SAC）同初态配对对比
+共用全新锁定的普通 100 局 + 扩大 100 局初态（表中每格为**首次抬起 / 持续抬起 0.5 秒 / 持续抬起用时中位数**）：
+
+| 方案（统一 20/10 指数融合） | 普通摆位 (100 局) | **扩大摆位 (100 局)** | 较未续训推荐基线（扩大持续） |
+|---|---:|---:|---|
+| 未续训队友推荐基线 | 100 / 100 / 49 步 | 86 / **84** / 51 步 | — |
+| 原始 200 条示范续训 | 100 / 100 / 52 步 | 85 / 85 / 54 步 | 救 7 丢 6（$p=1.0$） |
+| **第 1 项：加 48 条柔化纠错续训** | **100 / 100** / 57 步 | **94 / 93** / 65 步 | **+9%（救 13 丢 4，$p=0.0490$ 显著）** |
+| **第 2 项：推荐权重 + 重训 B2 残差（32k）** | **100 / 100 / 49 步** | **93 / 93 / 52 步** | **+9%（救 10 丢 1，$p=0.0117$ 显著）** |
+
+- **数据增强（对齐版）**：[README.md](results_archive/5_aligned_final_baseline/1_data_augmentation/README.md) · [comparison.json](results_archive/5_aligned_final_baseline/1_data_augmentation/comparison.json)
+- **B2 残差 SAC（对齐版）**：[README.md](results_archive/5_aligned_final_baseline/2_residual_rl_b2/README.md) · [comparison.json](results_archive/5_aligned_final_baseline/2_residual_rl_b2/comparison.json) · [选中 32k 纯视觉 Actor 权重（279 KB）](results_archive/5_aligned_final_baseline/2_residual_rl_b2/train/actor_32000.pt)
+- **核心对比发现**：两项改进在完全相同的困难外圈测试集上**均统计显著提升 +9 个百分点至 93/100**，同时普通摆位保持 100/100 零退化；其中**纠错增强通过改变整体节奏换取容错（慢 9 步）**，而**B2 残差在冻结原策略基础上仅做微幅位姿纠偏（配对步差 0 步，较纠错增强快 9 步 / 0.45 秒，且仅丢 1 局）**。
+
+### 2. 第 3 项（双视角动态门控 ACT）切 20/10 指数融合复测
+直接使用已有从零训练的 10k 原版 ACT 与 10k 动态门控 ACT（仅增 0.39% 参数），统一切换为 20/10 指数融合（表中为**持续抬起 0.5 秒成功数，原版 → 门控**，每格 100 局）：
+
+| 相机条件 | 普通摆位 (100 局) | 扩大摆位 (100 局) |
+|---|---:|---:|
+| 无遮挡 | 99 → 97 | 47 → **53（+6%）** |
+| 遮挡第三人称 | 68 → 61 | 21 → 18 |
+| **遮挡腕部** | **56 → 76（+20%）** | **23 → 30（+7%）** |
+
+- **档案与新图**：[README.md](results_archive/5_aligned_final_baseline/3_dynamic_view_gating/README.md) · [comparison.json](results_archive/5_aligned_final_baseline/3_dynamic_view_gating/comparison.json) · [四阶段门控权重曲线](results_archive/5_aligned_final_baseline/3_dynamic_view_gating/gate_phase_curves.png)
+- **机理洞察**：在 20/10 更密集的重观测下，门控在靠近中段将第三人称权重拉至约 **1.55**、腕部压低至约 **0.45**，抓取时交叉至 `1.0/1.0`，抬起保持阶段转为腕部略占优（**1.07 / 0.93**）。由于靠近阶段腕部权重被压低一半以上，**遮挡腕部时黑屏噪声天然被大幅衰减（普通摆位暴涨 +20%）**；而因训练未加入 Camera Dropout，遮挡第三人称时黑屏分支仍被放大，构成清晰的机理分析与后续改进方向。
+
+---
+
+## 二、此前基于“共享 10k + 20 步直执行”基线的完整探索与排障记录
+
+以下记录了三项改进从首轮失败诊断到针对性迭代优化的完整过程，全部历史归档均原样保留：
+
+| 实验主线 | 起点与设置 | 核心演进与发现 | 该阶段盲测结果（持续抬起 0.5 秒） |
 |---|---|---|---|
 | **1. 失败导向数据增强（DAgger + 脚本专家）** | 共享 10k 权重续训 | 首轮固定第 65 步接管 + 偏硬脚本 20 条，扩大摆位反而跌 2%（81→79）；通过物理接触归因与并排视频诊断锁定三大病灶后，改为**动态早期接管（中位数第 44 步）+ 按 200 条人类示范校准柔化速度 + 四象限均衡 48 条**。 | 普通：**99 → 100/100**；扩大：**82 → 90/100（较未续训 +8%，较原数据续训 +22%，救 13 丢 5）**；代价是共同成功回合慢 9 步（典型速度–精度权衡）。 |
 | **2. 纯视觉残差强化学习（Residual SAC）** | 冻结共享 10k 权重 | 首轮对称高维视觉 SAC 跌 6%（83→77），次轮无预热非对称 SAC 触发“静置方块白嫖抬升分 + 第 200 步截断掩码 + 夹爪翻号”三处实现 Bug 导致塌缩（86→62）；**B2 版全面修复（Critic 独立预热 + 25% 基线锚定 + 净抬升奖励 + 200 步终止掩码 + 位姿限幅 0.10/0.05 并锁夹爪）**，推理期剥离 Critic 保持 100% 纯视觉。 | 32k 全周期零崩盘（开发集 59/60, 52/60）；全新盲测普通 **99 → 98/100**，扩大 **88 → 91/100（首次抬起 89 → 93/100，救 6 丢 3）**，且**共同成功用时差 0 步（无降速代价）**。 |
@@ -16,7 +50,7 @@
 
 ---
 
-## 二、分项详细成绩与档案导航
+## 三、分项详细档案导航
 
 ### 1. 失败导向数据增强（A1 诊断 + A2 优化）
 - 详细报告：[纠错示范实验.md](纠错示范实验.md) · [动态纠错优化.md](动态纠错优化.md)
@@ -81,10 +115,10 @@
 
 ---
 
-## 三、目录与脚本索引
+## 四、目录与脚本索引
 
-- **数据增强相关**：`correction.py`、`diagnose_correction.py`、`render_correction_cases.py`、`calibrate_correction.py`、`correction_v2.py`、`augment_data.py`、`summarize_correction.py`、`summarize_collection_v2.py`
-- **残差强化学习相关**：`residual_lift.py`、`asymmetric_residual_lift.py`、`asymmetric_residual_b2.py`、`evaluate_asymmetric_b2.py`、`select_residual.py`
+- **数据增强相关**：`correction.py`、`diagnose_correction.py`、`render_correction_cases.py`、`calibrate_correction.py`、`correction_v2.py`、`augment_data.py`、`finetune_recommended_lift.py`、`summarize_correction.py`、`summarize_collection_v2.py`
+- **残差强化学习相关**：`residual_lift.py`、`asymmetric_residual_lift.py`、`asymmetric_residual_b2.py`、`evaluate_asymmetric_b2.py`、`evaluate_b2_aligned.py`、`select_residual.py`
 - **双视角动态门控相关**：`dynamic_view_act.py`、`evaluate_dynamic_view_act.py`、`run_dynamic_view_study.py`、`report_dynamic_view_study.py`
-- **队友推荐权重与指数融合接入**：`Lift/temporal_ensemble.py`、`Lift/infer.py`（`--overlap-ensemble`）、`evaluate_final_lift.py`
+- **队友推荐权重与统一基线对齐**：`Lift/temporal_ensemble.py`、`Lift/infer.py`（`--overlap-ensemble`）、`evaluate_final_lift.py`、`align_act_study.py`
 - **协议快照**：`*_protocol.json`

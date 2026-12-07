@@ -23,9 +23,12 @@ from stable_baselines3.common.vec_env import SubprocVecEnv
 from asymmetric_residual_lift import (
     ACTOR_DIM, CRITIC_DIM, GAMMA, AsymmetricLiftEnv, AsymmetricPolicy, export_actor,
 )
+from align_act_study import RECOMMENDED_HASH, sha256
 from correction import EPISODE_LIMIT, HOLD_STEPS, make_scene, reset_scene, run_policy, state_hash
 from environment import controller_action
-from residual_lift import PENALTY, append_csv, frozen_digest, get_frozen_act, zero_actor_output
+from infer import load_policy
+from residual_lift import MODEL_SHA256, PENALTY, append_csv, frozen_digest, get_frozen_act, zero_actor_output
+from temporal_ensemble import TemporalEnsemble
 
 
 CAPS = np.array([0.10] * 3 + [0.05] * 3, dtype=np.float32)
@@ -43,6 +46,20 @@ QUADRANTS = ((1, 1), (-1, 1), (-1, -1), (1, -1))
 METRICS = ("first_lift_step", "hold_step", "longest_hold_steps", "max_cube_z",
            "first_contact_step", "first_both_pads_step", "first_stable_grasp_step",
            "prelift_xy_shift_mm", "shift_penalty_triggered", "peak_pose_residual", "peak_residual_slew")
+
+
+def b2_base(device, weights):
+    if weights is None:
+        return get_frozen_act(device)
+    policy = load_policy(weights, device).eval().requires_grad_(False)
+    if policy.config.chunk_size != 100 or policy.config.temporal_ensemble_coeff is not None:
+        raise ValueError("Use a 100-step stock ACT with external 20/10 fusion.")
+    return policy
+
+
+def base_metadata(weights):
+    return {"base_checkpoint_sha256": RECOMMENDED_HASH if weights else MODEL_SHA256,
+            "base_replan_stride": 10 if weights else 20}
 
 
 def bounded_action(base, delta):
@@ -68,8 +85,9 @@ def reward_parts(distance, both_pads, progress, next_progress, lifted, success, 
 class B2LiftEnv(AsymmetricLiftEnv):
     """Expose simulator extras to Q during training and to the metric logger."""
 
-    def __init__(self, seed, policy, wide=None, privileged=False, worker=0):
+    def __init__(self, seed, policy, wide=None, privileged=False, worker=0, overlap=False):
         super().__init__(seed, policy, wide=wide, privileged=privileged, worker=worker)
+        self.base_controller = TemporalEnsemble(policy) if overlap else policy
         self.action_space = gym.spaces.Box(-1, 1, (len(CAPS),), dtype=np.float32)
         if privileged:
             extra = len(CAPS) + 6  # previous command, initial cube XYZ, shift flag and grasp history
@@ -79,6 +97,9 @@ class B2LiftEnv(AsymmetricLiftEnv):
         if isinstance(self.gripper, dict):
             self.gripper = self.gripper["right"]
         self.table = self.sim.model.mujoco_arena.table_offset
+
+    def _select_base_action(self, batch):
+        return self.base_controller.select_action(batch)
 
     def _physical_state(self, obs, proprio):
         physical = super()._physical_state(obs, proprio)
@@ -110,7 +131,7 @@ class B2LiftEnv(AsymmetricLiftEnv):
         self.shift_flag = self.grasped = False
         self.previous = np.zeros(self.action_space.shape, dtype=np.float32)
         self.reward_totals = Counter()
-        self.policy.reset()
+        self.base_controller.reset()
         return self._observe(obs), {"initial_sha256": self.initial}
 
     def _pad_state(self):
@@ -186,11 +207,11 @@ def discounted_returns(rewards):
     return returns
 
 
-def collect_worker(worker, device):
+def collect_worker(worker, device, weights):
     torch.set_num_threads(1)
     seed = PRESEED + worker
     rng = np.random.default_rng(seed)
-    env = B2LiftEnv(seed, get_frozen_act(device), wide=False, privileged=True)
+    env = B2LiftEnv(seed, b2_base(device, weights), wide=False, privileged=True, overlap=weights is not None)
     schedule = [(None, False)] * 4 + [(quadrant, False) for quadrant in QUADRANTS for _ in range(3)]
     schedule += [(QUADRANTS[(index + worker) % 4], True) for index in range(3)]
     rng.shuffle(schedule)
@@ -239,7 +260,7 @@ def collect_worker(worker, device):
 def collect(args):
     args.output.mkdir(parents=True, exist_ok=False)
     with mp.get_context("spawn").Pool(processes=8) as pool:
-        batches = pool.starmap(collect_worker, [(worker, args.device) for worker in range(8)])
+        batches = pool.starmap(collect_worker, [(worker, args.device, args.base_weights) for worker in range(8)])
     records = [record for histories, _ in batches for record in histories]
     rows = [row for _, cases in batches for row in cases]
     if len({row["initial_sha256"] for row in rows}) != len(rows):
@@ -258,6 +279,7 @@ def collect(args):
         "perturbed_wide": sum(row["explored"] for row in rows),
         "zero_residual_successes": sum(bool(row["hold_step"]) and not row["explored"] for row in rows),
         "validation_episodes": len(np.unique(archive["episode"][archive["validation"]])),
+        **base_metadata(args.base_weights),
     })
 
 
@@ -383,9 +405,10 @@ def warm_critic(model, bank, updates):
             "holdout_return_mae_before": mae_before, "holdout_return_mae_after": val_mae(model, bank)}
 
 
-def make_worker(index, device):
+def make_worker(index, device, weights):
     torch.set_num_threads(1)
-    env = B2LiftEnv(TRAINSEED + index, get_frozen_act(device), privileged=True, worker=index)
+    env = B2LiftEnv(TRAINSEED + index, b2_base(device, weights), privileged=True, worker=index,
+                    overlap=weights is not None)
     return Monitor(env)
 
 
@@ -416,10 +439,14 @@ def write_json(path, data):
 
 
 def train(args):
+    offline_meta = json.loads((args.offline / "summary.json").read_text(encoding="utf-8"))
+    for field, value in base_metadata(args.base_weights).items():
+        if (args.base_weights is not None or field in offline_meta) and offline_meta.get(field) != value:
+            raise ValueError("Offline bank and training base controller must match.")
     args.output.mkdir(parents=True, exist_ok=False)
     with np.load(args.offline / "bank.npz") as archive:
         bank = OfflineBank(archive, args.device)
-    env = SubprocVecEnv([partial(make_worker, index, args.device) for index in range(args.workers)],
+    env = SubprocVecEnv([partial(make_worker, index, args.device, args.base_weights) for index in range(args.workers)],
                         start_method="spawn")
     try:
         before = env.env_method("act_state")
@@ -442,6 +469,7 @@ def train(args):
             "critic_dim": env.observation_space["critic"].shape[0], "gamma": model.gamma,
             "control_hz": 20, "residual_caps": CAPS.tolist(), "baseline_fraction": ANCHOR_FRACTION,
             "frozen_act_state_sha256": before[0], "warmup": warmup,
+            **base_metadata(args.base_weights),
         })
     finally:
         env.close()
@@ -450,10 +478,10 @@ def train(args):
 def evaluate(args):
     args.output.mkdir(parents=True, exist_ok=False)
     actor = torch.jit.load(str(args.model), map_location=args.device).eval()
-    act = get_frozen_act(args.device)
+    act = b2_base(args.device, args.base_weights)
     with torch.inference_mode():
         for seed in args.seeds:
-            env = B2LiftEnv(seed, act, wide=args.wide)
+            env = B2LiftEnv(seed, act, wide=args.wide, overlap=args.base_weights is not None)
             try:
                 for episode in range(1, args.episodes + 1):
                     obs, _ = env.reset()
@@ -473,16 +501,17 @@ def evaluate(args):
 def smoke(args):
     import asymmetric_residual_lift as shared
 
-    act = get_frozen_act(args.device)
-    env = B2LiftEnv(9151, act, wide=True, privileged=True)
+    act = b2_base(args.device, args.base_weights)
+    overlap = args.base_weights is not None
+    env = B2LiftEnv(9151, act, wide=True, privileged=True, overlap=overlap)
     try:
         obs, _ = env.reset()
         assert obs["actor"].shape == (400,) and obs["critic"].shape == (61,)
         assert all(np.isfinite(obs[key]).all() for key in BRANCHES)
         raw = env.sim._get_observations(force_update=True)
-        act.reset()
+        env.base_controller.reset()
         original = env._observe(raw)
-        act.reset()
+        env.base_controller.reset()
         forged = dict(raw, cube_pos=np.array([0.5, 0.1, 0.9]), cube_quat=np.array([0., 0., 0., 1.]))
         altered = env._observe(forged)
         np.testing.assert_array_equal(original["actor"], altered["actor"])
@@ -532,11 +561,12 @@ def smoke(args):
         env.close()
 
     baseline = make_scene(9152)
-    evaluation = B2LiftEnv(9152, act, wide=True)
+    evaluation = B2LiftEnv(9152, act, wide=True, overlap=overlap)
     try:
         initial = reset_scene(baseline, 9152, 1, True)
         digest = state_hash(baseline)
-        expected, actions, _ = run_policy(baseline, act, initial)
+        controller = TemporalEnsemble(act) if overlap else act
+        expected, actions, _ = run_policy(baseline, controller, initial)
         with patch.object(shared, "capture", wraps=shared.capture) as render:
             obs, _ = evaluation.reset()
             assert evaluation.initial == digest
@@ -545,6 +575,9 @@ def smoke(args):
                 residual = actor(torch.from_numpy(obs)[None])[0].numpy()
                 obs, _, terminated, truncated, result = evaluation.step(residual)
             assert render.call_count == len(actions) + 1
+            if overlap:
+                assert controller.replans == (len(actions) + 9) // 10
+                assert controller.blends == max(0, len(actions) - 10)
         assert terminated and not truncated
         for key, value in expected.items():
             if isinstance(value, float):
@@ -565,6 +598,7 @@ def main():
     parser.add_argument("--workers", type=int, default=8, choices=(2, 4, 8))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--offline", type=Path)
+    parser.add_argument("--base-weights", type=Path, help="Use the locked recommended ACT with 20/10 fusion")
     parser.add_argument("--model", type=Path)
     parser.add_argument("--seeds", nargs="+", type=int)
     parser.add_argument("--episodes", type=int, default=25)
@@ -576,6 +610,8 @@ def main():
         parser.error("--offline is required for training")
     if args.mode == "evaluate" and (not args.seeds or args.model is None or args.episodes < 1):
         parser.error("evaluation requires a model, seeds and a positive episode count")
+    if args.base_weights is not None and sha256(args.base_weights) != RECOMMENDED_HASH:
+        parser.error("--base-weights must match the locked recommended checkpoint")
     {"smoke": smoke, "collect": collect, "train": train, "evaluate": evaluate}[args.mode](args)
 
 

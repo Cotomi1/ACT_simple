@@ -22,7 +22,7 @@ def locked_cases(split):
     return {(seed, episode) for seed in split["seeds"] for episode in range(1, split["episodes_per_seed"] + 1)}
 
 
-def evaluate_shard(root, name, seed, episodes, wide, script, model):
+def evaluate_shard(root, name, seed, episodes, wide, script, model, extra_args=()):
     shard = root / "evaluation_shards" / f"{name}_{seed}"
     cases = {(seed, episode) for episode in range(1, episodes + 1)}
     base = shard
@@ -39,6 +39,7 @@ def evaluate_shard(root, name, seed, episodes, wide, script, model):
         command += ["--model", str(model)]
     if wide:
         command.append("--wide")
+    command.extend(extra_args)
     log = shard.with_suffix(".log")
     with log.open("w", encoding="utf-8") as file:
         result = subprocess.run(command, stdout=file, stderr=subprocess.STDOUT)
@@ -48,7 +49,7 @@ def evaluate_shard(root, name, seed, episodes, wide, script, model):
     return load_rows(shard / "episodes.csv", cases, wide)
 
 
-def evaluate_cases(root, requests, workers):
+def evaluate_cases(root, requests, workers, *, extra_args=()):
     futures = {}
     (root / "evaluation_shards").mkdir(exist_ok=True)
     with ThreadPoolExecutor(max_workers=workers) as executor:
@@ -58,7 +59,7 @@ def evaluate_cases(root, requests, workers):
                 load_rows(output, locked_cases(split), wide)
                 continue
             futures[name] = [executor.submit(evaluate_shard, root, name, seed, split["episodes_per_seed"],
-                                             wide, script, model) for seed in split["seeds"]]
+                                             wide, script, model, extra_args) for seed in split["seeds"]]
         for name, tasks in futures.items():
             rows = [row for task in tasks for row in task.result().values()]
             directory = root / name
@@ -81,7 +82,7 @@ def counts(rows):
 
 def select(root, protocol):
     candidates = [str(step) for step in protocol["checkpoints"]]
-    models = ["shared", "prior24k", *candidates]
+    models = ["shared", *protocol.get("development_reference_labels", ["prior24k"]), *candidates]
     stats = {model: {} for model in models}
     timings = {model: [] for model in models}
     for distribution in DISTRIBUTIONS:

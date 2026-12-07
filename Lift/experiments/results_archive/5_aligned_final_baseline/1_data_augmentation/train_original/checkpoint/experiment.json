@@ -1,0 +1,20 @@
+{
+  "variant": "original",
+  "arm": "original",
+  "steps": 1400,
+  "seed": 1000,
+  "batch_size": 8,
+  "precision": "CUDA bf16 autocast, FP32 parameters/AdamW",
+  "fused_adamw": true,
+  "lr": 1e-05,
+  "weight_decay": 0.0001,
+  "grad_clip": 10.0,
+  "starting_checkpoint_sha256": "b59fbf3f170f036900e9df715467c82a061f5c602482cbd650ebba50152bab6a",
+  "normalization_sha256": "e5eb86168ad8f62c5b7e3a77be766685563ee169238cb140c919c8807689d54e",
+  "normalization_before_sha256": "e5eb86168ad8f62c5b7e3a77be766685563ee169238cb140c919c8807689d54e",
+  "samples_sha256": "f9750522fa4b62c3a19912a78b00067502c998d50aa44eb051b879ab7ccd296d",
+  "episodes": 200,
+  "frames": 9666,
+  "model_sha256": "656542afd2d8847ba0609340088cc346a851c9aca80421a0e6aa0f7aef65e437",
+  "elapsed_s": 112.33985912
+}

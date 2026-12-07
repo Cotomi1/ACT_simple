@@ -11,6 +11,7 @@ from correction import EPISODE_LIMIT, HOLD_STEPS, capture, make_scene, reset_sce
 from dynamic_view_act import VIEWS, load_experiment
 from environment import controller_action
 from residual_lift import append_csv
+from temporal_ensemble import TemporalEnsemble, observation_due
 
 
 PHASES = ("approach", "align", "grasp", "hold")
@@ -46,26 +47,36 @@ def grasp_phase(env, obs, world_action, phase):
 
 def rollout(env, policy, obs, condition, trace):
     policy.reset()
+    overlap = isinstance(policy, TemporalEnsemble)
+    model = policy.policy if overlap else policy
     first = None
     hold = longest = phase = 0
     max_z = float(obs["cube_pos"][2])
     history = []
     with torch.inference_mode():
         for step in range(1, EPISODE_LIMIT + 1):
-            replanned = not policy._action_queue
+            replanned = observation_due(policy)
             batch = tensor_batch(capture(env, obs), condition, policy.config.device) if replanned else {}
             action = policy.select_action(batch)[0].cpu().numpy()
             if not np.isfinite(action).all():
                 raise ValueError("Invalid ACT action during closed-loop evaluation.")
             if trace:
                 if replanned:
-                    third, wrist = policy.model.encoder.last_weights[0].cpu().tolist()
+                    if overlap and policy.replans > 1:
+                        previous = source_step, third, wrist
+                    else:
+                        previous = None
+                    third, wrist = model.model.encoder.last_weights[0].cpu().tolist()
                     if min(third, wrist) < 0 or not np.isclose(third + wrist, 2, atol=1e-6, rtol=0):
                         raise ValueError("Invalid dynamic camera weights.")
                     source_step = step
                 phase = grasp_phase(env, obs, action, phase)
                 history.append(dict(step=step, source_step=source_step, phase=PHASES[phase],
                                     third_person=third, wrist=wrist))
+                if overlap:
+                    old_step, old_third, old_wrist = previous or (None, None, None)
+                    history[-1].update(older_source_step=old_step, older_third_person=old_third,
+                                       older_wrist=old_wrist, newer_action_weight=policy.new_weight if previous else 1.)
             obs, reward, done, _ = env.step(controller_action(env, action))
             max_z = max(max_z, float(obs["cube_pos"][2]))
             lifted = reward > 0
@@ -89,6 +100,10 @@ def rollout(env, policy, obs, condition, trace):
                 row["phase"] = "grasp"
     result = dict(first_lift_step=first, hold_step=step if longest >= HOLD_STEPS else None,
                   longest_hold_steps=longest, max_cube_z=max_z)
+    if overlap:
+        if policy.replans != (step + 9) // 10 or policy.blends != max(step - 10, 0):
+            raise RuntimeError("Invalid overlap observation cadence.")
+        result.update(executed_steps=step, observation_queries=policy.replans, blended_steps=policy.blends)
     return result, history
 
 
@@ -104,11 +119,15 @@ def write_trace(path, seed, episode, success, history):
 
 def evaluate(args):
     policy, metadata = load_experiment(args.checkpoint, args.device)
+    if args.overlap_ensemble:
+        policy = TemporalEnsemble(policy)
     if args.trace and metadata["variant"] != "gated":
         raise ValueError("Gate traces require a gated ACT checkpoint.")
     args.output.mkdir(parents=True, exist_ok=False)
     env = make_scene(args.seed)
     try:
+        if args.overlap_ensemble and (env.control_freq != 20 or policy.config.chunk_size != 100):
+            raise ValueError("Aligned evaluation requires 20 Hz and 100 ACT output steps.")
         for episode in range(1, args.episodes + 1):
             obs = reset_scene(env, args.seed, episode, args.wide)
             initial = state_hash(env)
@@ -134,6 +153,7 @@ def main():
     parser.add_argument("--wide", action="store_true")
     parser.add_argument("--condition", choices=CONDITIONS, default="clear")
     parser.add_argument("--trace", action="store_true")
+    parser.add_argument("--overlap-ensemble", action="store_true")
     args = parser.parse_args()
     if args.episodes < 1:
         parser.error("--episodes must be positive")

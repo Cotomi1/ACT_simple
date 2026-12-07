@@ -72,6 +72,9 @@ class AsymmetricLiftEnv(ResidualLiftEnv):
             self.wide = (self.episode + self.worker) % 5 != 0
         return super().reset(seed=seed, options=options)
 
+    def _select_base_action(self, batch):
+        return self.policy.select_action(batch)
+
     @torch.inference_mode()
     def _observe(self, obs):
         # All Actor tensors come from render, robot proprioception, and frozen ACT.
@@ -82,7 +85,7 @@ class AsymmetricLiftEnv(ResidualLiftEnv):
             if key.startswith("observation.images."):
                 tensor = tensor.permute(2, 0, 1).float().div(255)
             batch[key] = tensor.unsqueeze(0).to(device)
-        self.base_action = self.policy.select_action(batch)[0].cpu().numpy().copy()
+        self.base_action = self._select_base_action(batch)[0].cpu().numpy().copy()
         normalized = self.policy.normalize_inputs(batch)
         x = torch.cat([normalized[f"observation.images.{name}"] for name in CAMERAS], dim=0)
         for name, layer in self.policy.model.backbone.named_children():

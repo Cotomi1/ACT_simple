@@ -1,0 +1,88 @@
+{
+  "seed": 1000,
+  "training_steps": 10000,
+  "checkpoints": [
+    2500,
+    5000,
+    10000
+  ],
+  "batch_size": 8,
+  "dataset": {
+    "name": "panda_lift",
+    "episodes": 200,
+    "frames": 9666
+  },
+  "training_precision": "CUDA bf16 autocast",
+  "new_backbone": true,
+  "architectures": [
+    "original",
+    "gated"
+  ],
+  "screen_normal": {
+    "seeds": [
+      9501
+    ],
+    "episodes_per_seed": 10
+  },
+  "screen_wide": {
+    "seeds": [
+      9502
+    ],
+    "episodes_per_seed": 10
+  },
+  "screen_max_success_gap": 3,
+  "development_normal": {
+    "seeds": [
+      9601,
+      9602
+    ],
+    "episodes_per_seed": 20
+  },
+  "development_wide": {
+    "seeds": [
+      9701,
+      9702
+    ],
+    "episodes_per_seed": 20
+  },
+  "test_normal": {
+    "seeds": [
+      9801,
+      9802,
+      9803,
+      9804
+    ],
+    "episodes_per_seed": 25
+  },
+  "test_wide": {
+    "seeds": [
+      9901,
+      9902,
+      9903,
+      9904
+    ],
+    "episodes_per_seed": 25
+  },
+  "test_conditions": [
+    "clear",
+    "mask_third",
+    "mask_wrist"
+  ],
+  "occlusion": "Replace one 84x84 RGB input with black before original input normalization; no training augmentation",
+  "control_hz": 20,
+  "hold_steps": 10,
+  "episode_limit_steps": 200,
+  "executed_steps_per_prediction": 10,
+  "selection": "Keep the union of screen checkpoints no more than 3 successes from either variant's best of 20; always keep 10k. Within each variant select by total sustained successes on independent full development, common-success median hold time, then earlier step.",
+  "evaluation_workers": 4,
+  "gate_phase_definition": "Previous phase rules; newest and older queries logged at 10-step spacing.",
+  "network_chunk_size": 100,
+  "retained_steps": 20,
+  "replan_stride": 10,
+  "exponential_coefficient": 0.01,
+  "historical_locked_test": "/mnt/d/\u673a\u5668\u5b66\u4e60/Final_PJ_Lift/dynamic_view_gate_results",
+  "checkpoint_sha256": {
+    "original": "fd3ab80a5c50f191ab4af49e41b5b4ce891ce27daa89cfe8f896f5cb2a2d3635",
+    "gated": "f864985a6a50ad2b1b7835c9a8bc15ada3ea5f992f53d898706446ec01b32e8a"
+  }
+}

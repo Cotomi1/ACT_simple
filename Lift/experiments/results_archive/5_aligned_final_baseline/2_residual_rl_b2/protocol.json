@@ -1,0 +1,107 @@
+{
+  "experiment": "B2 anchored asymmetric residual SAC",
+  "starting_checkpoint_sha256": "b59fbf3f170f036900e9df715467c82a061f5c602482cbd650ebba50152bab6a",
+  "previous_actor_sha256": "f53355be4a60b770e26d5fcc1eadddda7d93535b42f05dc9be52ad0ec34382fd",
+  "actor_observation_dim": 400,
+  "critic_observation_dim": 61,
+  "actor_residual_dim": 6,
+  "control_hz": 20,
+  "hold_steps": 10,
+  "max_episode_steps": 200,
+  "action_caps": {
+    "translation": 0.1,
+    "rotation": 0.05,
+    "gripper": 0
+  },
+  "side_shift_threshold_m": 0.015,
+  "side_shift_penalty": 0.25,
+  "residual_slew_penalty": 0.1,
+  "residual_l2_penalty": 0.05,
+  "gamma": 0.95,
+  "offline_seeds": [
+    9201,
+    9202,
+    9203,
+    9204,
+    9205,
+    9206,
+    9207,
+    9208
+  ],
+  "zero_residual_offline_episodes": {
+    "normal": 32,
+    "wide_each_quadrant": 24
+  },
+  "perturbed_offline_episodes": 24,
+  "critic_warmup_updates": 2000,
+  "fixed_baseline_batch_fraction": 0.25,
+  "anchor_bc_weight": 1.0,
+  "training_seeds": [
+    9301,
+    9302,
+    9303,
+    9304,
+    9305,
+    9306,
+    9307,
+    9308
+  ],
+  "training_steps": 32000,
+  "checkpoints": [
+    8000,
+    16000,
+    24000,
+    32000
+  ],
+  "development_normal": {
+    "seeds": [
+      8801,
+      8802,
+      8803
+    ],
+    "episodes_per_seed": 20
+  },
+  "development_wide": {
+    "seeds": [
+      8901,
+      8902,
+      8903
+    ],
+    "episodes_per_seed": 20
+  },
+  "development_normal_max_net_losses": 1,
+  "evaluation_arms": [
+    "shared",
+    "residual"
+  ],
+  "comparisons": {
+    "b2_vs_recommended": [
+      "shared",
+      "residual"
+    ]
+  },
+  "test_normal": {
+    "seeds": [
+      10001,
+      10002,
+      10003,
+      10004
+    ],
+    "episodes_per_seed": 25
+  },
+  "test_wide": {
+    "seeds": [
+      10101,
+      10102,
+      10103,
+      10104
+    ],
+    "episodes_per_seed": 25
+  },
+  "network_chunk_size": 100,
+  "retained_steps": 20,
+  "replan_stride": 10,
+  "exponential_coefficient": 0.01,
+  "development_reference_labels": [],
+  "historical_paired_reference": "/mnt/d/\u673a\u5668\u5b66\u4e60/Final_PJ_Lift/augmentation_aligned_results"
+}

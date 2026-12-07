@@ -1,0 +1,210 @@
+{
+  "normal": {
+    "clear": {
+      "original": {
+        "first_lift_step": {
+          "rescued": 2,
+          "lost": 0,
+          "paired_successes": 97,
+          "median_step_delta": 1,
+          "exact_mcnemar_p": 0.5
+        },
+        "hold_step": {
+          "rescued": 2,
+          "lost": 0,
+          "paired_successes": 97,
+          "median_step_delta": 1,
+          "exact_mcnemar_p": 0.5
+        }
+      },
+      "gated": {
+        "first_lift_step": {
+          "rescued": 0,
+          "lost": 1,
+          "paired_successes": 97,
+          "median_step_delta": 0,
+          "exact_mcnemar_p": 1.0
+        },
+        "hold_step": {
+          "rescued": 0,
+          "lost": 1,
+          "paired_successes": 97,
+          "median_step_delta": 0,
+          "exact_mcnemar_p": 1.0
+        }
+      }
+    },
+    "mask_third": {
+      "original": {
+        "first_lift_step": {
+          "rescued": 14,
+          "lost": 1,
+          "paired_successes": 55,
+          "median_step_delta": 2,
+          "exact_mcnemar_p": 0.0009765625
+        },
+        "hold_step": {
+          "rescued": 13,
+          "lost": 1,
+          "paired_successes": 55,
+          "median_step_delta": 2,
+          "exact_mcnemar_p": 0.0018310546875
+        }
+      },
+      "gated": {
+        "first_lift_step": {
+          "rescued": 5,
+          "lost": 7,
+          "paired_successes": 57,
+          "median_step_delta": 3,
+          "exact_mcnemar_p": 0.7744140625
+        },
+        "hold_step": {
+          "rescued": 4,
+          "lost": 7,
+          "paired_successes": 57,
+          "median_step_delta": 3,
+          "exact_mcnemar_p": 0.548828125
+        }
+      }
+    },
+    "mask_wrist": {
+      "original": {
+        "first_lift_step": {
+          "rescued": 7,
+          "lost": 5,
+          "paired_successes": 52,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.7744140625
+        },
+        "hold_step": {
+          "rescued": 6,
+          "lost": 6,
+          "paired_successes": 50,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 1.0
+        }
+      },
+      "gated": {
+        "first_lift_step": {
+          "rescued": 9,
+          "lost": 2,
+          "paired_successes": 70,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.0654296875
+        },
+        "hold_step": {
+          "rescued": 8,
+          "lost": 2,
+          "paired_successes": 68,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.109375
+        }
+      }
+    }
+  },
+  "wide": {
+    "clear": {
+      "original": {
+        "first_lift_step": {
+          "rescued": 5,
+          "lost": 3,
+          "paired_successes": 44,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.7265625
+        },
+        "hold_step": {
+          "rescued": 3,
+          "lost": 3,
+          "paired_successes": 44,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 1.0
+        }
+      },
+      "gated": {
+        "first_lift_step": {
+          "rescued": 5,
+          "lost": 3,
+          "paired_successes": 49,
+          "median_step_delta": 1,
+          "exact_mcnemar_p": 0.7265625
+        },
+        "hold_step": {
+          "rescued": 4,
+          "lost": 2,
+          "paired_successes": 49,
+          "median_step_delta": 1,
+          "exact_mcnemar_p": 0.6875
+        }
+      }
+    },
+    "mask_third": {
+      "original": {
+        "first_lift_step": {
+          "rescued": 9,
+          "lost": 1,
+          "paired_successes": 12,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.021484375
+        },
+        "hold_step": {
+          "rescued": 11,
+          "lost": 1,
+          "paired_successes": 10,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.00634765625
+        }
+      },
+      "gated": {
+        "first_lift_step": {
+          "rescued": 2,
+          "lost": 4,
+          "paired_successes": 16,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.6875
+        },
+        "hold_step": {
+          "rescued": 2,
+          "lost": 4,
+          "paired_successes": 16,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.6875
+        }
+      }
+    },
+    "mask_wrist": {
+      "original": {
+        "first_lift_step": {
+          "rescued": 6,
+          "lost": 3,
+          "paired_successes": 18,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.5078125
+        },
+        "hold_step": {
+          "rescued": 5,
+          "lost": 3,
+          "paired_successes": 18,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.7265625
+        }
+      },
+      "gated": {
+        "first_lift_step": {
+          "rescued": 5,
+          "lost": 2,
+          "paired_successes": 26,
+          "median_step_delta": 0.5,
+          "exact_mcnemar_p": 0.453125
+        },
+        "hold_step": {
+          "rescued": 4,
+          "lost": 2,
+          "paired_successes": 26,
+          "median_step_delta": 0.5,
+          "exact_mcnemar_p": 0.6875
+        }
+      }
+    }
+  }
+}

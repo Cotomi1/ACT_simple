@@ -1,0 +1,450 @@
+{
+  "normal": {
+    "clear": {
+      "original": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 99,
+          "median_steps": 39
+        },
+        "hold_step": {
+          "successes": 99,
+          "median_steps": 48
+        }
+      },
+      "gated": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 97,
+          "median_steps": 40
+        },
+        "hold_step": {
+          "successes": 97,
+          "median_steps": 49
+        }
+      },
+      "gated_vs_original": {
+        "first_lift_step": {
+          "rescued": 0,
+          "lost": 2,
+          "paired_successes": 97,
+          "median_step_delta": 1,
+          "exact_mcnemar_p": 0.5
+        },
+        "hold_step": {
+          "rescued": 0,
+          "lost": 2,
+          "paired_successes": 97,
+          "median_step_delta": 1,
+          "exact_mcnemar_p": 0.5
+        }
+      },
+      "occlusion_vs_clear": {
+        "original": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 0,
+            "paired_successes": 99,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.0
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 0,
+            "paired_successes": 99,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.0
+          }
+        },
+        "gated": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 0,
+            "paired_successes": 97,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.0
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 0,
+            "paired_successes": 97,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.0
+          }
+        }
+      }
+    },
+    "mask_third": {
+      "original": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 69,
+          "median_steps": 41
+        },
+        "hold_step": {
+          "successes": 68,
+          "median_steps": 50.0
+        }
+      },
+      "gated": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 62,
+          "median_steps": 48.0
+        },
+        "hold_step": {
+          "successes": 61,
+          "median_steps": 57
+        }
+      },
+      "gated_vs_original": {
+        "first_lift_step": {
+          "rescued": 18,
+          "lost": 25,
+          "paired_successes": 44,
+          "median_step_delta": 7.0,
+          "exact_mcnemar_p": 0.3603776529357674
+        },
+        "hold_step": {
+          "rescued": 19,
+          "lost": 26,
+          "paired_successes": 42,
+          "median_step_delta": 7.0,
+          "exact_mcnemar_p": 0.3712980344710104
+        }
+      },
+      "occlusion_vs_clear": {
+        "original": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 30,
+            "paired_successes": 69,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.862645149230957e-09
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 31,
+            "paired_successes": 68,
+            "median_step_delta": 0.0,
+            "exact_mcnemar_p": 9.313225746154785e-10
+          }
+        },
+        "gated": {
+          "first_lift_step": {
+            "rescued": 2,
+            "lost": 37,
+            "paired_successes": 60,
+            "median_step_delta": 7.0,
+            "exact_mcnemar_p": 2.841261448338628e-09
+          },
+          "hold_step": {
+            "rescued": 2,
+            "lost": 38,
+            "paired_successes": 59,
+            "median_step_delta": 7,
+            "exact_mcnemar_p": 1.4933903003111482e-09
+          }
+        }
+      }
+    },
+    "mask_wrist": {
+      "original": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 59,
+          "median_steps": 39
+        },
+        "hold_step": {
+          "successes": 56,
+          "median_steps": 48.0
+        }
+      },
+      "gated": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 79,
+          "median_steps": 39
+        },
+        "hold_step": {
+          "successes": 76,
+          "median_steps": 48.0
+        }
+      },
+      "gated_vs_original": {
+        "first_lift_step": {
+          "rescued": 22,
+          "lost": 2,
+          "paired_successes": 57,
+          "median_step_delta": 0,
+          "exact_mcnemar_p": 3.5881996154785156e-05
+        },
+        "hold_step": {
+          "rescued": 22,
+          "lost": 2,
+          "paired_successes": 54,
+          "median_step_delta": 0.0,
+          "exact_mcnemar_p": 3.5881996154785156e-05
+        }
+      },
+      "occlusion_vs_clear": {
+        "original": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 40,
+            "paired_successes": 59,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.8189894035458565e-12
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 43,
+            "paired_successes": 56,
+            "median_step_delta": 0.0,
+            "exact_mcnemar_p": 2.2737367544323206e-13
+          }
+        },
+        "gated": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 18,
+            "paired_successes": 79,
+            "median_step_delta": -1,
+            "exact_mcnemar_p": 7.62939453125e-06
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 21,
+            "paired_successes": 76,
+            "median_step_delta": -1.0,
+            "exact_mcnemar_p": 9.5367431640625e-07
+          }
+        }
+      }
+    }
+  },
+  "wide": {
+    "clear": {
+      "original": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 49,
+          "median_steps": 40
+        },
+        "hold_step": {
+          "successes": 47,
+          "median_steps": 49
+        }
+      },
+      "gated": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 54,
+          "median_steps": 41.5
+        },
+        "hold_step": {
+          "successes": 53,
+          "median_steps": 51
+        }
+      },
+      "gated_vs_original": {
+        "first_lift_step": {
+          "rescued": 8,
+          "lost": 3,
+          "paired_successes": 46,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.2265625
+        },
+        "hold_step": {
+          "rescued": 9,
+          "lost": 3,
+          "paired_successes": 44,
+          "median_step_delta": 1.0,
+          "exact_mcnemar_p": 0.14599609375
+        }
+      },
+      "occlusion_vs_clear": {
+        "original": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 0,
+            "paired_successes": 49,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.0
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 0,
+            "paired_successes": 47,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.0
+          }
+        },
+        "gated": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 0,
+            "paired_successes": 54,
+            "median_step_delta": 0.0,
+            "exact_mcnemar_p": 1.0
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 0,
+            "paired_successes": 53,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.0
+          }
+        }
+      }
+    },
+    "mask_third": {
+      "original": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 21,
+          "median_steps": 40
+        },
+        "hold_step": {
+          "successes": 21,
+          "median_steps": 49
+        }
+      },
+      "gated": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 18,
+          "median_steps": 45.5
+        },
+        "hold_step": {
+          "successes": 18,
+          "median_steps": 54.5
+        }
+      },
+      "gated_vs_original": {
+        "first_lift_step": {
+          "rescued": 8,
+          "lost": 11,
+          "paired_successes": 10,
+          "median_step_delta": 4.5,
+          "exact_mcnemar_p": 0.6476058959960938
+        },
+        "hold_step": {
+          "rescued": 8,
+          "lost": 11,
+          "paired_successes": 10,
+          "median_step_delta": 4.5,
+          "exact_mcnemar_p": 0.6476058959960938
+        }
+      },
+      "occlusion_vs_clear": {
+        "original": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 28,
+            "paired_successes": 21,
+            "median_step_delta": -2,
+            "exact_mcnemar_p": 7.450580596923828e-09
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 26,
+            "paired_successes": 21,
+            "median_step_delta": -2,
+            "exact_mcnemar_p": 2.9802322387695312e-08
+          }
+        },
+        "gated": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 36,
+            "paired_successes": 18,
+            "median_step_delta": 2.5,
+            "exact_mcnemar_p": 2.9103830456733704e-11
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 35,
+            "paired_successes": 18,
+            "median_step_delta": 2.5,
+            "exact_mcnemar_p": 5.820766091346741e-11
+          }
+        }
+      }
+    },
+    "mask_wrist": {
+      "original": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 24,
+          "median_steps": 40.0
+        },
+        "hold_step": {
+          "successes": 23,
+          "median_steps": 49
+        }
+      },
+      "gated": {
+        "episodes": 100,
+        "first_lift_step": {
+          "successes": 31,
+          "median_steps": 40
+        },
+        "hold_step": {
+          "successes": 30,
+          "median_steps": 49.0
+        }
+      },
+      "gated_vs_original": {
+        "first_lift_step": {
+          "rescued": 9,
+          "lost": 2,
+          "paired_successes": 22,
+          "median_step_delta": 0.0,
+          "exact_mcnemar_p": 0.0654296875
+        },
+        "hold_step": {
+          "rescued": 8,
+          "lost": 1,
+          "paired_successes": 22,
+          "median_step_delta": 0.0,
+          "exact_mcnemar_p": 0.0390625
+        }
+      },
+      "occlusion_vs_clear": {
+        "original": {
+          "first_lift_step": {
+            "rescued": 1,
+            "lost": 26,
+            "paired_successes": 23,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 4.172325134277344e-07
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 24,
+            "paired_successes": 23,
+            "median_step_delta": 0,
+            "exact_mcnemar_p": 1.1920928955078125e-07
+          }
+        },
+        "gated": {
+          "first_lift_step": {
+            "rescued": 0,
+            "lost": 23,
+            "paired_successes": 31,
+            "median_step_delta": -1,
+            "exact_mcnemar_p": 2.384185791015625e-07
+          },
+          "hold_step": {
+            "rescued": 0,
+            "lost": 23,
+            "paired_successes": 30,
+            "median_step_delta": -1.0,
+            "exact_mcnemar_p": 2.384185791015625e-07
+          }
+        }
+      }
+    }
+  }
+}

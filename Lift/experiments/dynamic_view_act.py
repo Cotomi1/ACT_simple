@@ -86,11 +86,13 @@ def init_digest(policy):
     return digest.hexdigest()
 
 
-def prepare_frames(cache, path):
+def prepare_frames(cache, path, *, expected_episodes=200, expected_frames=9666):
     """Decode a one-pass uint8 cache from the verified, read-only Parquet files."""
     info = json.loads((cache / "meta" / "info.json").read_text(encoding="utf-8"))
-    if (info["total_episodes"], info["total_frames"], info["total_videos"], info["fps"]) != (200, 9666, 0, 20):
-        raise ValueError("Expected the original 200-episode image-based Panda Lift dataset.")
+    if (info["total_episodes"], info["total_frames"], info["total_videos"], info["fps"]) != (
+        expected_episodes, expected_frames, 0, 20
+    ):
+        raise ValueError(f"Unexpected Panda Lift dataset for {expected_episodes} episodes / {expected_frames} frames.")
     count = info["total_frames"]
     states = np.empty((count, 9), dtype=np.float32)
     actions = np.empty((count, 7), dtype=np.float32)

@@ -70,7 +70,7 @@ def verify_training(root, protocol):
     write_json(root / "training_parity.json", evidence)
 
 
-def run_shard(root, label, seed, episode_count, wide, model, condition, trace):
+def run_shard(root, label, seed, episode_count, wide, model, condition, trace, overlap=False):
     stem = root / "evaluation_shards" / f"{label}_{seed}"
     expected = {(seed, episode) for episode in range(1, episode_count + 1)}
     target = stem
@@ -91,6 +91,8 @@ def run_shard(root, label, seed, episode_count, wide, model, condition, trace):
         command.append("--wide")
     if trace:
         command.append("--trace")
+    if overlap:
+        command.append("--overlap-ensemble")
     log = target.with_suffix(".log")
     with log.open("w", encoding="utf-8") as file:
         proc = subprocess.run(command, stdout=file, stderr=subprocess.STDOUT)
@@ -101,7 +103,7 @@ def run_shard(root, label, seed, episode_count, wide, model, condition, trace):
     return target
 
 
-def evaluate_requests(root, jobs, workers):
+def evaluate_requests(root, jobs, workers, *, overlap=False):
     (root / "evaluation_shards").mkdir(exist_ok=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         pending = []
@@ -111,7 +113,7 @@ def evaluate_requests(root, jobs, workers):
                 load_rows(target / "episodes.csv", cases(split), wide)
                 continue
             tasks = [pool.submit(run_shard, root, label, seed, split["episodes_per_seed"], wide,
-                                 model, condition, trace) for seed in split["seeds"]]
+                                 model, condition, trace, overlap) for seed in split["seeds"]]
             pending.append((target, tasks, trace))
         for target, tasks, trace in pending:
             paths = [task.result() for task in tasks]
