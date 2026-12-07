@@ -476,3 +476,48 @@ python "Push T/scripts/evaluate.py" --checkpoint $weights --device cuda --fps 50
 | 3501–3600 | 卡住时提前重规划，恢复窗口 10 步 | 53/100 | 62.1% |
 
 2.5 mm 条件限幅在百局中救回 11 局、丢失 17 局。提前重规划用 0.4 秒窗口判断接触前后的进展，诊断用到仿真 T 块与推头状态。相对硬切换救回 12 局、丢失 12 局。[限幅开发集](eval_results/local_90k_closed_loop_recovery/brake_dev_summary.csv) · [限幅百局与配对结果](eval_results/local_90k_closed_loop_recovery/brake_100_summary.csv) · [提前重规划百局](eval_results/local_90k_closed_loop_recovery/early_replan_summary.csv) · [提前重规划配置](eval_results/local_90k_closed_loop_recovery/early_replan_manifest.json)
+
+## 混合 70k · 抖动调优与新布局配对测试
+
+复用混合 **1,068 条示范从零训练**的 70k 权重，固定预测 90 步、常规执行 40 步、50 Hz 和 80 秒上限。覆盖率达到 90% 并连续保持 0.5 秒计成功。实验在本机 RTX 4060 Laptop 上运行，所有组使用同一份权重和场景。动作块执行连续性的参考包括 [ACT 官方实现](https://github.com/tonyzhaozh/act/blob/main/imitate_episodes.py)、[RTC](https://arxiv.org/abs/2506.07339) 和 [PACE](https://arxiv.org/abs/2606.00537)。
+
+### 轨迹诊断与推理改动
+
+- `1966358` 在换块附近出现折返，随后在同一动作块内从 10.76 秒的首次达标跌至 10.98 秒的 90% 以下。原轨迹最长连续达标 0.20 秒。从首次达标时的原状态分支复放，保持最后一条限幅后的推头命令可以连续达标 0.50 秒。
+- `1528022` 有换块折返，也在块内持续接触时将 T 块推离目标，原峰值为 52.7%。组合方案在 7.80 秒和 48.58 秒触发提前重规划，53.24 秒成功。组合方案在 `1966358` 上于 11.56 秒成功。
+
+| 方案 | 推理设置 |
+| --- | --- |
+| 硬切换 | 每 40 个控制步重预测 |
+| 5 步余弦 | 换块时将旧块剩余动作和新块按同一执行时刻对齐，在 5 步内过渡 |
+| 达标停稳 | 覆盖率达到 90% 时保持最后一条限幅后的推头命令。覆盖率跌破门槛时退出保持并请求重新规划。筛选中另测试了保持实测推头 XY |
+| 退步重规划 | 检查过去 0.40 秒，窗口内至少 3 个控制步接触、覆盖率峰值至少 15%、当前覆盖率较峰值下降至少 8 个百分点时提前重预测。恢复窗口 10 步，触发间隔至少 40 个控制步 |
+| 组合 | 同时启用达标停稳与退步重规划 |
+
+停稳和退步检测使用 **MuJoCo 真实覆盖率或接触状态**。组合方案的评估口径为 ACT 加仿真状态反馈。
+
+### 22 局筛选与原 100 局复测
+
+在已有 100 局中取全部 11 个失败局和 11 个成功局进行筛选。硬切换为 11/22。5 步余弦、保持最后命令、保持实际推头 XY、单独退步重规划的结果分别为 **15/22、12/22、12/22、15/22**。四种方案新增 88 局。[筛选汇总](eval_results/mixed1068_70k_jitter_tuning/pilot/summary.csv) · [逐局数据](eval_results/mixed1068_70k_jitter_tuning/pilot/results_by_seed.csv) · [配置](eval_results/mixed1068_70k_jitter_tuning/pilot/manifest.json)
+
+随后在原 100 个布局上各跑 100 局，复用既有硬切换基线。这批布局参与了调优筛选。
+
+| 方案 | 40 秒内成功 | 80 秒内成功 | 相对硬切换救回／丢失 | 平均最终覆盖率 |
+| --- | ---: | ---: | ---: | ---: |
+| 硬切换 | 87/100 | 89/100 | 基准 | 86.8% |
+| 5 步余弦 | 80/100 | 87/100 | 6／8 | 82.7% |
+| 达标停稳 | 88/100 | 90/100 | 1／0 | 85.1% |
+| **组合** | **91/100** | **93/100** | **5／1** | **86.9%** |
+
+在共同前 8 秒内，5 步余弦将换块后前 6 步的实测推头折返率从 2.32% 降到 1.08%。折返判据为连续两段位移均至少 0.2 mm、方向夹角至少 120°。两段视频对应的失败种子在余弦和组合方案下均成功，但余弦在完整配对中的净成功数减少 2 局。[原 100 局汇总](eval_results/mixed1068_70k_jitter_tuning/retest/summary.csv) · [逐局数据](eval_results/mixed1068_70k_jitter_tuning/retest/results_by_seed.csv) · [配置](eval_results/mixed1068_70k_jitter_tuning/retest/manifest.json)
+
+### 锁定组合方案后的新 100 局配对
+
+用 Python `random.Random(2026120703).sample` 从 `2000000–2999999` 无放回抽取 100 个新种子。两组各运行 100 局，种子与之前调优使用的 100 局无交集。
+
+| 方案 | 40 秒内成功 | 80 秒内成功 | 相对硬切换救回／丢失 | 平均最终覆盖率 |
+| --- | ---: | ---: | ---: | ---: |
+| 硬切换 | 82/100 | 84/100 | 基准 | 83.9% |
+| 组合 | 85/100 | 86/100 | 5／3 | 83.6% |
+
+组合方案在新布局上净增 2 局（精确配对 McNemar 检验 `p=0.727`）。共同前 8 秒的总折返次数为硬切换 162 次、组合 164 次。现有结果支持将组合方案保留为仿真恢复候选，硬切换继续作为主基线。[新布局汇总](eval_results/mixed1068_70k_jitter_tuning/fresh/summary.csv) · [200 局逐种子数据](eval_results/mixed1068_70k_jitter_tuning/fresh/results_by_seed.csv) · [种子与参数](eval_results/mixed1068_70k_jitter_tuning/fresh/manifest.json)
