@@ -1,0 +1,354 @@
+INFO 2026-12-06 20:51:33,470 train_human: dataset=human_only_verified_v2 (546 eps, 279134 frames), chunk=60, exec=35, bs=32, steps=80000, lr=1e-05, lr_bb=1e-05, kl=10, drop=0.1, backbone=resnet18, dim=512, drop_pause_ge=0
+INFO 2026-12-06 20:51:33,474 {'batch_size': 32,
+ 'dataset': {'episodes': None,
+             'image_transforms': {'enable': False,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'local/panda_pusht',
+             'revision': None,
+             'root': 'D:\\MachineL_PJ_Env\\pusht_human_only\\data\\human_only_verified_v2',
+             'use_imagenet_stats': True,
+             'video_backend': 'pyav'},
+ 'env': None,
+ 'eval': {'batch_size': 50, 'n_episodes': 50, 'use_async_envs': False},
+ 'eval_freq': 20000,
+ 'job_name': 'act',
+ 'log_freq': 200,
+ 'num_workers': 0,
+ 'optimizer': {'betas': [0.9, 0.999],
+               'eps': 1e-08,
+               'grad_clip_norm': 10.0,
+               'lr': 1e-05,
+               'type': 'adamw',
+               'weight_decay': 0.0001},
+ 'output_dir': 'D:\\MachineL_PJ_Env\\pusht_human_only\\outputs\\round2_resume_c60_to80k',
+ 'policy': {'chunk_size': 60,
+            'device': 'cuda',
+            'dim_feedforward': 3200,
+            'dim_model': 512,
+            'dropout': 0.1,
+            'feedforward_activation': 'relu',
+            'input_features': {'observation.images.overhead': {'shape': [3,
+                                                                         96,
+                                                                         96],
+                                                               'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [2],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'kl_weight': 10.0,
+            'latent_dim': 32,
+            'license': None,
+            'n_action_steps': 35,
+            'n_decoder_layers': 1,
+            'n_encoder_layers': 4,
+            'n_heads': 8,
+            'n_obs_steps': 1,
+            'n_vae_encoder_layers': 4,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.MEAN_STD: 'MEAN_STD'>},
+            'optimizer_lr': 1e-05,
+            'optimizer_lr_backbone': 1e-05,
+            'optimizer_weight_decay': 0.0001,
+            'output_features': {'action': {'shape': [2],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pre_norm': False,
+            'pretrained_backbone_weights': None,
+            'private': None,
+            'push_to_hub': False,
+            'replace_final_stride_with_dilation': 0,
+            'repo_id': None,
+            'tags': None,
+            'temporal_ensemble_coeff': None,
+            'type': 'act',
+            'use_amp': False,
+            'use_vae': True,
+            'vision_backbone': 'resnet18'},
+ 'resume': True,
+ 'save_checkpoint': True,
+ 'save_freq': 5000,
+ 'scheduler': None,
+ 'seed': 1001,
+ 'steps': 80000,
+ 'use_policy_training_preset': True,
+ 'wandb': {'disable_artifact': False,
+           'enable': False,
+           'entity': None,
+           'mode': None,
+           'notes': None,
+           'project': 'lerobot',
+           'run_id': None}}
+INFO 2026-12-06 20:51:33,476 Logs will be saved locally.
+INFO 2026-12-06 20:51:33,482 Creating dataset
+INFO 2026-12-06 20:51:38,421 Loaded FastHumanPushTDataset (active=279134 / total=279134 frames, dropped_pause=0, 546 eps) in 4.94s
+INFO 2026-12-06 20:51:38,421 Creating policy
+INFO 2026-12-06 20:51:39,211 Creating optimizer and scheduler
+INFO 2026-12-06 20:51:39,742 Output dir: D:\MachineL_PJ_Env\pusht_human_only\outputs\round2_resume_c60_to80k
+INFO 2026-12-06 20:51:39,743 cfg.steps=80000 (80K)
+INFO 2026-12-06 20:51:39,743 dataset.num_frames=279134 (279K)
+INFO 2026-12-06 20:51:39,743 dataset.num_episodes=546
+INFO 2026-12-06 20:51:39,743 num_learnable_params=51568514 (52M)
+INFO 2026-12-06 20:51:39,743 num_total_params=51568532 (52M)
+INFO 2026-12-06 20:51:39,743 Start offline training on a fixed dataset
+INFO 2026-12-06 20:51:59,404 step:60K smpl:2M ep:4K epch:6.90 loss:0.088 grdn:3.823 lr:1.0e-05 updt_s:0.081 data_s:0.017
+INFO 2026-12-06 20:52:17,472 step:60K smpl:2M ep:4K epch:6.92 loss:0.086 grdn:3.659 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:52:35,678 step:61K smpl:2M ep:4K epch:6.95 loss:0.087 grdn:3.776 lr:1.0e-05 updt_s:0.074 data_s:0.017
+INFO 2026-12-06 20:52:53,816 step:61K smpl:2M ep:4K epch:6.97 loss:0.087 grdn:3.764 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:53:11,969 step:61K smpl:2M ep:4K epch:6.99 loss:0.087 grdn:3.565 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:53:30,130 step:61K smpl:2M ep:4K epch:7.02 loss:0.087 grdn:3.702 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:53:48,265 step:61K smpl:2M ep:4K epch:7.04 loss:0.088 grdn:3.636 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:54:06,388 step:62K smpl:2M ep:4K epch:7.06 loss:0.088 grdn:3.679 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:54:24,608 step:62K smpl:2M ep:4K epch:7.08 loss:0.086 grdn:3.716 lr:1.0e-05 updt_s:0.074 data_s:0.017
+INFO 2026-12-06 20:54:42,545 step:62K smpl:2M ep:4K epch:7.11 loss:0.089 grdn:3.786 lr:1.0e-05 updt_s:0.073 data_s:0.016
+INFO 2026-12-06 20:55:00,794 step:62K smpl:2M ep:4K epch:7.13 loss:0.087 grdn:3.759 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:55:19,006 step:62K smpl:2M ep:4K epch:7.15 loss:0.087 grdn:3.588 lr:1.0e-05 updt_s:0.074 data_s:0.017
+INFO 2026-12-06 20:55:36,870 step:63K smpl:2M ep:4K epch:7.18 loss:0.088 grdn:3.732 lr:1.0e-05 updt_s:0.072 data_s:0.016
+INFO 2026-12-06 20:55:54,896 step:63K smpl:2M ep:4K epch:7.20 loss:0.087 grdn:3.631 lr:1.0e-05 updt_s:0.073 data_s:0.016
+INFO 2026-12-06 20:56:12,643 step:63K smpl:2M ep:4K epch:7.22 loss:0.086 grdn:3.584 lr:1.0e-05 updt_s:0.073 data_s:0.016
+INFO 2026-12-06 20:56:30,147 step:63K smpl:2M ep:4K epch:7.25 loss:0.090 grdn:3.826 lr:1.0e-05 updt_s:0.072 data_s:0.015
+INFO 2026-12-06 20:56:47,886 step:63K smpl:2M ep:4K epch:7.27 loss:0.086 grdn:3.592 lr:1.0e-05 updt_s:0.072 data_s:0.016
+INFO 2026-12-06 20:57:05,951 step:64K smpl:2M ep:4K epch:7.29 loss:0.086 grdn:3.743 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:57:23,989 step:64K smpl:2M ep:4K epch:7.31 loss:0.088 grdn:3.817 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:57:42,096 step:64K smpl:2M ep:4K epch:7.34 loss:0.088 grdn:3.599 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:58:00,176 step:64K smpl:2M ep:4K epch:7.36 loss:0.086 grdn:3.683 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:58:18,139 step:64K smpl:2M ep:4K epch:7.38 loss:0.086 grdn:3.603 lr:1.0e-05 updt_s:0.073 data_s:0.016
+INFO 2026-12-06 20:58:36,445 step:65K smpl:2M ep:4K epch:7.41 loss:0.087 grdn:3.861 lr:1.0e-05 updt_s:0.074 data_s:0.017
+INFO 2026-12-06 20:58:54,499 step:65K smpl:2M ep:4K epch:7.43 loss:0.088 grdn:3.718 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:59:12,635 step:65K smpl:2M ep:4K epch:7.45 loss:0.088 grdn:3.804 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:59:12,636 Checkpoint policy after step 65000
+INFO 2026-12-06 20:59:13,132 Checkpoint: D:\MachineL_PJ_Env\pusht_human_only\outputs\round2_resume_c60_to80k\checkpoints\065000
+INFO 2026-12-06 20:59:31,295 step:65K smpl:2M ep:4K epch:7.47 loss:0.085 grdn:3.488 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 20:59:49,465 step:65K smpl:2M ep:4K epch:7.50 loss:0.085 grdn:3.655 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:00:07,519 step:66K smpl:2M ep:4K epch:7.52 loss:0.086 grdn:3.441 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:00:25,522 step:66K smpl:2M ep:4K epch:7.54 loss:0.086 grdn:3.512 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:00:43,555 step:66K smpl:2M ep:4K epch:7.57 loss:0.086 grdn:3.519 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:01:01,796 step:66K smpl:2M ep:4K epch:7.59 loss:0.086 grdn:3.518 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:01:19,978 step:66K smpl:2M ep:4K epch:7.61 loss:0.087 grdn:3.658 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:01:38,096 step:67K smpl:2M ep:4K epch:7.64 loss:0.086 grdn:3.777 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:01:56,300 step:67K smpl:2M ep:4K epch:7.66 loss:0.086 grdn:3.686 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:02:14,372 step:67K smpl:2M ep:4K epch:7.68 loss:0.086 grdn:3.579 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:02:32,451 step:67K smpl:2M ep:4K epch:7.70 loss:0.088 grdn:3.807 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:02:50,624 step:67K smpl:2M ep:4K epch:7.73 loss:0.086 grdn:3.654 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:03:08,738 step:68K smpl:2M ep:4K epch:7.75 loss:0.086 grdn:3.537 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:03:26,765 step:68K smpl:2M ep:4K epch:7.77 loss:0.084 grdn:3.624 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:03:44,833 step:68K smpl:2M ep:4K epch:7.80 loss:0.085 grdn:3.675 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:04:02,817 step:68K smpl:2M ep:4K epch:7.82 loss:0.085 grdn:3.650 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:04:21,025 step:68K smpl:2M ep:4K epch:7.84 loss:0.088 grdn:3.790 lr:1.0e-05 updt_s:0.074 data_s:0.017
+INFO 2026-12-06 21:04:39,061 step:69K smpl:2M ep:4K epch:7.86 loss:0.085 grdn:3.492 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:04:57,484 step:69K smpl:2M ep:4K epch:7.89 loss:0.086 grdn:3.585 lr:1.0e-05 updt_s:0.075 data_s:0.017
+INFO 2026-12-06 21:05:15,675 step:69K smpl:2M ep:4K epch:7.91 loss:0.084 grdn:3.425 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:05:33,680 step:69K smpl:2M ep:4K epch:7.93 loss:0.082 grdn:3.527 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:05:51,740 step:69K smpl:2M ep:4K epch:7.96 loss:0.082 grdn:3.458 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:06:09,913 step:70K smpl:2M ep:4K epch:7.98 loss:0.082 grdn:3.572 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:06:28,161 step:70K smpl:2M ep:4K epch:8.00 loss:0.083 grdn:3.475 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:06:46,289 step:70K smpl:2M ep:4K epch:8.02 loss:0.084 grdn:3.526 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:06:46,290 Checkpoint policy after step 70000
+INFO 2026-12-06 21:06:46,717 Checkpoint: D:\MachineL_PJ_Env\pusht_human_only\outputs\round2_resume_c60_to80k\checkpoints\070000
+INFO 2026-12-06 21:07:05,015 step:70K smpl:2M ep:4K epch:8.05 loss:0.084 grdn:3.363 lr:1.0e-05 updt_s:0.074 data_s:0.017
+INFO 2026-12-06 21:07:23,240 step:70K smpl:2M ep:4K epch:8.07 loss:0.082 grdn:3.367 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:07:41,385 step:71K smpl:2M ep:4K epch:8.09 loss:0.083 grdn:3.344 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:07:59,484 step:71K smpl:2M ep:4K epch:8.12 loss:0.084 grdn:3.564 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:08:17,442 step:71K smpl:2M ep:4K epch:8.14 loss:0.083 grdn:3.383 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:08:35,595 step:71K smpl:2M ep:4K epch:8.16 loss:0.085 grdn:3.809 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:08:53,633 step:71K smpl:2M ep:4K epch:8.19 loss:0.083 grdn:3.523 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:09:11,703 step:72K smpl:2M ep:4K epch:8.21 loss:0.082 grdn:3.562 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:09:29,876 step:72K smpl:2M ep:4K epch:8.23 loss:0.082 grdn:3.417 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:09:47,932 step:72K smpl:2M ep:5K epch:8.25 loss:0.083 grdn:3.493 lr:1.0e-05 updt_s:0.074 data_s:0.016
+INFO 2026-12-06 21:10:06,069 step:72K smpl:2M ep:5K epch:8.28 loss:0.082 grdn:3.303 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:10:24,115 step:72K smpl:2M ep:5K epch:8.30 loss:0.084 grdn:3.568 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:10:42,167 step:73K smpl:2M ep:5K epch:8.32 loss:0.082 grdn:3.317 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:11:00,199 step:73K smpl:2M ep:5K epch:8.35 loss:0.083 grdn:3.464 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 21:11:18,301 step:73K smpl:2M ep:5K epch:8.37 loss:0.081 grdn:3.452 lr:1.0e-05 updt_s:0.074 data_s:0.016
+INFO 2026-12-06 21:11:35,835 step:73K smpl:2M ep:5K epch:8.39 loss:0.084 grdn:3.484 lr:1.0e-05 updt_s:0.073 data_s:0.015
+INFO 2026-12-06 21:11:53,364 step:73K smpl:2M ep:5K epch:8.41 loss:0.082 grdn:3.489 lr:1.0e-05 updt_s:0.072 data_s:0.015
+INFO 2026-12-06 21:12:10,872 step:74K smpl:2M ep:5K epch:8.44 loss:0.082 grdn:3.252 lr:1.0e-05 updt_s:0.072 data_s:0.015
+INFO 2026-12-06 21:12:28,347 step:74K smpl:2M ep:5K epch:8.46 loss:0.081 grdn:3.377 lr:1.0e-05 updt_s:0.072 data_s:0.015
+INFO 2026-12-06 21:12:45,885 step:74K smpl:2M ep:5K epch:8.48 loss:0.084 grdn:3.469 lr:1.0e-05 updt_s:0.072 data_s:0.015
+INFO 2026-12-06 21:13:03,337 step:74K smpl:2M ep:5K epch:8.51 loss:0.081 grdn:3.570 lr:1.0e-05 updt_s:0.072 data_s:0.015
+INFO 2026-12-06 21:13:20,755 step:74K smpl:2M ep:5K epch:8.53 loss:0.085 grdn:3.661 lr:1.0e-05 updt_s:0.072 data_s:0.015
+INFO 2026-12-06 23:10:29,402 train_human: dataset=human_only_verified_v2 (546 eps, 279134 frames), chunk=60, exec=35, bs=32, steps=80000, lr=1e-05, lr_bb=1e-05, kl=10, drop=0.1, backbone=resnet18, dim=512, drop_pause_ge=0
+INFO 2026-12-06 23:10:29,407 {'batch_size': 32,
+ 'dataset': {'episodes': None,
+             'image_transforms': {'enable': False,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'local/panda_pusht',
+             'revision': None,
+             'root': 'D:\\MachineL_PJ_Env\\pusht_human_only\\data\\human_only_verified_v2',
+             'use_imagenet_stats': True,
+             'video_backend': 'pyav'},
+ 'env': None,
+ 'eval': {'batch_size': 50, 'n_episodes': 50, 'use_async_envs': False},
+ 'eval_freq': 20000,
+ 'job_name': 'act',
+ 'log_freq': 200,
+ 'num_workers': 0,
+ 'optimizer': {'betas': [0.9, 0.999],
+               'eps': 1e-08,
+               'grad_clip_norm': 10.0,
+               'lr': 1e-05,
+               'type': 'adamw',
+               'weight_decay': 0.0001},
+ 'output_dir': 'D:\\MachineL_PJ_Env\\pusht_human_only\\outputs\\round2_part2_70k_to_80k',
+ 'policy': {'chunk_size': 60,
+            'device': 'cuda',
+            'dim_feedforward': 3200,
+            'dim_model': 512,
+            'dropout': 0.1,
+            'feedforward_activation': 'relu',
+            'input_features': {'observation.images.overhead': {'shape': [3,
+                                                                         96,
+                                                                         96],
+                                                               'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [2],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'kl_weight': 10.0,
+            'latent_dim': 32,
+            'license': None,
+            'n_action_steps': 35,
+            'n_decoder_layers': 1,
+            'n_encoder_layers': 4,
+            'n_heads': 8,
+            'n_obs_steps': 1,
+            'n_vae_encoder_layers': 4,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.MEAN_STD: 'MEAN_STD'>},
+            'optimizer_lr': 1e-05,
+            'optimizer_lr_backbone': 1e-05,
+            'optimizer_weight_decay': 0.0001,
+            'output_features': {'action': {'shape': [2],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pre_norm': False,
+            'pretrained_backbone_weights': None,
+            'private': None,
+            'push_to_hub': False,
+            'replace_final_stride_with_dilation': 0,
+            'repo_id': None,
+            'tags': None,
+            'temporal_ensemble_coeff': None,
+            'type': 'act',
+            'use_amp': False,
+            'use_vae': True,
+            'vision_backbone': 'resnet18'},
+ 'resume': True,
+ 'save_checkpoint': True,
+ 'save_freq': 5000,
+ 'scheduler': None,
+ 'seed': 1001,
+ 'steps': 80000,
+ 'use_policy_training_preset': True,
+ 'wandb': {'disable_artifact': False,
+           'enable': False,
+           'entity': None,
+           'mode': None,
+           'notes': None,
+           'project': 'lerobot',
+           'run_id': None}}
+INFO 2026-12-06 23:10:29,407 Logs will be saved locally.
+INFO 2026-12-06 23:10:29,413 Creating dataset
+INFO 2026-12-06 23:10:33,094 Loaded FastHumanPushTDataset (active=279134 / total=279134 frames, dropped_pause=0, 546 eps) in 3.68s
+INFO 2026-12-06 23:10:33,094 Creating policy
+INFO 2026-12-06 23:10:33,896 Creating optimizer and scheduler
+INFO 2026-12-06 23:10:34,299 Output dir: D:\MachineL_PJ_Env\pusht_human_only\outputs\round2_part2_70k_to_80k
+INFO 2026-12-06 23:10:34,299 cfg.steps=80000 (80K)
+INFO 2026-12-06 23:10:34,299 dataset.num_frames=279134 (279K)
+INFO 2026-12-06 23:10:34,299 dataset.num_episodes=546
+INFO 2026-12-06 23:10:34,299 num_learnable_params=51568514 (52M)
+INFO 2026-12-06 23:10:34,299 num_total_params=51568532 (52M)
+INFO 2026-12-06 23:10:34,301 Start offline training on a fixed dataset
+INFO 2026-12-06 23:10:53,192 step:70K smpl:2M ep:4K epch:8.05 loss:0.081 grdn:3.445 lr:1.0e-05 updt_s:0.080 data_s:0.014
+INFO 2026-12-06 23:11:11,420 step:70K smpl:2M ep:4K epch:8.07 loss:0.085 grdn:3.653 lr:1.0e-05 updt_s:0.074 data_s:0.016
+INFO 2026-12-06 23:11:29,547 step:71K smpl:2M ep:4K epch:8.09 loss:0.082 grdn:3.422 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:11:47,740 step:71K smpl:2M ep:4K epch:8.12 loss:0.082 grdn:3.440 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:12:05,414 step:71K smpl:2M ep:4K epch:8.14 loss:0.084 grdn:3.612 lr:1.0e-05 updt_s:0.072 data_s:0.016
+INFO 2026-12-06 23:12:23,224 step:71K smpl:2M ep:4K epch:8.16 loss:0.085 grdn:3.535 lr:1.0e-05 updt_s:0.072 data_s:0.016
+INFO 2026-12-06 23:12:41,146 step:71K smpl:2M ep:4K epch:8.19 loss:0.084 grdn:3.604 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:12:59,177 step:72K smpl:2M ep:4K epch:8.21 loss:0.081 grdn:3.516 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:13:17,208 step:72K smpl:2M ep:4K epch:8.23 loss:0.083 grdn:3.693 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:13:35,296 step:72K smpl:2M ep:5K epch:8.25 loss:0.082 grdn:3.669 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:13:53,381 step:72K smpl:2M ep:5K epch:8.28 loss:0.081 grdn:3.585 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:14:11,447 step:72K smpl:2M ep:5K epch:8.30 loss:0.083 grdn:3.593 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:14:29,584 step:73K smpl:2M ep:5K epch:8.32 loss:0.081 grdn:3.305 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:14:47,600 step:73K smpl:2M ep:5K epch:8.35 loss:0.081 grdn:3.510 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:15:05,716 step:73K smpl:2M ep:5K epch:8.37 loss:0.083 grdn:3.695 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:15:23,832 step:73K smpl:2M ep:5K epch:8.39 loss:0.082 grdn:3.466 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:15:41,911 step:73K smpl:2M ep:5K epch:8.41 loss:0.085 grdn:3.595 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:15:59,847 step:74K smpl:2M ep:5K epch:8.44 loss:0.083 grdn:3.590 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:16:17,745 step:74K smpl:2M ep:5K epch:8.46 loss:0.083 grdn:3.417 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:16:35,698 step:74K smpl:2M ep:5K epch:8.48 loss:0.082 grdn:3.613 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:16:53,641 step:74K smpl:2M ep:5K epch:8.51 loss:0.083 grdn:3.586 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:17:11,604 step:74K smpl:2M ep:5K epch:8.53 loss:0.083 grdn:3.579 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:17:29,552 step:75K smpl:2M ep:5K epch:8.55 loss:0.082 grdn:3.540 lr:1.0e-05 updt_s:0.073 data_s:0.016
+INFO 2026-12-06 23:17:47,567 step:75K smpl:2M ep:5K epch:8.58 loss:0.082 grdn:3.363 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:18:05,511 step:75K smpl:2M ep:5K epch:8.60 loss:0.080 grdn:3.323 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:18:05,512 Checkpoint policy after step 75000
+INFO 2026-12-06 23:18:05,986 Checkpoint: D:\MachineL_PJ_Env\pusht_human_only\outputs\round2_part2_70k_to_80k\checkpoints\075000
+INFO 2026-12-06 23:18:24,041 step:75K smpl:2M ep:5K epch:8.62 loss:0.082 grdn:3.574 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:18:41,959 step:75K smpl:2M ep:5K epch:8.64 loss:0.083 grdn:3.553 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:19:00,005 step:76K smpl:2M ep:5K epch:8.67 loss:0.082 grdn:3.557 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:19:18,080 step:76K smpl:2M ep:5K epch:8.69 loss:0.081 grdn:3.589 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:19:36,154 step:76K smpl:2M ep:5K epch:8.71 loss:0.082 grdn:3.480 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:19:54,125 step:76K smpl:2M ep:5K epch:8.74 loss:0.079 grdn:3.365 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:20:11,981 step:76K smpl:2M ep:5K epch:8.76 loss:0.082 grdn:3.465 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:20:29,884 step:77K smpl:2M ep:5K epch:8.78 loss:0.084 grdn:3.674 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:20:47,807 step:77K smpl:2M ep:5K epch:8.80 loss:0.083 grdn:3.423 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:21:05,664 step:77K smpl:2M ep:5K epch:8.83 loss:0.082 grdn:3.580 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:21:23,626 step:77K smpl:2M ep:5K epch:8.85 loss:0.080 grdn:3.245 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:21:41,739 step:77K smpl:2M ep:5K epch:8.87 loss:0.080 grdn:3.335 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:21:59,642 step:78K smpl:2M ep:5K epch:8.90 loss:0.082 grdn:3.441 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:22:17,574 step:78K smpl:2M ep:5K epch:8.92 loss:0.081 grdn:3.357 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:22:35,448 step:78K smpl:2M ep:5K epch:8.94 loss:0.080 grdn:3.338 lr:1.0e-05 updt_s:0.072 data_s:0.016
+INFO 2026-12-06 23:22:53,810 step:78K smpl:3M ep:5K epch:8.96 loss:0.081 grdn:3.451 lr:1.0e-05 updt_s:0.074 data_s:0.018
+INFO 2026-12-06 23:23:12,006 step:78K smpl:3M ep:5K epch:8.99 loss:0.082 grdn:3.550 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:23:30,090 step:79K smpl:3M ep:5K epch:9.01 loss:0.079 grdn:3.393 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:23:48,586 step:79K smpl:3M ep:5K epch:9.03 loss:0.081 grdn:3.401 lr:1.0e-05 updt_s:0.075 data_s:0.017
+INFO 2026-12-06 23:24:06,576 step:79K smpl:3M ep:5K epch:9.06 loss:0.080 grdn:3.383 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:24:24,377 step:79K smpl:3M ep:5K epch:9.08 loss:0.078 grdn:3.249 lr:1.0e-05 updt_s:0.072 data_s:0.017
+INFO 2026-12-06 23:24:42,367 step:79K smpl:3M ep:5K epch:9.10 loss:0.078 grdn:3.239 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:25:00,438 step:80K smpl:3M ep:5K epch:9.13 loss:0.080 grdn:3.480 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:25:18,631 step:80K smpl:3M ep:5K epch:9.15 loss:0.079 grdn:3.200 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:25:36,692 step:80K smpl:3M ep:5K epch:9.17 loss:0.080 grdn:3.451 lr:1.0e-05 updt_s:0.073 data_s:0.017
+INFO 2026-12-06 23:25:36,693 Checkpoint policy after step 80000
+INFO 2026-12-06 23:25:37,112 Checkpoint: D:\MachineL_PJ_Env\pusht_human_only\outputs\round2_part2_70k_to_80k\checkpoints\080000
+INFO 2026-12-06 23:25:37,112 End of training
+INFO 2026-12-06 23:25:37,459 Training finished in 908.0s (15.13 min), peak CUDA allocated: 2409.6 MiB
