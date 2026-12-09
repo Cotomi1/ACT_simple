@@ -59,7 +59,8 @@ def main():
                                    chunk_ensemble_coeff=args.chunk_ensemble_coeff, anchor_steps=args.chunk_anchor_steps,
                                    trace_rows=trace)
             write_trace(args.output / "traces" / f"seed_{seed}.csv", trace)
-            results.append({"seed": seed, "success": obs["success"], "peak_coverage": peak,
+            results.append({"seed": seed, "success": obs["success"], "end_seconds": trace[-1][1],
+                            "peak_coverage": peak,
                             "final_coverage": obs["coverage"], **settings,
                             **trace_metrics(trace, env.success_cov, env.control_dt)})
             print(f"Seed {seed}: success {obs['success']}, peak {peak:.1%}, final {obs['coverage']:.1%}", flush=True)

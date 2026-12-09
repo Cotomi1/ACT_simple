@@ -27,6 +27,8 @@ def load_policy(checkpoint, device, action_steps=None, *, temporal_ensemble_coef
     from lerobot.policies.act.configuration_act import ACTConfig
     from lerobot.policies.act.modeling_act import ACTPolicy
 
+    from action_history import HistoryACTConfig, HistoryACTPolicy
+
     if device == "cuda" and not torch.cuda.is_available():
         raise ValueError("CUDA is unavailable. Pass --device cpu or check the training machine's GPU.")
     if not (checkpoint / "model.safetensors").is_file():
@@ -54,7 +56,8 @@ def load_policy(checkpoint, device, action_steps=None, *, temporal_ensemble_coef
         config.n_action_steps = action_steps
     config.device = device
     config.pretrained_backbone_weights = None
-    return ACTPolicy.from_pretrained(checkpoint, config=config, strict=True)
+    policy_class = HistoryACTPolicy if isinstance(config, HistoryACTConfig) else ACTPolicy
+    return policy_class.from_pretrained(checkpoint, config=config, strict=True)
 
 
 def checkpoint_metadata(checkpoint, override):
@@ -128,6 +131,11 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, ble
     blend_weights = chunk_blend_weights(policy.config, blend_steps, blend_curve)
     policy.reset()
     obs = env.reset(seed=seed)
+    tip_history = None
+    if policy.config.type == "act_history":
+        from action_history import HISTORY_KEY, HISTORY_STEPS, history_features
+
+        tip_history = deque([obs["tip_xy"].copy()], maxlen=HISTORY_STEPS + 1)
     peak = obs["coverage"]
     previous_chunk = chunk = None
     previous_command = None
@@ -145,6 +153,14 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, ble
                     if key == IMAGE_KEY:
                         tensor = tensor.permute(2, 0, 1).float().div(255)
                     batch[key] = tensor.unsqueeze(0).to(policy.config.device)
+                if tip_history is not None:
+                    history = history_features(
+                        torch.as_tensor(obs["tip_xy"], dtype=torch.float32),
+                        torch.as_tensor(tip_history[0], dtype=torch.float32),
+                        torch.as_tensor(obs["cmd_xy"], dtype=torch.float32),
+                        torch.tensor(len(tip_history) == tip_history.maxlen),
+                    )
+                    batch[HISTORY_KEY] = history.unsqueeze(0).to(policy.config.device)
             elif record_video:
                 capture(obs["tip_xy"])
             weight = 1.0
@@ -196,6 +212,8 @@ def run_policy(env, policy, seed, steps, capture, *, fps=FPS, blend_steps=0, ble
                 if anchor_steps:
                     previous_command = obs["cmd_xy"]
                 obs = env.step(target)
+                if tip_history is not None and substep == stride - 1:
+                    tip_history.append(obs["tip_xy"].copy())
                 peak = max(peak, obs["coverage"])
                 if trace_rows is not None:
                     contact = any(

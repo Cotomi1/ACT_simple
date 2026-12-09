@@ -1,5 +1,82 @@
 # Push-T 下一轮训练指南
 
+## 当前实验　从混合 70k 微调短历史 ACT
+
+本轮比较三份策略。同一份混合 70k 直接评估作为参考，普通 ACT 与短历史 ACT 各从该权重初始化，重新使用 AdamW 追加 5,000 步。微调组都使用原来的 **1,068 条示范、586,916 帧、50 Hz**，batch size 32，学习率和骨干学习率 `3e-6`，沿用 checkpoint 的 `KL=2`。两组使用同一个 LeRobot 数据读取器和采样设置。
+
+短历史支路输入为上一控制步限幅后的命令与当前推头位置的差，以及最近 5 个控制步的实测推头位移。它将一个零初始化的残差加到 ACT 已有的推头状态嵌入上。训练在当前 episode 取历史，前 5 帧屏蔽支路。90 步回归目标及尾部 padding 沿用原定义。推理在每个 episode 重置历史，并用仿真实际下发的限幅命令构造输入。
+
+### 5090 微调命令
+
+在训练机的项目根目录运行 PowerShell。使用已经配置的 Push-T 环境，评估时 MuJoCo 需与场景文件一致，本项目为 3.14.0。把本机修改后的 [训练入口](scripts/train.py)、[历史支路](scripts/action_history.py)、[推理入口](scripts/infer.py) 和 [评估入口](scripts/evaluate.py) 同步到训练机对应目录。两台机器的 `scripts/data.py` 和 `scripts/environment.py` 也应使用同一版本。
+
+将下面三个路径改为训练机上的实际位置。`$dataset` 指向原来训练 70k 用过的混合集，不指向仅有 522 条的外部数据目录。
+
+需要补下载初始化权重时，可从 [70k 推理权重 Release](https://github.com/Cotomi1/ACT_simple/releases/tag/pusht-original-submission-70k) 解压并使用其中的 `pretrained_model`。
+
+```powershell
+conda activate act-pusht
+$dataset = 'D:/mujoco/ACT/outputs/pusht_B_human546_mixed1068/external522_human546'
+$base = 'D:/实际路径/checkpoints/070000/pretrained_model'
+$run = 'D:/mujoco/ACT/outputs/pusht_act_history_5k'
+
+$expected = 'bf8a817e0e54579828ed70d66a9fc8f444cafd234b00070c6f59fc740d2eeb97'
+if ((Get-FileHash -LiteralPath (Join-Path $base 'model.safetensors')).Hash -ne $expected) {
+    throw '请检查 $base 是否指向混合 70k 的 pretrained_model。'
+}
+
+$train = @('--dataset', $dataset, '--mixed-1068', '--init-from', $base, '--device', 'cuda',
+           '--steps', '5000', '--save-freq', '2500', '--batch-size', '32', '--learning-rate', '3e-6')
+python 'Push T/scripts/train.py' @train --output (Join-Path $run 'plain')
+if ($LASTEXITCODE -ne 0) { throw '普通 ACT 对照组训练失败。' }
+python 'Push T/scripts/train.py' @train --action-history --output (Join-Path $run 'history')
+if ($LASTEXITCODE -ne 0) { throw '短历史 ACT 组训练失败。' }
+```
+
+`002500`、`005000` 是从 70k 初始化后的追加步数。训练入口会检查 `--mixed-1068` 所需的数据规模与采样频率。已核对数据来源时直接复用训练机上的原目录。
+
+### 评估与选型
+
+在开发集同时评估原 70k 和两组各自的两个 checkpoint。统一用 **预测 90 步、执行 40 步、硬切换**，每局 40 秒。使用覆盖率至少 90% 并连续保持 0.5 秒的成功判据。
+
+```powershell
+$dev = @('--device', 'cuda', '--action-steps', '40', '--steps', '2000', '--seeds', '2201', '2230')
+python 'Push T/scripts/evaluate.py' @dev --checkpoint $base --output (Join-Path $run 'dev/base70k')
+if ($LASTEXITCODE -ne 0) { throw '70k 基线评估失败。' }
+foreach ($group in @('plain', 'history')) {
+    foreach ($step in @('002500', '005000')) {
+        $checkpoint = Join-Path $run "$group/checkpoints/$step/pretrained_model"
+        python 'Push T/scripts/evaluate.py' @dev --checkpoint $checkpoint --output (Join-Path $run "dev/${group}_$step")
+        if ($LASTEXITCODE -ne 0) { throw "$group $step 评估失败。" }
+    }
+}
+```
+
+每组先按开发集成功数选 checkpoint，打平时看平均最终覆盖率。锁定后再跑预留的 100 个种子 `9101–9200`。下面的两个步数字符串按开发集结果填写。三组在同一批初态最多运行 100 秒，使用逐局 CSV 的 `end_seconds` 同时统计 40 秒、80 秒及 100 秒成功数。
+
+```powershell
+$plainStep = '005000'
+$historyStep = '005000'
+$models = [ordered]@{
+    base70k = $base
+    plain = (Join-Path $run "plain/checkpoints/$plainStep/pretrained_model")
+    history = (Join-Path $run "history/checkpoints/$historyStep/pretrained_model")
+}
+$test = @('--device', 'cuda', '--action-steps', '40', '--steps', '5000', '--seeds', '9101', '9200')
+foreach ($name in $models.Keys) {
+    $out = Join-Path $run "test/$name"
+    python 'Push T/scripts/evaluate.py' @test --checkpoint $models[$name] --output $out
+    if ($LASTEXITCODE -ne 0) { throw "$name 配对评估失败。" }
+    $results = Import-Csv -LiteralPath (Join-Path $out 'results.csv')
+    foreach ($seconds in @(40, 80, 100)) {
+        $wins = @($results | Where-Object { $_.success -eq 'True' -and [double]$_.end_seconds -le $seconds }).Count
+        "$name ${seconds}s $wins/$($results.Count)"
+    }
+}
+```
+
+三组保留 `results.csv`、`traces` 和训练日志。先比较同种子的成功局数、峰值及最终覆盖率，再查看换块后实际推头的折返。如果折返减少但 40 秒成功数下降，应在报告里分别呈现。
+
 ## 当前优先项｜522 条外部示范 + 546 条人工示范
 
 本轮把纯外部数据 `all_sources_yueduduo` 与单人统一推法的 `human_only_verified_v2` 合并为 **1,068 条、586,916 帧、50 Hz**。两个数据源都使用 96×96 俯视 RGB、实测推头 XY 和米制绝对目标 XY。外部 **307,782 帧**，人工 **279,134 帧**。按训练起始帧均匀采样时，人工约占 **47.6%**。本轮只使用这两份指定数据。目标是检验外部示范能否补充边界与大角度场景，同时保留人工模型的接触与对齐表现。[522 条外部数据说明](README.md) · [546 条人工数据和 60k 权重](https://github.com/Cotomi1/ACT_simple/tree/8fa6256856bf24825478c0c9ba67569129d94309/Push%20T/human_only_546)

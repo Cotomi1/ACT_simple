@@ -4,6 +4,7 @@ import argparse
 from dataclasses import replace
 import json
 import logging
+import math
 import sys
 from pathlib import Path
 
@@ -15,13 +16,18 @@ from infer import checkpoint_metadata
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, help=f"Training dataset (fresh-run default: {DATASET_PATH})")
+    parser.add_argument("--mixed-1068", action="store_true",
+                        help="Use the verified 522 external + 546 human Push-T demonstrations")
     parser.add_argument("--output", type=Path, default=ROOT / "outputs" / "act_pusht")
     parser.add_argument("--steps", type=int, help="Total optimizer steps (fresh-run default: 10000)")
     parser.add_argument("--batch-size", type=int, help="Batch size (fresh-run default: 8; resume uses saved size)")
     parser.add_argument("--save-freq", type=int, help="Checkpoint interval in steps (fresh-run default: 20000)")
+    parser.add_argument("--learning-rate", type=float, help="Override the ACT and backbone learning rates on a new run")
     start = parser.add_mutually_exclusive_group()
     start.add_argument("--resume", type=Path, help="Checkpoint directory with pretrained_model and training_state")
     start.add_argument("--init-from", type=Path, help="Start a new optimizer from an existing pretrained_model directory")
+    parser.add_argument("--action-history", action="store_true",
+                        help="Add short action history when initializing from a 50 Hz Push-T ACT checkpoint")
     parser.add_argument("--checkpoint-fps", type=int, help="Recorded training frequency for older checkpoints without pusht.json")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--chunk-size", type=int, help="Number of targets predicted at once (default: 2 s)")
@@ -30,6 +36,11 @@ def main():
     args = parser.parse_args()
     if any(value is not None and value < 1 for value in (args.steps, args.batch_size, args.save_freq)):
         parser.error("--steps, --batch-size and --save-freq must be positive")
+    if args.learning_rate is not None and (not math.isfinite(args.learning_rate) or args.learning_rate <= 0
+                                           or args.resume):
+        parser.error("--learning-rate requires a new run and a positive finite rate")
+    if args.action_history and not args.init_from:
+        parser.error("--action-history requires --init-from")
     if (args.resume or args.init_from) and args.dataset is None:
         parser.error("Pass the intended --dataset when loading a checkpoint")
     if args.checkpoint_fps is not None and not (args.resume or args.init_from):
@@ -49,8 +60,10 @@ def main():
         for name, feature in FEATURES.items()
     ):
         parser.error("Expected a LeRobot v2.1 Push-T dataset with RGB and 2D state/action")
+    if args.mixed_1068 and (info["total_episodes"], info["total_frames"], info["fps"]) != (1068, 586916, 50):
+        parser.error("--mixed-1068 expects the verified 1,068-episode, 586,916-frame, 50 Hz dataset")
     try:
-        validate_training_sources(dataset, info["total_episodes"])
+        validate_training_sources(dataset, info["total_episodes"], mixed=args.mixed_1068)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     fps = info["fps"]
@@ -74,6 +87,8 @@ def main():
     from lerobot.scripts import train as trainer
     from lerobot.utils.train_utils import load_training_step
     from lerobot.utils.utils import init_logging
+
+    from action_history import HistoryACTConfig, add_history_queries, make_history_policy
 
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA is unavailable. Check PyTorch and the NVIDIA driver, or pass --device cpu.")
@@ -113,6 +128,8 @@ def main():
             parser.error("Expected ACT weights trained with the Push-T image, state and action features")
         if args.chunk_size not in (None, policy.chunk_size) or args.action_steps not in (None, policy.n_action_steps):
             parser.error("Continuation preserves the checkpoint's chunk size and action steps")
+        if args.action_history and not isinstance(policy, HistoryACTConfig):
+            policy = HistoryACTConfig.from_act(policy)
         policy.pretrained_path = weights_dir
         policy.device = args.device
         policy.pretrained_backbone_weights = None
@@ -126,6 +143,11 @@ def main():
         if args.no_pretrained_backbone:
             policy.pretrained_backbone_weights = None
 
+    uses_history = isinstance(policy, HistoryACTConfig)
+    if uses_history and fps != FPS:
+        parser.error(f"ACT action history requires {FPS} Hz data")
+    if args.learning_rate is not None:
+        policy.optimizer_lr = policy.optimizer_lr_backbone = args.learning_rate
     steps = args.steps or 10_000
     settings = dict(
         dataset=DatasetConfig(repo_id=DATASET_ID, root=str(dataset), video_backend="pyav"),
@@ -148,6 +170,8 @@ def main():
     elif args.init_from:
         logging.info("Starting a new optimizer from weights in %s", weights_dir)
     original_update = trainer.update_last_checkpoint
+    original_make_dataset = trainer.make_dataset
+    original_make_policy = trainer.make_policy
     original_argv = sys.argv
 
     def update_checkpoint(checkpoint_dir):
@@ -160,6 +184,9 @@ def main():
             original_update(checkpoint_dir)
 
     trainer.update_last_checkpoint = update_checkpoint
+    if uses_history:
+        trainer.make_dataset = lambda cfg: add_history_queries(original_make_dataset(cfg))
+        trainer.make_policy = lambda cfg, ds_meta: make_history_policy(cfg, ds_meta.stats)
     try:
         if resume_config_path:
             # LeRobot 0.3.3 validate() reads the checkpoint config path from argv.
@@ -168,9 +195,11 @@ def main():
     finally:
         sys.argv = original_argv
         trainer.update_last_checkpoint = original_update
+        trainer.make_dataset = original_make_dataset
+        trainer.make_policy = original_make_policy
 
 
-def validate_training_sources(dataset, expected_count):
+def validate_training_sources(dataset, expected_count, *, mixed=False):
     manifest = dataset / "meta" / "source_episodes.json"
     if not manifest.is_file():
         raise ValueError(f"Training dataset needs a source manifest: {manifest}")
@@ -178,7 +207,7 @@ def validate_training_sources(dataset, expected_count):
     if len(sources) != expected_count:
         raise ValueError(f"Source manifest must contain {expected_count} episodes: {manifest}")
     self_collected_dirs = {"self_collected", "published", "new_recordings", "raw_local"}
-    for source in sources:
+    for source in (sources[:522] if mixed else sources):
         raw_path = source.get("raw_path", "").replace("\\", "/")
         if source.get("raw_dir") in self_collected_dirs or self_collected_dirs.intersection(raw_path.split("/")):
             raise ValueError(f"Remove self-collected episodes before training: {manifest}")
