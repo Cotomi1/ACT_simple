@@ -1,0 +1,6 @@
+model,episodes,max_seconds,wins_40s,wins_80s,wins_100s,success_rate,wilson_low,wilson_high,mean_peak_coverage,mean_final_coverage,sustained_contact_below_90,no_contact,checkpoint,model_sha256
+base70k,30,40,25,25,25,0.8333,0.6644,0.9266,0.8946,0.888,5,0,D:\mujoco\ACT_simple\Push T\outputs\pusht_act_history_5k_fast\dev\base70k,bf8a817e0e54579828ed70d66a9fc8f444cafd234b00070c6f59fc740d2eeb97
+plain_002500,30,40,23,23,23,0.7667,0.5907,0.8821,0.8605,0.8552,7,0,D:\mujoco\ACT_simple\Push T\outputs\pusht_act_history_5k_fast\dev\plain_002500,
+plain_005000,30,40,25,25,25,0.8333,0.6644,0.9266,0.8978,0.8853,2,0,D:\mujoco\ACT_simple\Push T\outputs\pusht_act_history_5k_fast\dev\plain_005000,cd873677c3bf0a6a80c85582c675350f58d3f48cf98d71016a261721e63d568b
+history_002500,30,40,26,26,26,0.8667,0.7032,0.9469,0.9059,0.8893,4,0,D:\mujoco\ACT_simple\Push T\outputs\pusht_act_history_5k_fast\dev\history_002500,1c0d35382f73ccadeab053bec1454b7bf47c5d13c35d02c271c2239e2f5aa4a9
+history_005000,30,40,24,24,24,0.8,0.6269,0.905,0.886,0.8771,6,0,D:\mujoco\ACT_simple\Push T\outputs\pusht_act_history_5k_fast\dev\history_005000,

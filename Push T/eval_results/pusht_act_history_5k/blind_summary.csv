@@ -1,0 +1,4 @@
+model,episodes,max_seconds,wins_40s,wins_80s,wins_100s,success_rate,wilson_low,wilson_high,mean_peak_coverage,mean_final_coverage,sustained_contact_below_90,no_contact,checkpoint,model_sha256
+base70k,100,100,80,83,86,0.86,0.7786,0.9147,0.8675,0.8437,12,0,D:\mujoco\ACT\outputs\pusht_B_human546_mixed1068\fresh_mixed1068_R4_c90_100k\checkpoints\070000\pretrained_model,bf8a817e0e54579828ed70d66a9fc8f444cafd234b00070c6f59fc740d2eeb97
+plain_005000,100,100,75,76,76,0.76,0.6677,0.8331,0.8737,0.8523,22,0,D:\mujoco\ACT_simple\Push T\outputs\pusht_act_history_5k_fast\plain\checkpoints\005000\pretrained_model,cd873677c3bf0a6a80c85582c675350f58d3f48cf98d71016a261721e63d568b
+history_002500,100,100,79,82,82,0.82,0.7333,0.883,0.8746,0.8608,12,1,D:\mujoco\ACT_simple\Push T\outputs\pusht_act_history_5k_fast\history\checkpoints\002500\pretrained_model,1c0d35382f73ccadeab053bec1454b7bf47c5d13c35d02c271c2239e2f5aa4a9

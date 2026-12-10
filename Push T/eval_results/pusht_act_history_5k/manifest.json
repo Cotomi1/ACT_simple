@@ -1,0 +1,198 @@
+{
+  "experiment": "short action history fine-tuning from mixed 70k",
+  "repository_commit": "4423ae487df7e62450e762567a59ca6c151eaec0",
+  "date": "2026-12-10",
+  "source": "LeRobot ACT fine-tuned from the mixed 522 external + 546 human 70k checkpoint",
+  "dataset": {
+    "root": "D:\\mujoco\\ACT\\outputs\\pusht_B_human546_mixed1068\\external522_human546",
+    "episodes": 1068,
+    "frames": 586916,
+    "fps": 50,
+    "camera": "overhead"
+  },
+  "training": {
+    "init_weights": "D:\\mujoco\\ACT\\outputs\\pusht_B_human546_mixed1068\\fresh_mixed1068_R4_c90_100k\\checkpoints\\070000\\pretrained_model",
+    "init_sha256": "bf8a817e0e54579828ed70d66a9fc8f444cafd234b00070c6f59fc740d2eeb97",
+    "optimizer": "new AdamW",
+    "learning_rate": 3e-06,
+    "kl_weight": 2.0,
+    "batch_size": 32,
+    "steps": 5000,
+    "save_freq": 2500,
+    "prediction_steps": 90,
+    "execution_steps_checkpoint": 45,
+    "data_loader": "batched (--fast-data), verified sample-identical to the LeRobot loader",
+    "plain_seconds": 254,
+    "history_seconds": 257,
+    "device": "RTX 5090 D v2 CUDA, 24455 MiB"
+  },
+  "evaluation": {
+    "prediction_steps": 90,
+    "execution_steps": 40,
+    "handoff": "hard_switch",
+    "device": "RTX 5090 D v2 CUDA",
+    "mujoco": "3.14.0",
+    "lerobot": "0.3.3",
+    "torch": "2.7.1+cu128",
+    "python": "3.10.22",
+    "success_coverage": 0.9,
+    "minimum_hold_seconds": 0.5,
+    "dev_seeds": [
+      2201,
+      2230
+    ],
+    "blind_seeds": [
+      9101,
+      9200
+    ],
+    "max_control_steps_blind": 5000,
+    "max_seconds_blind": 100.0
+  },
+  "models": {
+    "base70k": "D:\\mujoco\\ACT\\outputs\\pusht_B_human546_mixed1068\\fresh_mixed1068_R4_c90_100k\\checkpoints\\070000\\pretrained_model",
+    "plain_005000": "D:\\mujoco\\ACT_simple\\Push T\\outputs\\pusht_act_history_5k_fast\\plain\\checkpoints\\005000\\pretrained_model",
+    "history_002500": "D:\\mujoco\\ACT_simple\\Push T\\outputs\\pusht_act_history_5k_fast\\history\\checkpoints\\002500\\pretrained_model"
+  },
+  "model_sha256": {
+    "base70k": "bf8a817e0e54579828ed70d66a9fc8f444cafd234b00070c6f59fc740d2eeb97",
+    "plain_005000": "cd873677c3bf0a6a80c85582c675350f58d3f48cf98d71016a261721e63d568b",
+    "history_002500": "1c0d35382f73ccadeab053bec1454b7bf47c5d13c35d02c271c2239e2f5aa4a9"
+  },
+  "commands": {
+    "train_plain": "python 'Push T/scripts/train.py' --dataset <mixed1068> --mixed-1068 --init-from <mixed70k> --device cuda --steps 5000 --save-freq 2500 --batch-size 32 --learning-rate 3e-6 --fast-data --output <run>/plain",
+    "train_history": "python 'Push T/scripts/train.py' --dataset <mixed1068> --mixed-1068 --init-from <mixed70k> --device cuda --steps 5000 --save-freq 2500 --batch-size 32 --learning-rate 3e-6 --fast-data --action-history --output <run>/history",
+    "dev": "python 'Push T/scripts/evaluate.py' --checkpoint <model> --device cuda --action-steps 40 --steps 2000 --seeds 2201 2230 --output <run>/dev/<name>",
+    "blind": "python 'Push T/scripts/evaluate.py' --checkpoint <model> --device cuda --action-steps 40 --steps 5000 --seeds 9101 9200 --output <run>/blind/<name>"
+  },
+  "host": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+  },
+  "paired_vs_base70k": [
+    {
+      "candidate": "plain_005000",
+      "reference": "base70k",
+      "gained": 10,
+      "lost": 20,
+      "gained_seeds": [
+        9121,
+        9123,
+        9124,
+        9138,
+        9141,
+        9154,
+        9156,
+        9159,
+        9167,
+        9179
+      ],
+      "lost_seeds": [
+        9105,
+        9106,
+        9107,
+        9108,
+        9118,
+        9122,
+        9130,
+        9134,
+        9135,
+        9137,
+        9142,
+        9144,
+        9157,
+        9166,
+        9174,
+        9175,
+        9176,
+        9177,
+        9186,
+        9195
+      ],
+      "delta_final_pp": 0.9,
+      "delta_peak_pp": 0.6
+    },
+    {
+      "candidate": "history_002500",
+      "reference": "base70k",
+      "gained": 10,
+      "lost": 14,
+      "gained_seeds": [
+        9121,
+        9123,
+        9124,
+        9138,
+        9154,
+        9159,
+        9160,
+        9167,
+        9179,
+        9182
+      ],
+      "lost_seeds": [
+        9108,
+        9126,
+        9128,
+        9142,
+        9146,
+        9163,
+        9168,
+        9170,
+        9175,
+        9180,
+        9187,
+        9194,
+        9195,
+        9198
+      ],
+      "delta_final_pp": 1.7,
+      "delta_peak_pp": 0.7
+    },
+    {
+      "candidate": "history_002500",
+      "reference": "plain_005000",
+      "gained": 18,
+      "lost": 12,
+      "gained_seeds": [
+        9105,
+        9106,
+        9107,
+        9118,
+        9122,
+        9130,
+        9134,
+        9135,
+        9137,
+        9144,
+        9157,
+        9160,
+        9166,
+        9174,
+        9176,
+        9177,
+        9182,
+        9186
+      ],
+      "lost_seeds": [
+        9126,
+        9128,
+        9141,
+        9146,
+        9156,
+        9163,
+        9168,
+        9170,
+        9180,
+        9187,
+        9194,
+        9198
+      ],
+      "delta_final_pp": 0.9,
+      "delta_peak_pp": 0.1
+    }
+  ],
+  "counts": {
+    "blind_episodes": 300,
+    "dev_episodes": 150
+  },
+  "generated": "2026-12-10T13:44:52"
+}
