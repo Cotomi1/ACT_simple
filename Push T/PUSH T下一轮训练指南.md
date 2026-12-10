@@ -1,6 +1,101 @@
 # Push-T 下一轮训练指南
 
-## 当前实验　从混合 70k 微调短历史 ACT
+## 当前实验　混合 60k 加短历史，追加 10,000 步
+
+本轮沿用 **522 条外部示范 + 546 条人工示范**的混合集，共 586,916 帧、50 Hz。以同一次混合从零训练的 `060000/pretrained_model` 为起点，加上短历史支路后，用新 AdamW 追加 **10,000 次更新**。`010000` 是本轮追加步数，两阶段合计更新 70,000 次。短历史输入仍是上一控制步限幅后的命令和最近 5 步的实测推头位移。
+
+| 组别 | 用途 |
+| --- | --- |
+| 混合 60k 原权重 | 测出本轮的起点 |
+| 已有混合 70k 原权重 | 当前模型对照，比较同为约 70k 次更新的结果 |
+| **混合 60k + 短历史 10k** | 本轮主实验，保存追加 2.5k、5k、7.5k、10k 四个检查点 |
+| 混合 60k + 普通 ACT 10k（可选） | 与主实验使用同一初始化、优化器、学习率和采样规则，用于单独判断短历史的贡献 |
+
+### 1. 在 5090 上训练
+
+在训练机的仓库根目录，用上一轮跑通的环境。先同步 `main`，再在同一个 PowerShell 窗口按顺序运行本节的三段命令。下面使用上轮实验记录中的训练机路径，若目录搬过，修改 `$dataRoot` 和 `$run`。
+
+```powershell
+conda activate act-pusht
+$dataRoot = 'D:/mujoco/ACT/outputs/pusht_B_human546_mixed1068'
+$dataset = Join-Path $dataRoot 'external522_human546'
+$checkpoints = Join-Path $dataRoot 'fresh_mixed1068_R4_c90_100k/checkpoints'
+$base60 = Join-Path $checkpoints '060000/pretrained_model'
+$base70 = Join-Path $checkpoints '070000/pretrained_model'
+$run = 'D:/mujoco/ACT/outputs/pusht_act_history_from60k_10k'
+
+$expected60 = 'd44b53bf8955df14a1c7850e3ba979a3495a95268f6f928931acbdd464c648af'
+$expected70 = 'bf8a817e0e54579828ed70d66a9fc8f444cafd234b00070c6f59fc740d2eeb97'
+if ((Get-FileHash -LiteralPath (Join-Path $base60 'model.safetensors')).Hash -ne $expected60) {
+    throw '请核对起点是否为混合 1,068 条从零训练的 60k 权重。'
+}
+if ((Get-FileHash -LiteralPath (Join-Path $base70 'model.safetensors')).Hash -ne $expected70) {
+    throw '请核对对照是否为同一轮混合训练的 70k 权重。'
+}
+
+$train = @('--dataset', $dataset, '--mixed-1068', '--init-from', $base60, '--device', 'cuda',
+           '--steps', '10000', '--save-freq', '2500', '--batch-size', '32',
+           '--learning-rate', '3e-6', '--fast-data')
+python 'Push T/scripts/train.py' @train --action-history --output (Join-Path $run 'history')
+if ($LASTEXITCODE -ne 0) { throw '短历史组训练失败。' }
+
+# 可选的同预算普通 ACT 对照，需单独运行时取消下一行注释。
+# python 'Push T/scripts/train.py' @train --output (Join-Path $run 'plain')
+```
+
+两组微调沿用 `KL=2` 和 90 步预测长度，短历史组的 ACT 主网络与历史支路一起更新。训练输出保留 `training_state`，方便中断时恢复。如果要续跑短历史组，从已有完整检查点传入 `--resume`，另指定新的输出目录。`--steps 10000` 仍指本轮累计追加步数，并省去 `--init-from`、`--action-history` 和 `--learning-rate`，让保存的配置和优化器接续运行。
+
+### 2. 开发集选型
+
+在 `2201–2230` 评估四个短历史检查点与两个原权重。每局 40 秒，统一 **90/40 硬切换、50 Hz**。覆盖率至少 90% 且连续保持 0.5 秒计为成功。先按成功数选检查点，打平比较平均最终覆盖率。
+
+```powershell
+$models = [ordered]@{base60k = $base60; base70k = $base70}
+foreach ($step in @('002500', '005000', '007500', '010000')) {
+    $models["history_$step"] = Join-Path $run "history/checkpoints/$step/pretrained_model"
+}
+$plain10 = Join-Path $run 'plain/checkpoints/010000/pretrained_model'
+if (Test-Path -LiteralPath (Join-Path $plain10 'model.safetensors')) {
+    $models['plain_010000'] = $plain10
+}
+$dev = @('--device', 'cuda', '--fps', '50', '--action-steps', '40',
+         '--steps', '2000', '--seeds', '2201', '2230')
+foreach ($name in $models.Keys) {
+    python 'Push T/scripts/evaluate.py' @dev --checkpoint $models[$name] --output (Join-Path $run "dev/$name")
+    if ($LASTEXITCODE -ne 0) { throw "$name 开发集评估失败。" }
+}
+```
+
+### 3. 锁定后做百局配对
+
+预留 `9301–9400` 给本轮配对。先锁定开发集入选步数，再运行下面的命令。主实验的最终 `010000` 固定参加百局评估，入选步数较早时一并评估。各组沿用开发集推理设置，单局最多 100 秒，按实际达标时刻统计 40、80、100 秒的成功数。
+
+```powershell
+$selected = '010000'  # 按开发集结果填写并锁定
+$finalists = [ordered]@{base60k = $base60; base70k = $base70; history_010000 = $models['history_010000']}
+if ($selected -ne '010000') {
+    $finalists["history_$selected"] = $models["history_$selected"]
+}
+if ($models.Contains('plain_010000')) {
+    $finalists['plain_010000'] = $models['plain_010000']
+}
+$test = @('--device', 'cuda', '--fps', '50', '--action-steps', '40',
+          '--steps', '5000', '--seeds', '9301', '9400')
+foreach ($name in $finalists.Keys) {
+    $out = Join-Path $run "test/$name"
+    python 'Push T/scripts/evaluate.py' @test --checkpoint $finalists[$name] --output $out
+    if ($LASTEXITCODE -ne 0) { throw "$name 百局评估失败。" }
+    $rows = Import-Csv -LiteralPath (Join-Path $out 'results.csv')
+    foreach ($seconds in @(40, 80, 100)) {
+        $count = @($rows | Where-Object { $_.success -eq 'True' -and [double]$_.end_seconds -le $seconds }).Count
+        "$name ${seconds}s $count/$($rows.Count)"
+    }
+}
+```
+
+保存各组的训练日志、配置和权重 SHA-256、开发集及百局 `results.csv`。报告以 **40 秒成功数**为主，同时列出 80、100 秒成功数、平均峰值和最终覆盖率、同种子救回与丢失，以及达到 90% 后未保持满 0.5 秒的局数。保留失败轨迹，重点对齐第一次到达 90% 前后的换块、推头与 T 块位姿。未运行同预算普通微调对照时，将 60k + 短历史与现成 70k 的差异理解为两条训练路线的差异。
+
+## 上轮实验　从混合 70k 微调短历史 ACT
 
 本轮比较三份策略。同一份混合 70k 直接评估作为参考，普通 ACT 与短历史 ACT 各从该权重初始化，重新使用 AdamW 追加 5,000 步。微调组都使用原来的 **1,068 条示范、586,916 帧、50 Hz**，batch size 32，学习率和骨干学习率 `3e-6`，沿用 checkpoint 的 `KL=2`。两组使用同一个 LeRobot 数据读取器和采样设置。
 
