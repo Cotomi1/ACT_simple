@@ -33,6 +33,8 @@ def main():
     parser.add_argument("--chunk-size", type=int, help="Number of targets predicted at once (default: 2 s)")
     parser.add_argument("--action-steps", type=int, help="Targets executed before re-planning (default: about 0.5 s)")
     parser.add_argument("--no-pretrained-backbone", action="store_true", help="Skip the ResNet download")
+    parser.add_argument("--fast-data", action="store_true",
+                        help="Batch-read RGB and assemble ACT target chunks in memory")
     args = parser.parse_args()
     if any(value is not None and value < 1 for value in (args.steps, args.batch_size, args.save_freq)):
         parser.error("--steps, --batch-size and --save-freq must be positive")
@@ -187,6 +189,14 @@ def main():
     if uses_history:
         trainer.make_dataset = lambda cfg: add_history_queries(original_make_dataset(cfg))
         trainer.make_policy = lambda cfg, ds_meta: make_history_policy(cfg, ds_meta.stats)
+    if args.fast_data:
+        if config.dataset.episodes is not None or config.dataset.image_transforms.enable:
+            parser.error("--fast-data requires a full dataset without image augmentation")
+        from fast_push_t_dataset import FastPushTDataset
+
+        prepared_dataset = trainer.make_dataset
+        trainer.make_dataset = lambda cfg: FastPushTDataset(prepared_dataset(cfg), cfg.policy.chunk_size)
+        logging.info("Using batched Push-T data loading")
     try:
         if resume_config_path:
             # LeRobot 0.3.3 validate() reads the checkpoint config path from argv.
