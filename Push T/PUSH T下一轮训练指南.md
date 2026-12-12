@@ -1,6 +1,152 @@
 # Push-T 下一轮训练指南
 
-## 当前实验　混合 60k 加短历史，追加 10,000 步
+## 当前任务｜提交前统一评测与短历史等预算对照
+
+**训练机 Codex 只执行本节 1–5。** 第 6 节是后续研发计划。下方历史实验已完成，不要重跑 10k 或从零训练 75k。先盘点权重、数据、历史测试种子和已有结果，能复用就复用。只在缺少普通 ACT 5k 中间权重时补训一次。缺少其他权重时列出受影响的组，继续完成可运行组，不用相近模型替代。
+
+### 1. 锁定问题和组别
+
+主版本预先定为 E。所有组在同一台 5090、同一份 MuJoCo 3.14.0 场景、LeRobot 0.3.3、50 Hz、96×96 俯视 RGB 和实测推头 XY 下评估。每局 2,000 步（40 秒），目标交集面积占目标面积至少 90% 连续 25 步算成功，成功立即结束。除 G 外均按固定窗口硬切换，全部关闭时序集成、平滑、覆盖率退步触发和达标停稳。G 仅根据实测推头折返触发。禁止将物块真值输入策略。
+
+| 组 | 权重 | 预测 / 执行 | 主要比较 |
+|---|---|---|---|
+| A | 历史 528 条 75k | 100/25 | 历史基线，A 与 E 对比系统总改进 |
+| B | 同 A | 100/40 | A 与 B 比执行窗口 |
+| C | 纯人工 546 条 R4 70k | 90/60 | 队友原方案 |
+| D | 同 C | 90/40 | C 与 D 比执行窗口，D 与 E 比较两条训练路线 |
+| **E** | **混合 1,068 条从头训练 70k** | **90/40** | **正式版本与推理消融基线** |
+| F | 混合 60k + 短历史 5k | 90/40 | F 与 E 比候选方案 |
+| G | 同 E | 90/40 → 90/10 一次 → 90/40 | G 与 E 比折返重规划 |
+| H | 混合 60k + 普通 ACT 5k | 90/40 | **F 与 H 才能比较同起点同预算的历史模块** |
+
+共 8 组 × 100 局。优先完成 E、A、F、H，其余组按表补齐。不要用混合 B 路线的累计 70k 或 70k + 短历史替代 E、F。D 与 E 的训练随机性和示范构成均可能不同。
+
+### 2. 寻找权重并补齐普通 5k
+
+在仓库根目录同一 PowerShell 窗口依次执行。先确认 main 与本指南一致，保留未提交工作。脚本路径按训练机既有记录填写。历史 75k 也可从本机 E 盘 Table/ACT/075000/pretrained_model 传入。人工 R4 见[队友分支](https://github.com/Cotomi1/ACT_simple/tree/pusht-human546/Push%20T/human_only_546)，按该分支说明取得真实权重，避免使用 Git LFS 指针。无需切换当前工作区。E 可从[原提交权重发布页](https://github.com/Cotomi1/ACT_simple/releases/tag/pusht-original-submission-70k)获取。
+
+```powershell
+conda activate act-pusht
+$ErrorActionPreference = 'Stop'
+$dataRoot = 'D:/mujoco/ACT/outputs/pusht_B_human546_mixed1068'
+$dataset = Join-Path $dataRoot 'external522_human546'
+$ck = Join-Path $dataRoot 'fresh_mixed1068_R4_c90_100k/checkpoints'
+$base60 = Join-Path $ck '060000/pretrained_model'
+$base70 = Join-Path $ck '070000/pretrained_model'
+$prior = Join-Path $PWD 'Push T/outputs/pusht_act_history_from60k_10k'
+$hist5 = Join-Path $prior 'history/checkpoints/005000/pretrained_model'
+$plain5 = Join-Path $prior 'plain/checkpoints/005000/pretrained_model'
+$old75 = 'D:/mujoco/ACT/075000/pretrained_model'
+$human = 'Push T/human_only_546/checkpoints/round4_c90_kl2_nopause_70k/checkpoints/070000/pretrained_model'
+$run = Join-Path $PWD 'Push T/outputs/pusht_final_paired_v1'
+foreach ($dir in @($old75,$human,$base60,$base70,$hist5,$plain5)) {
+    $file = Join-Path $dir 'model.safetensors'
+    if (Test-Path -LiteralPath $file) {
+        Get-FileHash -LiteralPath $file -Algorithm SHA256 | Format-List Path,Hash
+    } else { Write-Warning "待定位 $dir" }
+}
+```
+
+对照[上一轮清单](eval_results/pusht_act_history_from60k_10k/manifest.json)，核实各目录的 model.safetensors、config.json、场景与频率元信息。路径变更时先修正变量。上轮也可能保存在 D:/mujoco/ACT/outputs/pusht_act_history_from60k_10k。记录人工 R4 与普通 5k 哈希及训练来源。
+
+| 权重 | 预期 SHA-256 |
+|---|---|
+| A/B | b39b2c89ed2ad1c35274bf94469f4956a2c7ab062f732558aeaafffd746e2afe |
+| 混合 60k | d44b53bf8955df14a1c7850e3ba979a3495a95268f6f928931acbdd464c648af |
+| E/G | bf8a817e0e54579828ed70d66a9fc8f444cafd234b00070c6f59fc740d2eeb97 |
+| F | 36f132b84e1fc6ff3eeea4e0eb682b5714afce8ceb54b2fc7c32aa639686ad50 |
+
+**仅在 H 确认缺失时执行下一段。** 先查上轮 plain/checkpoints/005000 和备份。若需补训，核对上轮配置、训练种子、采样、数据版本与学习率调度。沿用混合 60k、全量 1,068 条 / 586,916 帧、新 AdamW、KL 2、batch 32、学习率和骨干学习率 3e-6，不加历史支路。若原调度依赖总步数，保留原 10k 计划并取中间 5k。记录任何无法对齐的设置。
+
+```powershell
+if ((Get-FileHash -LiteralPath (Join-Path $base60 'model.safetensors')).Hash -ne 'd44b53bf8955df14a1c7850e3ba979a3495a95268f6f928931acbdd464c648af') { throw '混合 60k 不匹配' }
+$extra = Join-Path $run 'plain_from60k'
+$extra5 = Join-Path $extra 'checkpoints/005000/pretrained_model'
+if (!(Test-Path (Join-Path $plain5 'model.safetensors'))) {
+    if (!(Test-Path -LiteralPath $extra)) {
+        $train = @('--dataset',$dataset,'--mixed-1068','--init-from',$base60,'--device','cuda',
+                   '--steps','5000','--save-freq','2500','--batch-size','32','--learning-rate','3e-6','--fast-data')
+        python 'Push T/scripts/train.py' @train --output $extra
+        if ($LASTEXITCODE -ne 0) { throw 'H 补训失败，检查日志后单独恢复' }
+    }
+    $plain5 = $extra5
+}
+```
+
+### 3. 冻结初态和评测入口
+
+- 候选新种子 **12001–12100**。先对照仓库各分支与训练机旧清单、逐局 CSV、可取得的示范起点。发现重复则在查看新结果前改用未使用的连续 100 个种子，所有组共用同一区间。无法检查的示范起点在报告中标明。开发排错用 2201，不计入正式成绩。
+- 将种子、初始 T 位姿、推头 XY、目标位姿、场景文件哈希、代码提交、环境、权重哈希、执行长度和成功判据保存为 manifest。可在评估前用同一个环境按种子调用 env.reset(seed=seed)，读取 block_pose、tip_xy 和 env.target_pose。初态在第一次动作前记录，不能用第一步之后的推头轨迹代替。锁定后不按成绩换种子、换权重或调参。
+- G 使用[归档的折返入口](https://github.com/Cotomi1/ACT_simple/blob/6359bf86cb1fdf2742ddfdf2288de42d56c1b21c/Push%20T/scripts/evaluate_submission.py)。只取该文件，用 main 的 evaluate、infer 和环境，确保各组统一输出 end_seconds。归档入口检测过去 80 步折返并在下一控制步重新预测，恢复执行 10 步后回到 40 步。先用 2201 验证 E/G 在触发前轨迹一致。下载失败只影响 G，可从归档分支复制同一文件并校验。
+
+```powershell
+$first = 12001
+$last = $first + 99
+New-Item -ItemType Directory -Path $run -Force | Out-Null
+$gScript = Join-Path $run 'evaluate_submission.py'
+$gUrl = 'https://raw.githubusercontent.com/Cotomi1/ACT_simple/6359bf86cb1fdf2742ddfdf2288de42d56c1b21c/Push%20T/scripts/evaluate_submission.py'
+$gHash = '4211961029e614e9ae096cb4dcb602eab0549e4931fedeec74cdd87f391c70e5'
+if (!(Test-Path -LiteralPath $gScript)) {
+    try { Invoke-WebRequest -Uri $gUrl -OutFile $gScript -UseBasicParsing }
+    catch { Write-Warning "G 暂不可用 $_" }
+}
+$models = [ordered]@{E=$base70; A=$old75; F=$hist5; H=$plain5; B=$old75; C=$human; D=$human; G=$base70}
+$window = @{A=25; B=40; C=60; D=40; E=40; F=40; G=40; H=40}
+$gEntry = "import sys,runpy; sys.path.insert(0,'Push T/scripts'); path=sys.argv.pop(1); runpy.run_path(path,run_name='__main__')"
+```
+
+### 4. 先试跑，再正式评估
+
+先执行下段定义函数并跑每组 1 局。检查 results.csv 的预测长度、执行窗口、50 Hz、关闭融合及每局 traces 文件。若个别组失败，单独修复后继续，不影响其他组。每个输出目录只写一次。重复执行前核对先前结果的配置和哈希，已有目录但缺少完整结果时，保留原目录并另设新路径补测缺失种子。
+
+```powershell
+function Invoke-PushTFinalEvaluation([string]$phase, [int]$lo, [int]$hi) {
+    foreach ($id in $models.Keys) {
+        $dir = $models[$id]
+        $out = Join-Path $run "$phase/$id"
+        if (!(Test-Path (Join-Path $dir 'model.safetensors'))) { Write-Warning "$id 缺权重"; continue }
+        if (Test-Path -LiteralPath $out) { Write-Warning "$id 已有目录，请核验 $out"; continue }
+        $options = @('--checkpoint',$dir,'--device','cuda','--fps','50','--steps','2000',
+                     '--seeds',"$lo","$hi",'--action-steps',"$($window[$id])",'--output',$out)
+        if ($id -eq 'G') {
+            if (!(Test-Path $gScript) -or (Get-FileHash -LiteralPath $gScript).Hash -ne $gHash) {
+                Write-Warning 'G 脚本缺失或哈希不符'; continue
+            }
+            python -c $gEntry $gScript @options
+        } else {
+            python 'Push T/scripts/evaluate.py' @options
+        }
+        if ($LASTEXITCODE -ne 0) { Write-Warning "$id 失败，需补测"; continue }
+        $rows = @(Import-Csv -LiteralPath (Join-Path $out 'results.csv'))
+        $ids = @($rows | ForEach-Object { [int]$_.seed } | Sort-Object)
+        if (($ids -join ',') -ne (($lo..$hi) -join ',')) { Write-Warning "$id 种子不完整"; continue }
+        $wins = @($rows | Where-Object { $_.success -eq 'True' -and [double]$_.end_seconds -le 40 }).Count
+        "$phase $id $wins/$($rows.Count)"
+    }
+}
+Invoke-PushTFinalEvaluation 'smoke' 2201 2201
+```
+
+确认试跑、权重和清单无误后，仅保留通过检查的组。若某组不通过，先从本次 $models 移除该组并记录待补原因。确认 $first、$last 与冻结清单相同，再执行正式评测。
+
+```powershell
+Invoke-PushTFinalEvaluation "test_${first}_${last}" $first $last
+```
+
+### 5. 训练机需要交回的证据
+
+1. 每组核对恰好 100 个相同初态，输出 manifest.json、逐局 results_by_seed.csv、summary.csv、paired_comparisons.csv 和 README。缺组或中断单列，不以失败填充。报告 40 秒内持续成功数及 Wilson 95% 区间、平均峰值与最终覆盖率、成功局用时中位数、实际推头折返及每千步折返数。保持与历史一致的折返判定并写清阈值。以种子配对，列 A→E、A→B、C→D、D→E、E→F、E→G、H→F 的救回、丢失、净变化及双侧精确 McNemar 检验。
+2. **复盘已有 9301–9400 轨迹**。优先核对 F 的 9331、9337、9358，对照同种子 E、短历史 10k 与普通 10k。分开统计峰值低于 80%、80% 至不足 90%、达到 90% 未保持的失败数。以换块前后 0.2 秒和同阶段块内时段作比较，报告推头实际折返、接触丢失、T 中心距离、最小角差、覆盖率变化。现有 100 秒轨迹可截取前 2,000 步计算 40 秒覆盖率，不能直接引用 100 秒终值。
+3. 主版本选 1 个成功、2–3 个不同类型失败案例，注明种子和关键时刻，留存逐帧轨迹、曲线和可复现命令。新终测只做报告，推理改动继续使用开发集。回传缺失权重、失败命令和下一步，不上传大权重、完整 traces、视频、缓存和 outputs。轻量报告建议放在 Push T/eval_results/pusht_final_paired_v1/，保留历史文件。
+
+### 6. 研发备选，当前不自动执行
+
+仅在诊断后另开实验。T0 普通 ACT 和 T1 短历史复用 H、F。T2 在连续推动且无填充的同一回合比较相隔 40 步的两次预测，旧块索引 40–44 对齐新块 0–4，加入小权重一致性损失，排除示范主动转向片段。T3 在有可靠位姿标签时仅提高成功精调片段采样概率。T4 仅在单项有效后尝试组合。T2–T4 尚需实现，不能直接传入现有训练脚本。统一混合 60k 起点、追加 5k、batch 32、学习率 3e-6、KL 2，先比较开发集成功率、覆盖率和真实折返，再为新候选另选未使用初态。不要复用本轮终测挑选参数。
+
+---
+
+
+## 历史实验（已完成）　混合 60k 加短历史，追加 10,000 步
 
 本轮沿用 **522 条外部示范 + 546 条人工示范**的混合集，共 586,916 帧、50 Hz。以同一次混合从零训练的 `060000/pretrained_model` 为起点，加上短历史支路后，用新 AdamW 追加 **10,000 次更新**。`010000` 是本轮追加步数，两阶段合计更新 70,000 次。短历史输入仍是上一控制步限幅后的命令和最近 5 步的实测推头位移。
 
@@ -107,9 +253,9 @@ foreach ($name in $finalists.Keys) {
 | history 010000 | 12/30 | 62／66／68 | 87.3% |
 | plain 010000 | 19/30 | 58／63／64 | 83.8% |
 
-开发集锁定 **history 005000**。百局同种子配对：对 60k 救回 46、丢失 6（平均最终 +5.9pp）；对 70k 救回 11、丢失 10（+3.9pp）；对同预算普通组 plain 010000 为 **79 对 58**（+27／−9）。短历史 7,500 步与 10,000 步在开发集已回落到 19/30 与 12/30，百局也只有 62/100，说明这批数据上 **追加 5,000 步是拐点**，继续均匀加训会退化。
+开发集锁定 **history 005000**。按逐局 CSV 重算，40 秒相对混合 70k 成功 79 对 73，救回 16、丢失 10，配对精确检验 p≈0.327。100 秒为 82 对 81，救回 11、丢失 10。原报告的 73.3%–88.3% 和 72.2%–87.5% 对应 100 秒，40 秒 Wilson 95% 区间分别为 70.0%–85.8% 和 63.6%–80.7%。平均最终覆盖率按成功或最长 100 秒结束时统计。
 
-结论：本轮首次在百局上超过现成 70k（**79 对 73**，40 秒成功），短历史支路可以单独贡献成功率；开发集 21/30 与百局 79/100 的排序仍不一致，选型以百局为准。逐局结果与复现说明见 [eval_results/pusht_act_history_from60k_10k](eval_results/pusht_act_history_from60k_10k/README.md)。
+同起点追加 10k 的短历史与普通组在 40 秒为 62 对 58。短历史 5k 与普通 10k 预算不同，不能由此单独归因于历史模块。见[逐局结果](eval_results/pusht_act_history_from60k_10k/blind_results_by_seed.csv)。
 
 ## 上轮实验　从混合 70k 微调短历史 ACT
 
@@ -202,7 +348,7 @@ foreach ($name in $models.Keys) {
 
 结论：两组 5,000 步微调都未超过冻结的混合 70k，**保留 70k 作为候选**。短历史支路在同预算下明确优于普通 ACT，收益体现在覆盖率和接触后推进，尚未转化为成功局数。开发集 26/30 与盲测 79/100 方向不一致，说明 30 局开发集不足以分辨 1–4 局的差异。逐局结果与复现说明见 [eval_results/pusht_act_history_5k](eval_results/pusht_act_history_5k/README.md)。
 
-## 当前优先项｜522 条外部示范 + 546 条人工示范
+## 历史实验｜522 条外部示范 + 546 条人工示范
 
 本轮把纯外部数据 `all_sources_yueduduo` 与单人统一推法的 `human_only_verified_v2` 合并为 **1,068 条、586,916 帧、50 Hz**。两个数据源都使用 96×96 俯视 RGB、实测推头 XY 和米制绝对目标 XY。外部 **307,782 帧**，人工 **279,134 帧**。按训练起始帧均匀采样时，人工约占 **47.6%**。本轮只使用这两份指定数据。目标是检验外部示范能否补充边界与大角度场景，同时保留人工模型的接触与对齐表现。[522 条外部数据说明](README.md) · [546 条人工数据和 60k 权重](https://github.com/Cotomi1/ACT_simple/tree/8fa6256856bf24825478c0c9ba67569129d94309/Push%20T/human_only_546)
 
